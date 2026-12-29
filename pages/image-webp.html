@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <style>
     .quality-row {
       display: flex; align-items: center; gap: 14px;
@@ -208,17 +208,18 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">🌐 <span>Image to</span> WebP</h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image-webp"></use></svg> <span>Image to</span> WebP</h1>
       <p class="tool-header__sub">Convert JPG, PNG, GIF, AVIF, BMP, TIFF, and WebP images to WebP format. Batch convert with quality control. 100% client-side — your images never leave your device.</p>
     </div>
+    <div class="tool-controls">
 
     <!-- Drop Zone -->
     <div class="drop-zone" id="webp-drop-zone">
-      <div class="drop-zone__icon">🌐</div>
+      <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image-webp"></use></svg></div>
       <div class="drop-zone__title">Drop images here to convert to WebP</div>
       <div class="drop-zone__sub">or tap / click to browse — multiple files supported</div>
       <input type="file" id="webp-file-input" accept="image/*" multiple style="display:none;" />
@@ -236,7 +237,7 @@
     <!-- File List -->
     <div class="panel" style="margin-top:16px;">
       <div class="panel__head">
-        <div class="panel__head-icon">📋</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#list"></use></svg></div>
         <div class="panel__head-title">Selected Files</div>
       </div>
       <div id="webp-file-list"></div>
@@ -245,7 +246,7 @@
     <!-- Quality Slider -->
     <div class="panel" style="margin-top:14px;">
       <div class="panel__head">
-        <div class="panel__head-icon">⚙</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
         <div class="panel__head-title">Quality Settings</div>
       </div>
       <div class="form-group">
@@ -257,7 +258,7 @@
         <p style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">85% is recommended — visually indistinguishable from the original with 25–35% smaller file size.</p>
       </div>
       <div class="btn-group">
-        <button class="btn btn--primary btn--lg" id="webp-convert-btn" disabled>🌐 Convert to WebP</button>
+        <button class="btn btn--primary btn--lg" id="webp-convert-btn" disabled>Convert to WebP</button>
       </div>
     </div>
 
@@ -265,9 +266,10 @@
     <div id="webp-results" style="margin-top:14px;"></div>
 
     <!-- How To -->
-    <div class="panel" style="margin-top:24px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">1</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#info"></use></svg></div>
         <h2 class="panel__head-title">How to Convert Images to WebP</h2>
       </div>
       <div class="faq-list">
@@ -293,7 +295,7 @@
     <!-- Use Cases -->
     <div class="panel" style="margin-top:14px;">
       <div class="panel__head">
-        <div class="panel__head-icon">i</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#info"></use></svg></div>
         <h2 class="panel__head-title">Why Convert Images to WebP?</h2>
       </div>
       <div class="faq-list">
@@ -315,7 +317,7 @@
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -350,7 +352,7 @@
 
     <!-- How It Works -->
     <div class="panel" style="margin-top:14px;">
-      <div class="panel__head"><div class="panel__head-icon">📖</div><h2 class="panel__head-title">How It Works</h2></div>
+      <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">How It Works</h2></div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
         This tool uses the browser's native <strong>Canvas API</strong> to draw each image and re-encode it as WebP. The quality slider maps directly to the <code>canvas.toBlob()</code> quality parameter. Your files are <strong>never uploaded</strong> to any server — everything happens locally.
       </p>
@@ -364,7 +366,7 @@
     <!-- Related Tools -->
     <div class="panel" style="margin-top:14px;">
       <div class="panel__head">
-        <div class="panel__head-icon">+</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#add"></use></svg></div>
         <h2 class="panel__head-title">Related Image Tools</h2>
       </div>
       <div class="btn-group">
@@ -404,7 +406,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/image-webp.js"></script>
 </body>

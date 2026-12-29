@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -209,22 +209,23 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">🔁 <span>Video Loop Maker</span></h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video-loop"></use></svg> <span>Video Loop Maker</span></h1>
       
     </div>
+    <div class="tool-controls">
 
     <!-- Drop Zone -->
     <div class="panel">
       <div class="panel__head">
-        <div class="panel__head-icon">🎬</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video"></use></svg></div>
         <div class="panel__head-title">Upload Video</div>
       </div>
       <div class="drop-zone" id="vl-drop-zone">
-        <div class="drop-zone__icon">🔁</div>
+        <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video-loop"></use></svg></div>
         <div class="drop-zone__title">Drop a video file here</div>
         <div class="drop-zone__sub">or tap / click to browse — MP4, MKV, MOV, AVI, WebM supported</div>
         <input type="file" id="vl-file-input" accept="video/*" style="display:none;" />
@@ -237,7 +238,7 @@
       <!-- Preview -->
       <div class="panel" style="margin-top:16px;">
         <div class="panel__head">
-          <div class="panel__head-icon">▶</div>
+          <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#play"></use></svg></div>
           <div class="panel__head-title">Preview</div>
         </div>
         <div class="vl-preview-wrap">
@@ -262,7 +263,7 @@
       <!-- Loop Options -->
       <div class="panel" style="margin-top:16px;">
         <div class="panel__head">
-          <div class="panel__head-icon">🔁</div>
+          <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video-loop"></use></svg></div>
           <div class="panel__head-title">Number of Loops</div>
         </div>
         <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;">How many times should the video repeat in total?</p>
@@ -301,7 +302,7 @@
         </div>
 
         <div style="margin-top:20px;">
-          <button class="btn btn--primary btn--lg" id="vl-apply-btn" style="width:100%;">🔁 Create Loop &amp; Download MP4</button>
+          <button class="btn btn--primary btn--lg" id="vl-apply-btn" style="width:100%;">Create Loop &amp; Download MP4</button>
         </div>
 
         <div class="progress-wrap" id="vl-progress">
@@ -314,9 +315,10 @@
     </div>
 
     <!-- About -->
-    <div class="panel" style="margin-top:16px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">📖</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div>
         <h2 class="panel__head-title">About This Tool</h2>
       </div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
@@ -329,12 +331,11 @@
       </div>
     </div>
 
-  </div>
 
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -361,6 +362,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -391,7 +393,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=ffmpeg-lazy-20260629"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/video-loop.js?v=ffmpeg-lazy-20260629"></script>
 </body>

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -198,23 +198,24 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">✂️ <span>PDF Splitter</span></h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf-split"></use></svg> <span>PDF Splitter</span></h1>
       <p class="tool-header__sub">Split a PDF into individual pages or extract specific pages — no upload, runs in your browser.</p>
     </div>
+    <div class="tool-controls">
 
     <!-- Upload Panel -->
     <div class="panel">
       <div class="panel__head">
-        <div class="panel__head-icon">📄</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#file"></use></svg></div>
         <div class="panel__head-title">Upload PDF</div>
       </div>
 
       <div class="drop-zone" id="ps-drop-zone">
-        <div class="drop-zone__icon">📄</div>
+        <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf-split"></use></svg></div>
         <div class="drop-zone__title">Drop your PDF here</div>
         <div class="drop-zone__sub">or tap / click to browse</div>
         <input type="file" id="ps-file-input" accept="application/pdf" style="display:none;" />
@@ -226,7 +227,7 @@
     <!-- Info + Controls Panel -->
     <div class="panel hidden" id="ps-controls" style="margin-top:16px;">
       <div class="panel__head">
-        <div class="panel__head-icon">📊</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#chart"></use></svg></div>
         <div class="panel__head-title">File Info</div>
       </div>
 
@@ -245,7 +246,7 @@
           <p id="ps-range-hint" style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;"></p>
           <div class="ps-range-row">
             <input type="text" id="ps-range-input" class="input" placeholder="e.g. 1-3, 5, 7" />
-            <button class="btn btn--success" id="ps-extract-btn">✂️ Extract</button>
+            <button class="btn btn--success" id="ps-extract-btn">Extract</button>
           </div>
         </div>
 
@@ -253,9 +254,10 @@
     </div>
 
     <!-- About Panel -->
-    <div class="panel" style="margin-top:16px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">📖</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div>
         <h2 class="panel__head-title">About This Tool</h2>
       </div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
@@ -271,7 +273,7 @@
     <!-- How To -->
     <div class="panel" style="margin-top:16px;">
       <div class="panel__head">
-        <div class="panel__head-icon">1</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#info"></use></svg></div>
         <h2 class="panel__head-title">How to Split a PDF Online</h2>
       </div>
       <div class="faq-list">
@@ -294,12 +296,11 @@
       </div>
     </div>
 
-  </div>
 
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -321,6 +322,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -351,7 +353,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=pdf-lib-lazy-20260629"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/pdf-split.js?v=pdf-lib-lazy-20260629"></script>
 </body>

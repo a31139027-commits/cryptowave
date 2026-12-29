@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -207,22 +207,23 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">✂️ <span>Audio Cutter</span></h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#audio-cut"></use></svg> <span>Audio Cutter</span></h1>
       
     </div>
+    <div class="tool-controls">
 
     <!-- Drop Zone -->
     <div class="panel">
       <div class="panel__head">
-        <div class="panel__head-icon">🎵</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#audio"></use></svg></div>
         <div class="panel__head-title">Upload Audio File</div>
       </div>
       <div class="drop-zone" id="ac-drop-zone">
-        <div class="drop-zone__icon">🎵</div>
+        <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#audio-cut"></use></svg></div>
         <div class="drop-zone__title">Drop audio file here</div>
         <div class="drop-zone__sub">or tap / click to browse — MP3, WAV, OGG, FLAC, AAC, M4A supported</div>
         <input type="file" id="ac-file-input" accept="audio/*" style="display:none;" />
@@ -232,7 +233,7 @@
     <!-- Controls (hidden until file loaded) -->
     <div class="panel hidden" id="ac-controls" style="margin-top:16px;">
       <div class="panel__head">
-        <div class="panel__head-icon">✂️</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#audio-cut"></use></svg></div>
         <div class="panel__head-title">Cut Settings</div>
       </div>
 
@@ -270,16 +271,17 @@
       <div class="ac-btn-row">
         <button class="btn btn--ghost" id="ac-preview-btn">▶ Preview</button>
         <button class="btn btn--ghost" id="ac-stop-btn" disabled>⏹ Stop</button>
-        <button class="btn btn--primary btn--lg" id="ac-cut-btn">✂️ Cut &amp; Download</button>
+        <button class="btn btn--primary btn--lg" id="ac-cut-btn">Cut &amp; Download</button>
       </div>
 
       <div class="ac-status" id="ac-status">Ready.</div>
     </div>
 
     <!-- About -->
-    <div class="panel" style="margin-top:16px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">📖</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div>
         <h2 class="panel__head-title">About This Tool</h2>
       </div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
@@ -295,7 +297,7 @@
     <!-- How To -->
     <div class="panel" style="margin-top:16px;">
       <div class="panel__head">
-        <div class="panel__head-icon">1</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#info"></use></svg></div>
         <h2 class="panel__head-title">How to Cut Audio Online</h2>
       </div>
       <div class="faq-list">
@@ -318,12 +320,11 @@
       </div>
     </div>
 
-  </div>
 
     <!-- Use Cases -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">i</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#info"></use></svg></div>
         <h2 class="panel__head-title">Common Audio Cutting Use Cases</h2>
       </div>
       <div class="faq-list">
@@ -345,7 +346,7 @@
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -381,7 +382,7 @@
     <!-- Related Tools -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">+</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#add"></use></svg></div>
         <h2 class="panel__head-title">Related Audio Tools</h2>
       </div>
       <div class="btn-group">
@@ -391,6 +392,7 @@
         <a class="btn btn--ghost" href="mp4-to-mp3">MP4 to MP3</a>
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -421,7 +423,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/audio-cut.js"></script>
 </body>

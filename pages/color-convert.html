@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -212,31 +212,25 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout tool-layout--wide">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">🎨 <span>Color</span> Converter</h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#color-convert"></use></svg> <span>Color</span> Converter</h1>
       <p class="tool-header__sub">Convert between HEX, RGB, HSL, HSV and CMYK — type in any field or pick a color.</p>
     </div>
+    <div class="tool-controls">
 
     <!-- Converter Panel -->
-    <div class="panel">
-      <div class="panel__head">
-        <div class="panel__head-icon">🎨</div>
-        <div class="panel__head-title">Color</div>
-      </div>
+    <div class="color-desk">
 
       <!-- Swatch + picker -->
-      <div class="cc-swatch-wrap">
+      <div class="color-sample">
         <div id="cc-swatch"></div>
-        <div>
-          <label class="form-label" style="margin-bottom:6px;">Color Picker</label>
-          <input type="color" id="cc-picker" value="#6366F1" />
-          <div class="cc-swatch-hint" style="margin-top:6px;">Click to open native picker</div>
-        </div>
+        <input type="color" id="cc-picker" aria-label="Pick a color" value="#6366F1" />
       </div>
 
+    <div class="color-inputs">
       <!-- HEX -->
       <div class="cc-section-title">HEX</div>
       <div class="cc-row">
@@ -279,9 +273,8 @@
     </div>
 
     <!-- Details Panel -->
-    <div class="panel" style="margin-top:16px;">
+    <div class="color-outputs">
       <div class="panel__head">
-        <div class="panel__head-icon">📋</div>
         <h2 class="panel__head-title">All Formats</h2>
       </div>
 
@@ -312,10 +305,12 @@
       </div>
     </div>
 
+    </div>
     <!-- About Panel -->
-    <div class="panel" style="margin-top:16px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">📖</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div>
         <h2 class="panel__head-title">About Color Formats</h2>
       </div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
@@ -328,12 +323,11 @@
       </div>
     </div>
 
-  </div>
 
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -355,6 +349,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -385,7 +380,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/color-convert.js"></script>
 </body>

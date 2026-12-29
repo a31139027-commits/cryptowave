@@ -177,10 +177,13 @@
         '-filter:a', aFilter,
         '-c:v', 'libx264', '-preset', 'fast', '-crf', '23',
         '-c:a', 'aac',
+        // Slow motion can queue audio while the video encoder buffers frames.
+        '-max_muxing_queue_size', '4096',
         outputName
       );
 
       const data = ffmpeg.FS('readFile', outputName);
+      if (!data.byteLength) throw new Error('No video was produced. Try another speed or source file.');
       const blob = new Blob([data.buffer], { type: 'video/mp4' });
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
@@ -190,14 +193,13 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
 
-      try { ffmpeg.FS('unlink', inputName);  } catch (_) {}
-      try { ffmpeg.FS('unlink', outputName); } catch (_) {}
-
       setProgress(100);
       setStatus('Downloaded: ' + a.download, 'done');
     } catch (e) {
       setStatus('Error: ' + e.message, 'error');
     } finally {
+      try { ffmpeg.FS('unlink', inputName);  } catch (_) {}
+      try { ffmpeg.FS('unlink', outputName); } catch (_) {}
       applyBtn.disabled = false;
       setTimeout(() => setProgress(100), 500);
     }

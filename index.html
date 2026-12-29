@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=fluent1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -202,15 +202,10 @@
 <!-- ══ Hero ════════════════════════════════════════════════ -->
 <section class="hero">
   <div class="container">
-    <div class="hero__badge">
-      <span></span> Private browser tools · No upload required
+    <div>
+      <h1 class="hero__title">Tool directory</h1>
+      <p class="hero__subtitle">Runs on your device. No file uploads.</p>
     </div>
-    <h1 class="hero__title">
-      Find a tool and<br /><span>finish in your browser</span>
-    </h1>
-    <p class="hero__subtitle">
-      Encryption, hashing, media conversion, PDF utilities, passwords, and QR codes. Files stay on your device and process locally.
-    </p>
 
     <div class="tool-search" role="search">
       <label class="sr-only" for="cw-tool-search">Search tools</label>
@@ -226,12 +221,6 @@
       <a href="pages/image">Image Compressor</a>
     </div>
 
-    <div class="trust-strip" aria-label="Privacy and security">
-      <span>No file uploads</span>
-      <span>Runs locally</span>
-      <span>No account</span>
-      <span>No server storage</span>
-    </div>
   </div>
 </section>
 
@@ -239,7 +228,7 @@
 <section class="tools-section" id="cw-recent-section" style="display:none;">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-head__title">🕐 <span>Recently</span> Used</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#history"></use></svg> <span>Recently</span> Used</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid" id="cw-recent-grid"></div>
@@ -268,12 +257,12 @@
 
     <!-- Crypto -->
     <div class="section-head" data-section="crypto">
-      <h2 class="section-head__title">🔐 <span>Encryption</span> &amp; Decryption</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#aes"></use></svg> <span>Encryption</span> &amp; Decryption</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/aes" class="tool-card">
-        <div class="tool-card__icon">🔒</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#aes"></use></svg></div>
         <div class="tool-card__name">AES Cipher</div>
         <p class="tool-card__desc">Advanced Encryption Standard with GCM, CBC, and CTR modes. Supports 128, 192, and 256-bit keys. NIST-approved.</p>
         <div class="tool-card__meta">
@@ -284,7 +273,7 @@
         </div>
       </a>
       <a href="pages/rsa" class="tool-card">
-        <div class="tool-card__icon">🗝️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#rsa"></use></svg></div>
         <div class="tool-card__name">RSA Cipher</div>
         <p class="tool-card__desc">Asymmetric encryption with OAEP and PKCS#1 padding. Generate key pairs from 1024 to 4096 bits.</p>
         <div class="tool-card__meta">
@@ -298,12 +287,12 @@
 
     <!-- Hashing -->
     <div class="section-head" data-section="hash" style="margin-top:48px;">
-      <h2 class="section-head__title"># <span>Hashing</span> &amp; Verification</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#sha256"></use></svg> <span>Hashing</span> &amp; Verification</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/sha256" class="tool-card">
-        <div class="tool-card__icon">🔏</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#sha256"></use></svg></div>
         <div class="tool-card__name">Hash Generator</div>
         <p class="tool-card__desc">Generate cryptographic hashes with SHA-256, SHA-512, MD5, and more. Verify data integrity instantly.</p>
         <div class="tool-card__meta">
@@ -314,7 +303,7 @@
         </div>
       </a>
       <a href="pages/hash#hmac" class="tool-card">
-        <div class="tool-card__icon">🛡️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#hash"></use></svg></div>
         <div class="tool-card__name">HMAC Generator</div>
         <p class="tool-card__desc">Hash-based Message Authentication Code for verifying message integrity and authenticity with a shared secret.</p>
         <div class="tool-card__meta">
@@ -324,7 +313,7 @@
         </div>
       </a>
       <a href="pages/bcrypt" class="tool-card">
-        <div class="tool-card__icon">🔑</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#bcrypt"></use></svg></div>
         <div class="tool-card__name">Bcrypt</div>
         <p class="tool-card__desc">Adaptive password hashing with configurable work factor. Industry standard for secure password storage.</p>
         <div class="tool-card__meta">
@@ -337,12 +326,12 @@
 
     <!-- Encoding -->
     <div class="section-head" data-section="encoding" style="margin-top:48px;">
-      <h2 class="section-head__title">⇄ <span>Encoding</span> &amp; Decoding</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#encoding"></use></svg> <span>Encoding</span> &amp; Decoding</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/encoding" class="tool-card">
-        <div class="tool-card__icon">64</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#encoding"></use></svg></div>
         <div class="tool-card__name">Base64</div>
         <p class="tool-card__desc">Encode and decode text or binary data using standard Base64 or URL-safe Base64 format.</p>
         <div class="tool-card__meta">
@@ -352,7 +341,7 @@
         </div>
       </a>
       <a href="pages/encoding#hex" class="tool-card">
-        <div class="tool-card__icon">0x</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#hex"></use></svg></div>
         <div class="tool-card__name">Hex Encoder</div>
         <p class="tool-card__desc">Convert text to hexadecimal representation and back. Essential for binary data inspection.</p>
         <div class="tool-card__meta">
@@ -362,7 +351,7 @@
         </div>
       </a>
       <a href="pages/encoding#url" class="tool-card">
-        <div class="tool-card__icon">%</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#url"></use></svg></div>
         <div class="tool-card__name">URL Encode</div>
         <p class="tool-card__desc">Percent-encode strings for safe use in URLs and query parameters. RFC 3986 compliant.</p>
         <div class="tool-card__meta">
@@ -371,7 +360,7 @@
         </div>
       </a>
       <a href="pages/encoding#jwt" class="tool-card">
-        <div class="tool-card__icon">JWT</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#jwt"></use></svg></div>
         <div class="tool-card__name">JWT Decoder</div>
         <p class="tool-card__desc">Inspect and decode JSON Web Tokens — header, payload, and expiry. No signature verification (client-only).</p>
         <div class="tool-card__meta">
@@ -384,12 +373,12 @@
 
     <!-- Video Converter -->
     <div class="section-head" data-section="media" style="margin-top:48px;">
-      <h2 class="section-head__title">🎬 <span>Video</span> Converter</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video"></use></svg> <span>Video</span> Converter</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/video" class="tool-card">
-        <div class="tool-card__icon">🎬</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video"></use></svg></div>
         <div class="tool-card__name">Video Format Converter</div>
         <p class="tool-card__desc">Convert between MP4, AVI, MKV, MOV, WebM, FLV, 3GP, and GIF. Change resolution, quality, and FPS. All in-browser with FFmpeg.wasm.</p>
         <div class="tool-card__meta">
@@ -399,7 +388,7 @@
         </div>
       </a>
       <a href="pages/video" class="tool-card">
-        <div class="tool-card__icon">🖼️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#gif"></use></svg></div>
         <div class="tool-card__name">Video to GIF</div>
         <p class="tool-card__desc">Convert any video clip into an animated GIF with custom frame rate and resolution. Perfect for sharing short clips without audio.</p>
         <div class="tool-card__meta">
@@ -409,7 +398,7 @@
         </div>
       </a>
       <a href="pages/video-trim" class="tool-card">
-        <div class="tool-card__icon">✂️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-trim"></use></svg></div>
         <div class="tool-card__name">Video Trimmer</div>
         <p class="tool-card__desc">Cut any video to an exact time range. Use the live preview player to set start and end times, then download the trimmed clip in the original format.</p>
         <div class="tool-card__meta">
@@ -419,7 +408,7 @@
         </div>
       </a>
       <a href="pages/video-merge" class="tool-card">
-        <div class="tool-card__icon">🔗</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-merge"></use></svg></div>
         <div class="tool-card__name">Video Merger</div>
         <p class="tool-card__desc">Combine multiple video clips into one MP4. Add files, reorder, choose fast stream-copy or universal re-encode mode, and download — no upload needed.</p>
         <div class="tool-card__meta">
@@ -429,7 +418,7 @@
         </div>
       </a>
       <a href="pages/video-rotate" class="tool-card">
-        <div class="tool-card__icon">🔄</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-rotate"></use></svg></div>
         <div class="tool-card__name">Video Rotate &amp; Flip</div>
         <p class="tool-card__desc">Rotate video 90°, 180° or flip horizontally/vertically. Combine rotation and flip, then download as MP4 — all inside your browser, no upload required.</p>
         <div class="tool-card__meta">
@@ -439,7 +428,7 @@
         </div>
       </a>
       <a href="pages/video-speed" class="tool-card">
-        <div class="tool-card__icon">⏩</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-speed"></use></svg></div>
         <div class="tool-card__name">Video Speed Changer</div>
         <p class="tool-card__desc">Slow down to 0.25× slow motion or speed up to 4× fast forward. Audio stays perfectly in sync. Choose a preset or use the custom slider — no upload needed.</p>
         <div class="tool-card__meta">
@@ -449,7 +438,7 @@
         </div>
       </a>
       <a href="pages/video-loop" class="tool-card">
-        <div class="tool-card__icon">🔁</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-loop"></use></svg></div>
         <div class="tool-card__name">Video Loop Maker</div>
         <p class="tool-card__desc">Repeat a video 2–20 times and download as a single seamless MP4. Uses stream copy — fast and lossless. Perfect for making looping clips.</p>
         <div class="tool-card__meta">
@@ -459,7 +448,7 @@
         </div>
       </a>
       <a href="pages/video-volume" class="tool-card">
-        <div class="tool-card__icon">🔊</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-volume"></use></svg></div>
         <div class="tool-card__name">Video Volume</div>
         <p class="tool-card__desc">Boost or reduce the audio track of any video from 0% to 200%. Video stream is copied without re-encoding — fast and lossless.</p>
         <div class="tool-card__meta">
@@ -469,7 +458,7 @@
         </div>
       </a>
       <a href="pages/video-crop" class="tool-card">
-        <div class="tool-card__icon">✂️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video-crop"></use></svg></div>
         <div class="tool-card__name">Video Crop</div>
         <p class="tool-card__desc">Crop your video to any aspect ratio — 16:9, 4:3, square, portrait, or custom pixel dimensions. Remove black bars and reframe shots.</p>
         <div class="tool-card__meta">
@@ -483,12 +472,12 @@
 
     <!-- Audio -->
     <div class="section-head" data-section="media" style="margin-top:48px;">
-      <h2 class="section-head__title">🎵 <span>Audio</span> Converter</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio"></use></svg> <span>Audio</span> Converter</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/mp4-to-mp3" class="tool-card">
-        <div class="tool-card__icon">🎵</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#mp4-to-mp3"></use></svg></div>
         <div class="tool-card__name">MP4 to MP3</div>
         <p class="tool-card__desc">Extract MP3 audio from MP4, MKV, MOV, AVI, WebM and any video file. Choose bitrate (128–320 kbps). No upload, no server, runs in browser.</p>
         <div class="tool-card__meta">
@@ -497,7 +486,7 @@
         </div>
       </a>
       <a href="pages/audio" class="tool-card">
-        <div class="tool-card__icon">🎵</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio"></use></svg></div>
         <div class="tool-card__name">Audio Format Converter</div>
         <p class="tool-card__desc">Convert audio between MP3, WAV, FLAC, AAC, OGG, OPUS, M4A, and AIFF. Extract audio from video files too.</p>
         <div class="tool-card__meta">
@@ -507,7 +496,7 @@
         </div>
       </a>
       <a href="pages/audio-cut" class="tool-card">
-        <div class="tool-card__icon">✂️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio-cut"></use></svg></div>
         <div class="tool-card__name">Audio Cutter</div>
         <p class="tool-card__desc">Trim any audio file to an exact time range. Upload MP3, WAV, OGG or FLAC, set start and end, preview and download — no upload required.</p>
         <div class="tool-card__meta">
@@ -517,7 +506,7 @@
         </div>
       </a>
       <a href="pages/audio#extract" class="tool-card">
-        <div class="tool-card__icon">🎬</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#extract"></use></svg></div>
         <div class="tool-card__name">Video → Audio</div>
         <p class="tool-card__desc">Extract audio tracks from MP4, MKV, MOV, AVI, and WebM video files without any quality loss.</p>
         <div class="tool-card__meta">
@@ -527,7 +516,7 @@
         </div>
       </a>
       <a href="pages/audio-merge" class="tool-card">
-        <div class="tool-card__icon">🔗</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio-merge"></use></svg></div>
         <div class="tool-card__name">Audio Merger</div>
         <p class="tool-card__desc">Combine multiple audio tracks into one. Upload MP3, WAV, OGG or FLAC, reorder them, set a silence gap between tracks, and download as WAV.</p>
         <div class="tool-card__meta">
@@ -537,7 +526,7 @@
         </div>
       </a>
       <a href="pages/audio-volume" class="tool-card">
-        <div class="tool-card__icon">🔊</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio-volume"></use></svg></div>
         <div class="tool-card__name">Audio Volume</div>
         <p class="tool-card__desc">Boost or reduce audio volume from 0% to 200%. Works with MP3, WAV, OGG, FLAC, AAC, M4A. FFmpeg.wasm — 100% client-side.</p>
         <div class="tool-card__meta">
@@ -547,7 +536,7 @@
         </div>
       </a>
       <a href="pages/audio-reverse" class="tool-card">
-        <div class="tool-card__icon">🔄</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio-reverse"></use></svg></div>
         <div class="tool-card__name">Audio Reverse</div>
         <p class="tool-card__desc">Flip any audio file backwards. Reverse MP3, WAV, OGG, FLAC for creative effects or sound design. FFmpeg.wasm — 100% client-side.</p>
         <div class="tool-card__meta">
@@ -557,7 +546,7 @@
         </div>
       </a>
       <a href="pages/audio-pitch" class="tool-card">
-        <div class="tool-card__icon">🎼</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio-pitch"></use></svg></div>
         <div class="tool-card__name">Audio Pitch Changer</div>
         <p class="tool-card__desc">Shift audio pitch up or down by semitones without changing playback speed. −12 to +12 semitones. FFmpeg.wasm — 100% client-side.</p>
         <div class="tool-card__meta">
@@ -570,12 +559,12 @@
 
     <!-- DES / 3DES -->
     <div class="section-head" data-section="crypto" style="margin-top:48px;">
-      <h2 class="section-head__title">🔓 <span>Legacy</span> Encryption</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#des"></use></svg> <span>Legacy</span> Encryption</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/des" class="tool-card">
-        <div class="tool-card__icon">🔓</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#des"></use></svg></div>
         <div class="tool-card__name">DES Cipher</div>
         <p class="tool-card__desc">Data Encryption Standard — CBC, ECB, CFB, OFB modes. Legacy compatibility tool. Not recommended for new projects.</p>
         <div class="tool-card__meta">
@@ -586,7 +575,7 @@
         </div>
       </a>
       <a href="pages/tripledes" class="tool-card">
-        <div class="tool-card__icon">🔐</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#tripledes"></use></svg></div>
         <div class="tool-card__name">Triple DES (3DES)</div>
         <p class="tool-card__desc">Applies DES three times per block — stronger than DES but deprecated by NIST in 2023. For legacy system compatibility only.</p>
         <div class="tool-card__meta">
@@ -600,12 +589,12 @@
 
     <!-- Image Tools -->
     <div class="section-head" data-section="image" style="margin-top:48px;">
-      <h2 class="section-head__title">🖼️ <span>Image</span> Tools</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#image"></use></svg> <span>Image</span> Tools</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/image" class="tool-card">
-        <div class="tool-card__icon">🗜️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#image"></use></svg></div>
         <div class="tool-card__name">Image Compressor</div>
         <p class="tool-card__desc">Compress JPG, PNG, and WebP images with custom quality and max resolution. See exactly how much space you save before downloading.</p>
         <div class="tool-card__meta">
@@ -615,7 +604,7 @@
         </div>
       </a>
       <a href="pages/image#convert" class="tool-card">
-        <div class="tool-card__icon">⇄</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
         <div class="tool-card__name">Image Format Converter</div>
         <p class="tool-card__desc">Convert between JPG, PNG, WebP, and BMP formats. Batch convert multiple images at once with custom quality settings.</p>
         <div class="tool-card__meta">
@@ -625,7 +614,7 @@
         </div>
       </a>
       <a href="pages/image#pdf" class="tool-card">
-        <div class="tool-card__icon">📄</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf"></use></svg></div>
         <div class="tool-card__name">Image to PDF</div>
         <p class="tool-card__desc">Combine multiple images into a single PDF document. Choose page size, orientation, and margin. Each image becomes one page.</p>
         <div class="tool-card__meta">
@@ -635,7 +624,7 @@
         </div>
       </a>
       <a href="pages/image-webp" class="tool-card">
-        <div class="tool-card__icon">🌐</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#image-webp"></use></svg></div>
         <div class="tool-card__name">Image to WebP</div>
         <p class="tool-card__desc">Convert JPG, PNG, GIF, and AVIF images to WebP format. Batch convert multiple files with quality control. 25–35% smaller than JPEG with better quality.</p>
         <div class="tool-card__meta">
@@ -648,12 +637,12 @@
 
     <!-- Password -->
     <div class="section-head" data-section="tools" style="margin-top:48px;">
-      <h2 class="section-head__title">🔑 <span>Password</span> Generator</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#password"></use></svg> <span>Password</span> Generator</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/password" class="tool-card">
-        <div class="tool-card__icon">🔑</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#password"></use></svg></div>
         <div class="tool-card__name">Password Generator</div>
         <p class="tool-card__desc">Generate cryptographically secure passwords with custom length, character sets, and strength meter. Bulk generate up to 100 passwords at once.</p>
         <div class="tool-card__meta">
@@ -663,7 +652,7 @@
         </div>
       </a>
       <a href="pages/password#tab-passphrase" class="tool-card">
-        <div class="tool-card__icon">💬</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#passphrase"></use></svg></div>
         <div class="tool-card__name">Passphrase Generator</div>
         <p class="tool-card__desc">Generate memorable multi-word passphrases — easier to remember than random passwords and often stronger.</p>
         <div class="tool-card__meta">
@@ -676,12 +665,12 @@
 
     <!-- Utility Tools -->
     <div class="section-head" data-section="tools" style="margin-top:48px;">
-      <h2 class="section-head__title">🔧 <span>Utility</span> Tools</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#tools"></use></svg> <span>Utility</span> Tools</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/date-diff" class="tool-card">
-        <div class="tool-card__icon">📅</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#date-diff"></use></svg></div>
         <div class="tool-card__name">Date Difference Calculator</div>
         <p class="tool-card__desc">Find the exact number of days, weeks, months, and years between any two dates. Includes business days count.</p>
         <div class="tool-card__meta">
@@ -691,7 +680,7 @@
         </div>
       </a>
       <a href="pages/age" class="tool-card">
-        <div class="tool-card__icon">🎂</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#age"></use></svg></div>
         <div class="tool-card__name">Age Calculator</div>
         <p class="tool-card__desc">Calculate your exact age in years, months, and days from your birthday. Includes next birthday countdown and age on any date.</p>
         <div class="tool-card__meta">
@@ -701,7 +690,7 @@
         </div>
       </a>
       <a href="pages/pdf-merge" class="tool-card">
-        <div class="tool-card__icon">📎</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-merge"></use></svg></div>
         <div class="tool-card__name">PDF Merger</div>
         <p class="tool-card__desc">Combine multiple PDF files into one. Drag, drop and reorder your files, then download the merged PDF instantly — no upload required.</p>
         <div class="tool-card__meta">
@@ -711,7 +700,7 @@
         </div>
       </a>
       <a href="pages/pdf-split" class="tool-card">
-        <div class="tool-card__icon">✂️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-split"></use></svg></div>
         <div class="tool-card__name">PDF Splitter</div>
         <p class="tool-card__desc">Split a PDF into individual pages or extract a custom page range. Download each page separately or as a new combined PDF — all in-browser.</p>
         <div class="tool-card__meta">
@@ -721,7 +710,7 @@
         </div>
       </a>
       <a href="pages/pdf-images" class="tool-card">
-        <div class="tool-card__icon">🖼️</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-images"></use></svg></div>
         <div class="tool-card__name">PDF to Images</div>
         <p class="tool-card__desc">Convert each PDF page into a PNG or JPG image. Choose resolution, preview all pages, then download individually or grab everything as a ZIP.</p>
         <div class="tool-card__meta">
@@ -731,7 +720,7 @@
         </div>
       </a>
       <a href="pages/tts" class="tool-card">
-        <div class="tool-card__icon">🔊</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#tts"></use></svg></div>
         <div class="tool-card__name">Text to Speech</div>
         <p class="tool-card__desc">Convert text to spoken audio using your browser's built-in voices. Adjust speed, pitch and volume. Supports multiple languages — 100% client-side.</p>
         <div class="tool-card__meta">
@@ -741,7 +730,7 @@
         </div>
       </a>
       <a href="pages/word-count" class="tool-card">
-        <div class="tool-card__icon">📝</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#word-count"></use></svg></div>
         <div class="tool-card__name">Word Counter</div>
         <p class="tool-card__desc">Count words, characters, sentences and paragraphs in real time. Includes reading time and speaking time estimates. Instant, no button needed.</p>
         <div class="tool-card__meta">
@@ -751,7 +740,7 @@
         </div>
       </a>
       <a href="pages/base-convert" class="tool-card">
-        <div class="tool-card__icon">🔢</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#base-convert"></use></svg></div>
         <div class="tool-card__name">Base Converter</div>
         <p class="tool-card__desc">Convert between binary, octal, decimal, and hexadecimal instantly. Type in any field and all others update in real time.</p>
         <div class="tool-card__meta">
@@ -761,7 +750,7 @@
         </div>
       </a>
       <a href="pages/color-convert" class="tool-card">
-        <div class="tool-card__icon">🎨</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#color-convert"></use></svg></div>
         <div class="tool-card__name">Color Converter</div>
         <p class="tool-card__desc">Convert between HEX, RGB, HSL, HSV and CMYK instantly. Includes a color picker, preset swatches and one-click copy for each format.</p>
         <div class="tool-card__meta">
@@ -774,12 +763,12 @@
 
     <!-- QR Code -->
     <div class="section-head" data-section="tools" style="margin-top:48px;">
-      <h2 class="section-head__title">⬛ <span>QR Code</span> Tools</h2>
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#qrcode"></use></svg> <span>QR Code</span> Tools</h2>
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
       <a href="pages/qrcode" class="tool-card">
-        <div class="tool-card__icon">⬛</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#qrcode"></use></svg></div>
         <div class="tool-card__name">QR Code Generator</div>
         <p class="tool-card__desc">Generate QR codes from URLs, plain text, WiFi passwords, and contact cards. Download as PNG with custom colors and sizes.</p>
         <div class="tool-card__meta">
@@ -789,7 +778,7 @@
         </div>
       </a>
       <a href="pages/qrcode#tab-scan" class="tool-card">
-        <div class="tool-card__icon">🔍</div>
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#scan"></use></svg></div>
         <div class="tool-card__name">QR Code Scanner</div>
         <p class="tool-card__desc">Upload any QR code image to instantly extract its content — URLs, text, WiFi credentials, and more. All client-side.</p>
         <div class="tool-card__meta">
@@ -849,16 +838,8 @@
   </div>
 </footer>
 
-<script src="js/utils.js"></script>
+<script src="js/utils.js?v=fluent1"></script>
 <script src="js/theme.js"></script>
-<script>
-  // Navbar hamburger
-  document.addEventListener('DOMContentLoaded', () => {
-    const hamburger = document.querySelector('.hamburger');
-    const nav = document.querySelector('.navbar__nav');
-    if (hamburger && nav) hamburger.addEventListener('click', () => nav.classList.toggle('open'));
-  });
-</script>
 <script>
 (function () {
   var bar = document.getElementById('cw-filter-bar');
@@ -894,7 +875,9 @@
       card.getAttribute('href') || '',
       name ? name.textContent : ''
     ].join(' ').toLowerCase();
-    return haystack.indexOf(query) !== -1;
+    return query.split(/\s+/).every(function (term) {
+      return haystack.indexOf(term) !== -1;
+    });
   }
 
   function syncRecentSection(query) {
@@ -979,14 +962,26 @@
     if (!section || !grid) return;
     const search = document.getElementById('cw-tool-search');
     const hasQuery = Boolean(search && search.value.trim());
+    // History stores page-level links; use the first directory card for each page.
+    const cards = new Map();
+    const pageKey = href => href.split(/[?#]/)[0].replace(/\.html$/, '');
+    document.querySelectorAll('section[data-category] a.tool-card').forEach(card => {
+      const key = pageKey(card.href);
+      if (!cards.has(key)) cards.set(key, card);
+    });
+    for (const entry of recent) {
+      if (typeof entry?.href !== 'string') continue;
+      const key = pageKey(new URL(entry.href, document.baseURI).href);
+      const source = cards.get(key);
+      if (!source) continue;
+      const card = source.cloneNode(true);
+      card.hidden = false;
+      card.style.removeProperty('display');
+      grid.appendChild(card);
+      cards.delete(key);
+    }
+    if (!grid.childElementCount) return;
     section.setAttribute('data-has-recent', 'true');
-    grid.innerHTML = recent.map(r => `
-      <a href="${r.href}" class="tool-card">
-        <div class="tool-card__icon">${r.icon}</div>
-        <div class="tool-card__name">${r.name}</div>
-        ${r.desc ? `<p class="tool-card__desc">${r.desc}</p>` : ''}
-        <div class="tool-card__meta"><span class="tool-card__arrow">→</span></div>
-      </a>`).join('');
     section.hidden = hasQuery;
     section.style.display = hasQuery ? 'none' : '';
   } catch (_) {}

@@ -213,13 +213,18 @@ const Utils = (() => {
   function initNavbar() {
     const hamburger = document.querySelector('.hamburger');
     const nav       = document.querySelector('.navbar__nav');
+    if (!nav || nav.dataset.initialized) return;
+    nav.dataset.initialized = 'true';
     if (hamburger && nav) {
-      hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.addEventListener('click', () => {
+        hamburger.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+      });
     }
     // Mobile accordion: tap dropdown parent to expand/collapse
     document.querySelectorAll('.navbar__nav .dropdown > a').forEach(a => {
       a.addEventListener('click', e => {
-        if (window.innerWidth <= 768) {
+        if (hamburger && getComputedStyle(hamburger).display !== 'none') {
           e.preventDefault();
           const li = a.closest('.dropdown');
           const isOpen = li.classList.contains('mobile-open');
@@ -246,14 +251,10 @@ const Utils = (() => {
     // Track recently used tool
     const activeToolLink = document.querySelector('.navbar__nav .dropdown__menu a.active');
     if (activeToolLink) {
-      const icon = activeToolLink.textContent.trim().split(' ')[0]; // first emoji
-      const name = activeToolLink.textContent.trim().replace(/^\p{Emoji}\s*/u, ''); // rest after emoji
       const href = activeToolLink.getAttribute('href').split('#')[0];
       try {
-        const metaDesc = document.querySelector('meta[name="description"]');
-        const desc = metaDesc ? metaDesc.content.slice(0, 120) : '';
         const rootHref = window.location.pathname.includes('/pages/') ? 'pages/' + href : href;
-        const entry = { name, icon, href: rootHref, desc, ts: Date.now() };
+        const entry = { href: rootHref, ts: Date.now() };
         const recent = JSON.parse(localStorage.getItem('cw-recent2') || '[]');
         const filtered = recent.filter(r => r.href !== entry.href);
         filtered.unshift(entry);
@@ -456,10 +457,36 @@ const Utils = (() => {
     footer.before(sec);
   }
 
+  // Shared menus and related links use the same symbols as the tool pages.
+  function initToolIcons() {
+    const sprite = new URL('../css/fluent.svg', document.querySelector('script[src*="js/utils.js"]').src);
+    const categories = { Home: 'home', Crypto: 'aes', Hash: 'sha256', Encoding: 'encoding',
+      Media: 'media', Image: 'image', Tools: 'tools', Audio: 'audio', Video: 'video' };
+    document.querySelectorAll('.navbar__nav a, .dropdown__col-head, .related-tools__item').forEach(link => {
+      const node = link.firstChild;
+      if (!node || node.nodeType !== Node.TEXT_NODE) return;
+      const label = node.data.trim().replace(/^(?:[^a-zA-Z\s]+|0x|&lt;&gt;)\s+/, '');
+      const page = link.pathname?.split('/').pop().replace(/\.html$/, '');
+      const tab = link.hash?.replace(/^#(tab-)?/, '');
+      const id = categories[label] || (tab === 'hmac' ? 'hash' : tab) || (page === 'privacy' ? 'hash' : page);
+      if (!id) return;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'cw-icon');
+      svg.setAttribute('aria-hidden', 'true');
+      const use = document.createElementNS(svg.namespaceURI, 'use');
+      use.setAttribute('href', sprite.href + '#' + id);
+      svg.append(use);
+      node.data = ' ' + label + ' ';
+      link.prepend(svg);
+    });
+  }
+
   // Init back-to-top on every page
+  document.addEventListener('DOMContentLoaded', initNavbar);
   document.addEventListener('DOMContentLoaded', initBackToTop);
   document.addEventListener('DOMContentLoaded', initAnalytics);
   document.addEventListener('DOMContentLoaded', initRelatedTools);
+  document.addEventListener('DOMContentLoaded', initToolIcons);
   document.addEventListener('DOMContentLoaded', fetchAndDisplayCounts);
 
   return {

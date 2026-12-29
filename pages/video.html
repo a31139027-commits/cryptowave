@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,38 +200,29 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout tool-layout--wide">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">🎬 <span>Video</span> Converter</h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video"></use></svg> <span>Video</span> Converter</h1>
       
     </div>
+    <div class="tool-controls">
 
     <!-- Status -->
     <div id="video-status" class="alert alert--info">
       <span class="alert__icon">⏳</span> Checking browser capabilities…
     </div>
 
-    <div class="mode-grid" aria-label="Conversion modes">
-      <div class="mode-card mode-card--active">
-        <div class="mode-card__eyebrow">Current mode</div>
-        <h2 class="mode-card__title">Private Local Mode</h2>
-        <p class="mode-card__text">Files stay on your device. Best for small files, quick remuxing, trimming, and privacy-sensitive videos.</p>
-      </div>
-      <div class="mode-card">
-        <div class="mode-card__eyebrow">Demand test</div>
-        <h2 class="mode-card__title">Fast Cloud Mode</h2>
-        <p class="mode-card__text">Planned for large files that need server-side speed. Upload would be required.</p>
-        <button class="btn btn--ghost" id="video-cloud-request" type="button">Request this</button>
-      </div>
-    </div>
 
     <div id="video-size-hint" class="alert alert--info hidden" aria-live="polite"></div>
 
     <!-- Drop Zone -->
+    <div class="studio-workspace">
+    <section class="studio-files">
+      <h2>Files</h2>
     <div id="video-drop-zone" class="drop-zone">
-      <div class="drop-zone__icon">🎬</div>
+      <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video"></use></svg></div>
       <div class="drop-zone__title">Drop video files here</div>
       <div class="drop-zone__sub">or tap / click to browse</div>
       <input type="file" id="video-file-input" multiple accept="video/*" style="display:none;" />
@@ -253,9 +244,10 @@
     <div id="video-file-list" class="file-list"></div>
 
     <!-- Settings -->
-    <div class="panel" style="margin-top:20px;">
+    </section>
+    <div class="panel studio-settings">
       <div class="panel__head">
-        <div class="panel__head-icon">⚙</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
         <div class="panel__head-title">Conversion Settings</div>
       </div>
 
@@ -324,12 +316,13 @@
 
       <div class="btn-group">
         <button class="btn btn--primary btn--lg" id="video-convert-btn" disabled>
-          🎬 Convert Video
+          Convert Video
         </button>
       </div>
     </div>
 
     <!-- Progress -->
+    </div>
     <div id="video-progress-wrap" class="panel hidden" style="margin-top:14px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
         <span class="output-label">Progress</span>
@@ -344,9 +337,23 @@
     <div id="video-result-list" style="margin-top:14px;"></div>
 
     <!-- Format Guide -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="mode-grid" aria-label="Conversion modes">
+      <div class="mode-card mode-card--active">
+        <div class="mode-card__eyebrow">Current mode</div>
+        <h2 class="mode-card__title">Private Local Mode</h2>
+        <p class="mode-card__text">Files stay on your device. Best for small files, quick remuxing, trimming, and privacy-sensitive videos.</p>
+      </div>
+      <div class="mode-card">
+        <div class="mode-card__eyebrow">Demand test</div>
+        <h2 class="mode-card__title">Fast Cloud Mode</h2>
+        <p class="mode-card__text">Planned for large files that need server-side speed. Upload would be required.</p>
+        <button class="btn btn--ghost" id="video-cloud-request" type="button">Request this</button>
+      </div>
+    </div>
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">📋</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#list"></use></svg></div>
         <h2 class="panel__head-title">Format Guide — Which to Choose?</h2>
       </div>
       <div style="display:grid;gap:10px;">
@@ -381,7 +388,7 @@
 
     <!-- Info -->
     <div class="panel" style="margin-top:14px;">
-      <div class="panel__head"><div class="panel__head-icon">📖</div><h2 class="panel__head-title">How It Works</h2></div>
+      <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">How It Works</h2></div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
         This converter uses <strong>FFmpeg.wasm</strong> — a WebAssembly port of the industry-standard FFmpeg library compiled to run entirely in your browser. Your video files are <strong>never uploaded to any server</strong>. All processing happens locally on your device. The FFmpeg WASM binary (~30MB) is downloaded once from a CDN and cached by your browser.
       </p>
@@ -392,12 +399,11 @@
       </div>
     </div>
 
-  </div>
 
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -434,6 +440,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -463,7 +470,7 @@
     <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
   </div>
 </footer>
-<script src="../js/utils.js?v=ffmpeg-lazy-20260629"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/conversion-metrics.js"></script>
 <script src="../js/modules/video.js?v=metrics-1"></script>

@@ -54,7 +54,6 @@ const HashModule = (() => {
 
   function init() {
     const hashBtn = document.getElementById('hash-btn');
-    if (!hashBtn) return;
 
     const inputEl  = document.getElementById('hash-input');
     const algoEl   = document.getElementById('hash-algo');
@@ -79,7 +78,7 @@ const HashModule = (() => {
 
     Utils.initTabs(document.querySelector('.tabs-container') || document.body);
 
-    hashBtn.addEventListener('click', async () => {
+    hashBtn?.addEventListener('click', async () => {
       if (!Utils.requireField(inputEl, 'Input text')) return;
       Utils.setLoading(hashBtn, true);
       try {
@@ -147,7 +146,7 @@ const HashModule = (() => {
     });
 
     // Auto-hash on input (debounced) for the main section
-    inputEl.addEventListener('input', Utils.debounce(async () => {
+    inputEl?.addEventListener('input', Utils.debounce(async () => {
       const val = inputEl.value;
       if (!val) return;
       try {

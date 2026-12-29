@@ -137,7 +137,7 @@
       Utils.showToast('❌ ' + err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = '✂️ Extract Selected Pages';
+      btn.textContent = 'Extract Selected Pages';
     }
   }
 

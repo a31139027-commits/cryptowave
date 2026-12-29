@@ -112,7 +112,7 @@
       console.error(err);
     } finally {
       mergeBtn.disabled = files.length < 2;
-      mergeBtn.textContent = '🔗 Merge & Download PDF';
+      mergeBtn.textContent = 'Merge & Download PDF';
     }
   }
 

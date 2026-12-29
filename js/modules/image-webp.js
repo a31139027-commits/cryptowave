@@ -180,7 +180,7 @@
         }
       }
 
-      Utils.setLoading(convertBtn, false, '🌐 Convert to WebP');
+      Utils.setLoading(convertBtn, false);
       if (successCount > 0) {
         Utils.showToast('✓ Converted ' + successCount + ' image' + (successCount > 1 ? 's' : '') + ' to WebP');
         resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });

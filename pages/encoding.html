@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <style>
     .jwt-section .output-label { display:block; margin-bottom:4px; }
     pre.json-view {
@@ -197,26 +197,27 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">⇄ <span>Encoding</span> &amp; Decoding</h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#encoding"></use></svg> <span>Encoding</span> &amp; Decoding</h1>
       <p class="tool-header__sub">Base64, Hex, URL encoding, HTML entities, and JWT inspection.</p>
     </div>
+    <div class="tool-controls">
 
     <div class="tabs-container">
       <div class="tabs" style="flex-wrap:wrap;">
-        <button class="tab-btn active" data-tab="tab-b64">Base64</button>
-        <button class="tab-btn" data-tab="tab-hex">Hex</button>
-        <button class="tab-btn" data-tab="tab-url">URL Encode</button>
-        <button class="tab-btn" data-tab="tab-html-ent">HTML Entities</button>
-        <button class="tab-btn" data-tab="tab-jwt">JWT Decoder</button>
+        <button class="tab-btn active" data-tab="tab-b64"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#encoding"></use></svg> Base64</button>
+        <button class="tab-btn" data-tab="tab-hex"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#hex"></use></svg> Hex</button>
+        <button class="tab-btn" data-tab="tab-url"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#url"></use></svg> URL Encode</button>
+        <button class="tab-btn" data-tab="tab-html-ent"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#html-ent"></use></svg> HTML Entities</button>
+        <button class="tab-btn" data-tab="tab-jwt"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#jwt"></use></svg> JWT Decoder</button>
       </div>
 
       <!-- ── Base64 ── -->
       <div class="tab-panel active" id="tab-b64">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">64</div><h2 class="panel__head-title">Base64 Encode / Decode</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#encoding"></use></svg></div><h2 class="panel__head-title">Base64 Encode / Decode</h2></div>
           <div class="form-group" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
             <label class="check-item">
               <input type="checkbox" id="b64-urlsafe" />
@@ -243,7 +244,7 @@
       <!-- ── Hex ── -->
       <div class="tab-panel" id="tab-hex">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">0x</div><h2 class="panel__head-title">Hex Encode / Decode</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#hex"></use></svg></div><h2 class="panel__head-title">Hex Encode / Decode</h2></div>
           <div class="form-group">
             <label for="hex-input">Input</label>
             <textarea id="hex-input" placeholder="Enter text to encode, or hex string to decode (e.g. 48656c6c6f)…" rows="5" spellcheck="false"></textarea>
@@ -263,7 +264,7 @@
       <!-- ── URL ── -->
       <div class="tab-panel" id="tab-url">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">%</div><h2 class="panel__head-title">URL Encode / Decode</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#url"></use></svg></div><h2 class="panel__head-title">URL Encode / Decode</h2></div>
           <div class="form-group">
             <label for="url-input">Input</label>
             <textarea id="url-input" placeholder="Enter text to percent-encode, or encoded string to decode…" rows="5" spellcheck="false"></textarea>
@@ -283,7 +284,7 @@
       <!-- ── HTML Entities ── -->
       <div class="tab-panel" id="tab-html-ent">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">&lt;&gt;</div><h2 class="panel__head-title">HTML Entities Encode / Decode</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#html-ent"></use></svg></div><h2 class="panel__head-title">HTML Entities Encode / Decode</h2></div>
           <div class="form-group">
             <label for="html-input">Input</label>
             <textarea id="html-input" placeholder="Enter HTML or plain text to encode/decode entities…" rows="5" spellcheck="false"></textarea>
@@ -303,7 +304,7 @@
       <!-- ── JWT ── -->
       <div class="tab-panel" id="tab-jwt">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">JWT</div><h2 class="panel__head-title">JWT Decoder</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#jwt"></use></svg></div><h2 class="panel__head-title">JWT Decoder</h2></div>
           <div class="alert alert--warning" style="margin-bottom:0;">
             <span class="alert__icon">⚠</span>
             <div>This tool <strong>decodes</strong> JWTs for inspection only — it does <strong>not verify</strong> the signature. Never trust unverified tokens in production.</div>
@@ -314,7 +315,7 @@
             <textarea id="jwt-input" placeholder="Paste your JWT token here (eyJ…)…" rows="4" spellcheck="false"></textarea>
           </div>
           <div class="btn-group">
-            <button class="btn btn--primary" id="jwt-decode-btn">🔍 Decode Token</button>
+            <button class="btn btn--primary" id="jwt-decode-btn">Decode Token</button>
           </div>
         </div>
         <div class="panel">
@@ -324,12 +325,12 @@
       </div>
     </div>
 
-  </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -351,6 +352,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -381,7 +383,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/encoding.js"></script>
 <script>

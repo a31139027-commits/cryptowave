@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
   <style>
     .img-preview-grid {
       display: flex; flex-wrap: wrap; gap: 10px;
@@ -225,25 +225,26 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title">🖼️ <span>Image</span> Tools</h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image"></use></svg> <span>Image</span> Tools</h1>
       <p class="tool-header__sub">Compress images, convert between formats, and create PDFs — all in your browser. No uploads, no servers.</p>
     </div>
+    <div class="tool-controls">
 
     <div class="tabs-container">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-compress">🗜️ Compress</button>
-        <button class="tab-btn" data-tab="tab-convert">⇄ Convert Format</button>
-        <button class="tab-btn" data-tab="tab-pdf">📄 Image to PDF</button>
+        <button class="tab-btn active" data-tab="tab-compress"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image"></use></svg> Compress</button>
+        <button class="tab-btn" data-tab="tab-convert"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> Convert Format</button>
+        <button class="tab-btn" data-tab="tab-pdf"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf"></use></svg> Image to PDF</button>
       </div>
 
       <!-- ── Compress Tab ── -->
       <div class="tab-panel active" id="tab-compress">
         <div class="drop-zone" id="img-drop-zone" style="padding:36px 24px;">
-          <div class="drop-zone__icon">🗜️</div>
+          <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image"></use></svg></div>
           <div class="drop-zone__title">Drop images here to compress</div>
           <div class="drop-zone__sub">or tap / click to browse</div>
           <input type="file" id="img-file-input" multiple accept="image/*" style="display:none;" />
@@ -260,7 +261,7 @@
 
         <div class="panel" style="margin-top:16px;">
           <div class="panel__head">
-            <div class="panel__head-icon">⚙</div>
+            <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
             <div class="panel__head-title">Compression Settings</div>
           </div>
 
@@ -294,7 +295,7 @@
           </div>
 
           <div class="btn-group">
-            <button class="btn btn--primary btn--lg" id="img-compress-btn" disabled>🗜️ Compress Images</button>
+            <button class="btn btn--primary btn--lg" id="img-compress-btn" disabled>Compress Images</button>
           </div>
         </div>
 
@@ -304,7 +305,7 @@
       <!-- ── Convert Tab ── -->
       <div class="tab-panel" id="tab-convert">
         <div class="drop-zone" id="conv-drop-zone" style="padding:36px 24px;">
-          <div class="drop-zone__icon">⇄</div>
+          <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg></div>
           <div class="drop-zone__title">Drop images to convert format</div>
           <div class="drop-zone__sub">or tap / click to browse</div>
           <input type="file" id="conv-file-input" multiple accept="image/*" style="display:none;" />
@@ -318,7 +319,7 @@
 
         <div class="panel" style="margin-top:16px;">
           <div class="panel__head">
-            <div class="panel__head-icon">⚙</div>
+            <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
             <div class="panel__head-title">Conversion Settings</div>
           </div>
 
@@ -357,7 +358,7 @@
         </div>
 
         <div class="drop-zone" id="pdf-drop-zone" style="padding:36px 24px;">
-          <div class="drop-zone__icon">📄</div>
+          <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf"></use></svg></div>
           <div class="drop-zone__title">Drop images to convert to PDF</div>
           <div class="drop-zone__sub">Multiple images = multiple pages</div>
           <input type="file" id="pdf-file-input" multiple accept="image/*" style="display:none;" />
@@ -373,7 +374,7 @@
 
         <div class="panel" style="margin-top:16px;">
           <div class="panel__head">
-            <div class="panel__head-icon">⚙</div>
+            <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
             <div class="panel__head-title">PDF Settings</div>
           </div>
 
@@ -406,7 +407,7 @@
           </div>
 
           <div class="btn-group">
-            <button class="btn btn--primary btn--lg" id="pdf-btn" disabled>📄 Create PDF</button>
+            <button class="btn btn--primary btn--lg" id="pdf-btn" disabled>Create PDF</button>
           </div>
         </div>
 
@@ -416,8 +417,9 @@
     </div>
 
     <!-- Info -->
-    <div class="panel" style="margin-top:16px;">
-      <div class="panel__head"><div class="panel__head-icon">📖</div><h2 class="panel__head-title">How It Works</h2></div>
+    </div>
+    <div class="panel tool-reference">
+      <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">How It Works</h2></div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
         All image processing uses the browser's native <strong>Canvas API</strong>. Your images are never uploaded to any server — everything runs locally. The PDF feature uses <strong>jsPDF</strong>, an open-source JavaScript library.
       </p>
@@ -428,12 +430,11 @@
       </div>
     </div>
 
-  </div>
 
     <!-- How it works -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">⚙️</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
         <h2 class="panel__head-title">How Image Compression Works</h2>
       </div>
       <div style="padding:16px 20px;font-size:0.875rem;line-height:1.75;color:var(--text-secondary);">
@@ -452,7 +453,7 @@
     <!-- FAQ -->
     <div class="panel" style="margin-top:24px;">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -489,6 +490,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -519,7 +521,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/conversion-metrics.js"></script>
 <script src="../js/modules/image.js?v=metrics-1"></script>

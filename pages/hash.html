@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -197,24 +197,25 @@
 </nav>
 
 <main class="tool-page">
-  <div class="container container--narrow">
+  <div class="container tool-layout">
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title"><span>Hash</span> Generator</h1>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#hash"></use></svg> <span>Hash</span> Generator</h1>
       <p class="tool-header__sub">Generate cryptographic hashes, HMAC signatures, and Bcrypt password hashes.</p>
     </div>
+    <div class="tool-controls">
 
     <div class="tabs-container">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-hash">SHA / MD5</button>
-        <button class="tab-btn" data-tab="tab-hmac">HMAC</button>
-        <button class="tab-btn" data-tab="tab-bcrypt">Bcrypt</button>
+        <button class="tab-btn active" data-tab="tab-hash"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#sha256"></use></svg> SHA / MD5</button>
+        <button class="tab-btn" data-tab="tab-hmac"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#hash"></use></svg> HMAC</button>
+        <button class="tab-btn" data-tab="tab-bcrypt"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#bcrypt"></use></svg> Bcrypt</button>
       </div>
 
       <!-- ── SHA / MD5 ── -->
       <div class="tab-panel active" id="tab-hash">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">#</div><h2 class="panel__head-title">Hash Generator</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#sha256"></use></svg></div><h2 class="panel__head-title">Hash Generator</h2></div>
           <div class="form-row">
             <div class="form-group" style="flex:1;">
               <label for="hash-algo">Algorithm</label>
@@ -232,7 +233,7 @@
             <textarea id="hash-input" placeholder="Enter text to hash…" rows="5" spellcheck="false"></textarea>
           </div>
           <div class="btn-group">
-            <button class="btn btn--primary" id="hash-btn">⚡ Generate Hash</button>
+            <button class="btn btn--primary" id="hash-btn">Generate Hash</button>
             <button class="btn btn--secondary" id="hash-clear">✕ Clear</button>
           </div>
         </div>
@@ -248,7 +249,7 @@
       <!-- ── HMAC ── -->
       <div class="tab-panel" id="tab-hmac">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">🛡️</div><h2 class="panel__head-title">HMAC Generator</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#hash"></use></svg></div><h2 class="panel__head-title">HMAC Generator</h2></div>
           <div class="alert alert--info" style="margin-bottom:0;">
             <span class="alert__icon">ℹ</span>
             <div>HMAC (Hash-based Message Authentication Code) verifies both data integrity and authenticity using a shared secret key.</div>
@@ -273,7 +274,7 @@
             <input type="text" id="hmac-key" placeholder="Enter HMAC secret key" autocomplete="off" spellcheck="false" />
           </div>
           <div class="btn-group">
-            <button class="btn btn--primary" id="hmac-btn">⚡ Generate HMAC</button>
+            <button class="btn btn--primary" id="hmac-btn">Generate HMAC</button>
           </div>
           <div class="divider"></div>
           <div class="output-header"><span class="output-label">HMAC Output</span></div>
@@ -284,7 +285,7 @@
       <!-- ── Bcrypt ── -->
       <div class="tab-panel" id="tab-bcrypt">
         <div class="panel">
-          <div class="panel__head"><div class="panel__head-icon">🔑</div><h2 class="panel__head-title">Bcrypt Password Hashing</h2></div>
+          <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#hash"></use></svg></div><h2 class="panel__head-title">Bcrypt Password Hashing</h2></div>
           <div class="alert alert--info" style="margin-bottom:0;">
             <span class="alert__icon">ℹ</span>
             <div>Bcrypt is designed for hashing passwords. Higher rounds = slower = more secure. Default of 10 is a good balance for most applications.</div>
@@ -310,7 +311,7 @@
             <input type="text" id="bcrypt-hash-field" placeholder="Paste existing bcrypt hash here to verify…" spellcheck="false" />
           </div>
           <div class="btn-group">
-            <button class="btn btn--primary" id="bcrypt-btn">⚡ Hash Password</button>
+            <button class="btn btn--primary" id="bcrypt-btn">Hash Password</button>
             <button class="btn btn--ghost" id="bcrypt-verify-btn">✓ Verify Hash</button>
           </div>
           <div class="divider"></div>
@@ -320,12 +321,12 @@
       </div>
     </div>
 
-  </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    </div>
+    <div class="panel tool-reference">
       <div class="panel__head">
-        <div class="panel__head-icon">❓</div>
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
@@ -360,6 +361,7 @@
 
       </div>
     </div>
+  </div>
 </main>
 
 <footer class="footer">
@@ -394,7 +396,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
 <!-- bcryptjs -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js" integrity="sha384-qGFE4FIJLgCFuYs3nzg39XpCtvT5AZUhaBdjB3e1+vpKQa03AkyWOyBSFb9OcQ/g" crossorigin="anonymous"></script>
-<script src="../js/utils.js"></script>
+<script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/hash.js"></script>
 <script>
