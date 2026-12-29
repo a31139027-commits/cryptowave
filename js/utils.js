@@ -207,6 +207,16 @@ const Utils = (() => {
         if (target) target.classList.add('active');
       });
     });
+    // Both short directory links (#pdf) and menu links (#tab-pdf) are public.
+    function selectLinkedTab() {
+      const key = location.hash.slice(1).replace(/^tab-/, '');
+      const button = key
+        ? Array.from(btns).find(btn => btn.dataset.tab === 'tab-' + key)
+        : btns[0];
+      if (button && !button.classList.contains('active')) button.click();
+    }
+    if (location.hash) selectLinkedTab();
+    window.addEventListener('hashchange', selectLinkedTab);
   }
 
   /** Navbar hamburger toggle */

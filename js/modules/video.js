@@ -256,6 +256,13 @@ const VideoModule = (() => {
         if (qualityGroup) qualityGroup.style.opacity = isGif ? '0.4' : '1';
         if (audioGroup)   audioGroup.style.opacity   = isGif ? '0.4' : '1';
       });
+      function selectGif() {
+        if (location.hash !== '#gif') return;
+        outputFmt.value = 'gif';
+        outputFmt.dispatchEvent(new Event('change'));
+      }
+      selectGif();
+      window.addEventListener('hashchange', selectGif);
     }
 
     // Drop zone
