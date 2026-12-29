@@ -414,6 +414,7 @@ const Utils = (() => {
   /** Inject related tools section before footer */
   function initRelatedTools() {
     var RELATED = {
+      'mp4-to-gif': [['Video Converter','video'],['Video Crop','video-crop'],['Video Trim','video-trim']],
       'aes':           [['🔑 DES Encryption','des'],['🔐 3DES Encryption','tripledes'],['🔒 RSA Encryption','rsa'],['# Hash Generator','hash']],
       'des':           [['🔐 AES Encryption','aes'],['🔐 3DES Encryption','tripledes'],['🔒 RSA Encryption','rsa'],['# Hash Generator','hash']],
       'tripledes':     [['🔐 AES Encryption','aes'],['🔑 DES Encryption','des'],['🔒 RSA Encryption','rsa'],['# Hash Generator','hash']],
@@ -470,7 +471,7 @@ const Utils = (() => {
   // Shared menus and related links use the same symbols as the tool pages.
   function initToolIcons() {
     const sprite = new URL('../css/fluent.svg', document.querySelector('script[src*="js/utils.js"]').src);
-    const categories = { Home: 'home', Crypto: 'aes', Hash: 'sha256', Encoding: 'encoding',
+    const categories = { 'MP4 to GIF': 'gif', Home: 'home', Crypto: 'aes', Hash: 'sha256', Encoding: 'encoding',
       Media: 'media', Image: 'image', Tools: 'tools', Audio: 'audio', Video: 'video' };
     document.querySelectorAll('.navbar__nav a, .dropdown__col-head, .related-tools__item').forEach(link => {
       const node = link.firstChild;

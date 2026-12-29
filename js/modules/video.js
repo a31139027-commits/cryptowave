@@ -103,6 +103,26 @@ const VideoModule = (() => {
     const inputName  = `in_${Date.now()}.${getExt(file.name)}`;
     const outputName = `out_${Date.now()}.${fmt.ext}`;
 
+    if (outputFormat === 'gif' && options.clip) {
+      const { start, duration, width } = options.clip;
+      const palette = outputName + '.png';
+      const input = ['-ss', String(start), '-t', String(duration), '-i', inputName];
+      const filter = `fps=${fps},scale=${width}:-1:flags=lanczos`;
+      try {
+        ffmpeg.FS('writeFile', inputName, await window._fetchFile(file));
+        await ffmpeg.run(...input, '-vf', filter + ',palettegen', palette);
+        await ffmpeg.run(...input, '-i', palette, '-lavfi',
+          '[0:v]' + filter + '[frames];[frames][1:v]paletteuse', '-loop', '0', outputName);
+        const data = ffmpeg.FS('readFile', outputName);
+        if (!data.length || data[data.length - 1] !== 0x3b) throw new Error('Incomplete GIF');
+        return { data, mime: fmt.mime, ext: fmt.ext };
+      } finally {
+        for (const name of [inputName, palette, outputName]) {
+          try { ffmpeg.FS('unlink', name); } catch (_) {}
+        }
+      }
+    }
+
     ffmpeg.FS('writeFile', inputName, await window._fetchFile(file));
 
     const args = ['-i', inputName];

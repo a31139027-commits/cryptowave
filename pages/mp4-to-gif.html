@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="../js/analytics-loader.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP4 to GIF Converter Online | CryptoWave</title>
+  <meta name="description" content="Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cryptowaveapp.com/pages/mp4-to-gif" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://cryptowaveapp.com/pages/mp4-to-gif" />
+  <meta property="og:title"       content="MP4 to GIF Converter Online | CryptoWave" />
+  <meta property="og:description" content="Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video." />
+  <meta property="og:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <meta property="og:site_name"   content="CryptoWave" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="MP4 to GIF Converter Online | CryptoWave" />
+  <meta name="twitter:description" content="Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video." />
+  <meta name="twitter:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MP4 to GIF Converter",
+  "description": "Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video.",
+  "url": "https://cryptowaveapp.com/pages/mp4-to-gif",
+  "operatingSystem": "Any",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <style>
+    .gif-preview { width:100%; max-height:340px; object-fit:contain; background:var(--bg-input); border-radius:6px; }
+    #gif-form .form-group { min-width:0; }
+    #gif-form input, #gif-form select { width:100%; }
+    #gif-form .form-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #gif-form .btn--primary { margin-top:18px; }
+    #gif-status { margin-top:12px; overflow-wrap:anywhere; }
+    #gif-output { margin-top:20px; }
+    #gif-output img { display:block; max-width:100%; max-height:400px; margin:auto; }
+    #gif-output .btn { margin-top:16px; }
+    #gif-drop:not([hidden]) { display:block; text-transform:none; letter-spacing:0; }
+    #gif-drop[hidden] { display:none; }
+    #gif-drop:focus-within { outline:2px solid var(--accent); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="../og-image2-removebg-preview.png" alt="CryptoWave" /></div>
+      Crypto<span>Wave</span>
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="../">🏠 Home</a></li>
+
+      <li class="dropdown">
+        <a href="aes">🔐 Crypto <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="aes">🔒 AES Encryption</a>
+          <a href="rsa">🗝️ RSA Encryption</a>
+          <div class="dropdown__divider"></div>
+          <a href="des">🔓 DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
+          <a href="tripledes">🔐 Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="sha256"># Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="sha256">🔏 SHA / MD5</a>
+          <a href="hash#tab-hmac">🛡️ HMAC</a>
+          <a href="bcrypt">🔑 Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="encoding">⇄ Encoding <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="encoding">64 Base64</a>
+          <a href="encoding#tab-hex">0x Hex</a>
+          <a href="encoding#tab-url">% URL Encode</a>
+          <a href="encoding#tab-html-ent">&lt;&gt; HTML Entities</a>
+          <a href="encoding#tab-jwt">JWT Decoder</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="audio">🎵 Media <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head">🎵 Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="audio">🎵 Audio Converter</a>
+            <a href="audio-cut">✂️ Audio Cutter</a>
+            <a href="audio-merge">🔗 Audio Merger</a>
+            <a href="audio-volume">🔊 Audio Volume</a>
+            <a href="audio-reverse">🔄 Audio Reverse</a>
+            <a href="audio-pitch">🎼 Audio Pitch</a>
+            <a href="mp4-to-mp3">🎵 MP4 to MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head">🎬 Video</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="video">🎬 Video Converter</a>
+            <a href="mp4-to-gif">MP4 to GIF</a>
+            <a href="video-trim">✂️ Video Trimmer</a>
+            <a href="video-merge">🔗 Video Merger</a>
+            <a href="video-rotate">🔄 Video Rotate/Flip</a>
+            <a href="video-speed">⏩ Video Speed</a>
+            <a href="video-loop">🔁 Video Loop</a>
+            <a href="video-volume">🔊 Video Volume</a>
+            <a href="video-crop">✂️ Video Crop</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="image">🖼️ Image <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="image">🗜️ Compress</a>
+          <a href="image#convert">⇄ Convert Format</a>
+          <a href="image#pdf">📄 Image to PDF</a>
+          <a href="image-webp">🌐 Image to WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="password">🔧 Tools <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="password">🔑 Password Generator</a>
+          <a href="qrcode">⬛ QR Code</a>
+          <div class="dropdown__divider"></div>
+          <a href="date-diff">📅 Date Difference</a>
+          <a href="age">🎂 Age Calculator</a>
+          <div class="dropdown__divider"></div>
+          <a href="pdf-merge">📎 PDF Merger</a>
+          <a href="pdf-split">✂️ PDF Splitter</a>
+          <a href="pdf-images">🖼️ PDF to Images</a>
+          <a href="tts">🔊 Text to Speech</a>
+          <a href="word-count">📝 Word Counter</a>
+          <a href="base-convert">🔢 Base Converter</a>
+          <a href="color-convert">🎨 Color Converter</a>
+        </div></div>
+      </li>
+    </ul>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Toggle theme">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Light</span>
+    </button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <div class="container tool-layout tool-layout--wide">
+    <div class="tool-header">
+      <a class="tool-header__back" href="../">← Back to all tools</a>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#gif"></use></svg> <span>MP4 to GIF</span> Converter</h1>
+      <p class="tool-header__sub">Create a looping GIF from up to 15 seconds of video. Your MP4 stays on this device.</p>
+    </div>
+    <div class="tool-controls">
+      <div class="studio-workspace">
+        <section class="studio-files">
+          <h2>Source video</h2>
+          <label class="drop-zone" id="gif-drop">
+            <input class="sr-only" type="file" id="gif-file" accept="video/mp4,.mp4">
+            <span class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#video"></use></svg></span>
+            <span class="drop-zone__title">Choose or drop an MP4</span>
+          </label>
+          <div id="gif-source" hidden>
+            <video class="gif-preview" id="gif-video" controls playsinline muted></video>
+            <div class="btn-group">
+              <button class="btn btn--ghost" id="gif-mark">Set start to playhead</button>
+              <button class="btn btn--secondary" id="gif-replace">Change video</button>
+            </div>
+          </div>
+        </section>
+        <form class="panel studio-settings" id="gif-form">
+          <h2 class="panel__head panel__head-title">GIF settings</h2>
+          <div class="form-row">
+            <div class="form-group"><label for="gif-start">Start (s)</label><input id="gif-start" type="number" min="0" step="any" value="0" required></div>
+            <div class="form-group"><label for="gif-duration">Length (s)</label><input id="gif-duration" type="number" min="0.2" max="15" step="any" value="3" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="gif-width">Width</label><select id="gif-width"><option value="240">240 px</option><option value="320">320 px</option><option value="480" selected>480 px</option><option value="640">640 px</option></select></div>
+            <div class="form-group"><label for="gif-fps">Frame rate</label><select id="gif-fps"><option value="5">5 fps</option><option value="10" selected>10 fps</option><option value="15">15 fps</option><option value="20">20 fps</option></select></div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg" id="gif-create" disabled>Create GIF</button>
+          <p role="status" id="gif-status"></p>
+        </form>
+      </div>
+      <section id="gif-output" class="panel" hidden>
+        <h2 class="panel__head panel__head-title">GIF preview</h2>
+        <img alt="Converted animated GIF">
+        <a class="btn btn--success" download>Download GIF</a>
+      </section>
+    </div>
+    <section class="panel tool-reference">
+      <h2 class="panel__head panel__head-title">How to make a smaller GIF</h2>
+      <div class="mode-notes">
+        <div><strong>Shorten the clip</strong>Pause on the first frame you want and set the start to the playhead. Try a two-second loop.</div>
+        <div><strong>Reduce the width</strong>For a chat message, try 320 px instead of 640 px. The video keeps its aspect ratio.</div>
+        <div><strong>Use fewer frames</strong>At 10 fps a three-second clip uses about 30 frames. Try 5 fps for a mostly static screen recording.</div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="panel__head panel__head-title">Why is there no sound?</h2>
+      <p>GIF stores images, not audio. To keep the soundtrack or export a longer clip, use the <a href="video-trim">MP4 trimmer</a>.</p>
+      <h2 class="panel__head-title" style="margin-top:18px">Can I convert a MOV or WebM?</h2>
+      <p>Use the <a href="video#gif">video converter</a> for other formats. This editor needs an MP4 your browser can preview.</p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+    <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Free, private developer tools</div>
+    </div>
+    <nav class="footer__links">
+      <a href="../">Home</a>
+      <a href="../privacy">Privacy</a>
+      <a href="aes">AES</a>
+      <a href="rsa">RSA</a>
+      <a href="sha256">Hash</a>
+      <a href="encoding">Encoding</a>
+      <a href="audio">Audio</a>
+      <a href="video">Video</a>
+      <a href="image">Image</a>
+      <a href="password">Password</a>
+      <a href="qrcode">QR Code</a>
+      <a href="date-diff">Date Diff</a>
+      <a href="age">Age Calc</a>
+      <a href="pdf-merge">PDF Merge</a>
+      <a href="word-count">Word Count</a>
+      <a href="color-convert">Color Conv</a>
+    </nav>
+    <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
+  </div>
+</footer>
+<script src="../js/utils.js?v=gif3"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/conversion-metrics.js"></script>
+<script src="../js/modules/video.js?v=clip1"></script>
+<script src="../js/modules/mp4-to-gif.js"></script>
+</body>
+</html>
