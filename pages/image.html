@@ -12,8 +12,8 @@
   </script>
   <script src="../js/analytics-loader.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Image Compressor Online — JPG PNG WebP Converter | CryptoWave</title>
-  <meta name="description" content="Compress JPG, PNG, and WebP images online, convert image formats, or combine images into a PDF. Free browser image tools with no upload required." />
+  <title>Image Compressor: Resize JPG, PNG &amp; WebP Online | CryptoWave</title>
+  <meta name="description" content="Compress and resize multiple images in your browser. Choose JPG, PNG or WebP, compare file sizes and download each result. No file uploads." />
   <meta name="keywords" content="image compressor online, compress image free, JPG to PNG converter, PNG to WebP, image to PDF, reduce image size, WebP converter, image format converter" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/image" />
@@ -21,15 +21,15 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/image" />
-  <meta property="og:title"       content="Free Image Compressor & Converter Online" />
-  <meta property="og:description" content="Compress images, convert formats (JPG/PNG/WebP), and create PDFs from images. Free, instant, no uploads." />
+  <meta property="og:title"       content="Image Compressor: Resize JPG, PNG &amp; WebP Online" />
+  <meta property="og:description" content="Compress and resize multiple images in your browser. Choose JPG, PNG or WebP, compare file sizes and download each result. No file uploads." />
   <meta property="og:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Free Image Compressor & Converter Online" />
-  <meta name="twitter:description" content="Compress images, convert formats (JPG/PNG/WebP), and create PDFs from images. Free, instant, no uploads." />
+  <meta name="twitter:title"       content="Image Compressor: Resize JPG, PNG &amp; WebP Online" />
+  <meta name="twitter:description" content="Compress and resize multiple images in your browser. Choose JPG, PNG or WebP, compare file sizes and download each result. No file uploads." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,19 +66,44 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Free Image Compressor & Converter — JPG, PNG, WebP, PDF",
+      "name": "Image Compressor: Resize JPG, PNG & WebP Online",
       "url": "https://cryptowaveapp.com/pages/image",
-      "description": "Free online image tools. Compress JPG, PNG, WebP images. Convert between image formats. Combine multiple images into a single PDF. 100% client-side, no uploads needed.",
+      "description": "Compress and resize multiple images in your browser. Choose JPG, PNG or WebP, compare file sizes and download each result. No file uploads.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Image compression", "JPG compression", "PNG compression", "WebP compression", "Image format conversion", "JPG to PNG", "PNG to WebP", "Image to PDF", "Batch processing", "No file upload required"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Image compression",
+        "JPG compression",
+        "PNG compression",
+        "WebP compression",
+        "Image format conversion",
+        "JPG to PNG",
+        "PNG to WebP",
+        "Image to PDF",
+        "Batch processing",
+        "No file upload required"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Image Tools", "item": "https://cryptowaveapp.com/pages/image" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image Tools",
+          "item": "https://cryptowaveapp.com/pages/image"
+        }
       ]
     },
     {
@@ -86,18 +111,51 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Are my images uploaded to a server when compressing?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All image compression and conversion uses the browser's native Canvas API. Your images are never uploaded to any server — everything runs locally on your device." }
+          "name": "Are my images uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All image processing runs entirely in your browser. Your images are never sent to any server and remain completely private on your device."
+          }
         },
         {
           "@type": "Question",
-          "name": "What image formats are supported for conversion?",
-          "acceptedAnswer": { "@type": "Answer", "text": "This tool supports converting between JPG, PNG, and WebP formats. You can also combine multiple images into a single PDF file using the image-to-PDF feature." }
+          "name": "Why does the quality slider have no effect on PNG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PNG uses lossless encoding. Reduce the maximum dimensions to shrink a PNG, or try the WebP converter to adjust quality while keeping transparency."
+          }
         },
         {
           "@type": "Question",
-          "name": "How much can I reduce an image file size?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The compression amount depends on the original image and quality setting. JPG and WebP images are lossy and can typically be reduced 50–80% with minimal visible quality loss. PNG compression is lossless, so size reduction is more limited." }
+          "name": "Can I compress an image to 100 KB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no exact size setting. Choose JPEG or WebP, compress once and check the result. If it exceeds 100 KB, reduce the maximum dimensions or lower the quality and try again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What quality setting should I use for JPEG compression?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "80–85% quality is the sweet spot for most photographs — it produces significant file size reduction with little visible difference. For web thumbnails, 70–75% is acceptable. Only use 90–100% when the image will be further edited or printed at large sizes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I resize an image and compress it at the same time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the Max Resolution slider to limit the maximum width or height while compressing. This is especially useful for preparing images for web upload where both dimensions and file size matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does converting PNG to JPEG reduce quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. JPEG is a lossy format and does not support transparency. Converting a PNG with transparent areas to JPEG will fill the transparent regions with white (or black). If you need transparency, convert to WebP instead, which supports both transparency and high compression."
+          }
         }
       ]
     },
@@ -106,10 +164,30 @@
       "name": "How to Compress Images Online Free",
       "description": "Step-by-step guide to compress and convert JPG, PNG, and WebP images in your browser.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload images", "text": "Click Choose Files or drag and drop your JPG, PNG, or WebP images." },
-        { "@type": "HowToStep", "position": 2, "name": "Set quality and format", "text": "Adjust the quality slider and choose output format: JPEG, PNG, or WebP." },
-        { "@type": "HowToStep", "position": 3, "name": "Compress", "text": "Click Compress All. Images are processed locally in your browser — no upload required." },
-        { "@type": "HowToStep", "position": 4, "name": "Download", "text": "Download individual images or click Download All to get a ZIP file." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select images",
+          "text": "Choose one or more JPG, PNG or WebP files."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set quality and format",
+          "text": "Select an output format and maximum dimensions. Adjust quality for JPEG or WebP."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Compress",
+          "text": "Select Compress Images and compare the file sizes."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Download",
+          "text": "Use Download beside each result to save the compressed file."
+        }
       ]
     }
   ]
@@ -229,8 +307,8 @@
 
     <div class="tool-header">
       <a href="../" class="tool-header__back">← Back to all tools</a>
-      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image"></use></svg> <span>Image</span> Tools</h1>
-      <p class="tool-header__sub">Compress images, convert between formats, and create PDFs — all in your browser. No uploads, no servers.</p>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#image"></use></svg> <span>Image</span> Compressor &amp; Converter</h1>
+      <p class="tool-header__sub">Resize photos in batches, convert image formats or combine images into a PDF. Files stay on your device.</p>
     </div>
     <div class="tool-controls">
 
@@ -426,7 +504,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <div class="security-note">🔒 Canvas API</div>
         <div class="security-note">✓ Files never leave device</div>
-        <div class="security-note">✓ No file size limits</div>
+        <div class="security-note">Batch processing</div>
       </div>
     </div>
 
@@ -439,7 +517,7 @@
       </div>
       <div style="padding:16px 20px;font-size:0.875rem;line-height:1.75;color:var(--text-secondary);">
         <p>This tool compresses and converts images entirely in your browser using the <strong>Canvas API</strong>. Your images are decoded, redrawn at the target quality and resolution, then re-encoded as JPEG, PNG, or WebP — all without uploading anything to a server.</p>
-        <p style="margin-top:12px;">JPEG compression works by reducing color information in areas where the human eye is less sensitive. WebP uses a more advanced algorithm that typically achieves <strong>25–35% smaller files</strong> than JPEG at equivalent visual quality. PNG is lossless — it reduces file size through better compression without any quality loss.</p>
+        <p style="margin-top:12px;">For a photo, start with JPEG or WebP at <strong>80% quality</strong>. For screenshots with small text, try PNG and check the lettering at full size. Compare the downloaded file with the original before replacing it.</p>
         <p style="margin-top:16px;font-weight:600;color:var(--text-primary);">Common use cases</p>
         <ul style="margin-top:8px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
           <li>Reducing image file size before uploading to a website or CMS</li>
@@ -464,13 +542,13 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-item__q">What is the best format for web?</div>
-          <div class="faq-item__a">WebP offers the smallest file sizes for web use. Use JPEG for photographs where transparency is not needed, and PNG for images requiring transparency or lossless quality. WebP supports both and is widely supported by modern browsers.</div>
+          <div class="faq-item__q">Why does the quality slider have no effect on PNG?</div>
+          <div class="faq-item__a">PNG uses lossless encoding. Reduce the maximum dimensions to shrink a PNG, or try the <a href="image-webp">WebP converter</a> to adjust quality while keeping transparency.</div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-item__q">How much can images be compressed?</div>
-          <div class="faq-item__a">Images can typically be compressed by 80–90% with minimal perceptible quality loss, depending on the original format and content. Photographs compress particularly well, while images with sharp text or fine detail retain more data.</div>
+          <div class="faq-item__q">Can I compress an image to 100 KB?</div>
+          <div class="faq-item__a">There is no exact size setting. Choose JPEG or WebP, compress once and check the result. If it exceeds 100 KB, reduce the maximum dimensions or lower the quality and try again.</div>
         </div>
 
         <div class="faq-item">

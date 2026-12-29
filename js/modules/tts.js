@@ -34,7 +34,8 @@
     voices.forEach((v, i) => {
       const opt = document.createElement('option');
       opt.value = i;
-      opt.textContent = v.name + ' (' + v.lang + ')';
+      const service = v.localService === true ? 'Local' : v.localService === false ? 'Remote' : '';
+      opt.textContent = v.name + ' (' + v.lang + ')' + (service ? ' - ' + service : '');
       if (saved === v.name) opt.selected = true;
       voiceSelect.appendChild(opt);
     });

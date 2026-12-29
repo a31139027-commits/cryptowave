@@ -259,13 +259,14 @@ const PasswordModule = (() => {
 
     // Passphrase
     if (phraseBtn) {
-      phraseBtn.addEventListener('click', () => {
+      function refreshPhrase() {
         const count = parseInt(wordCount?.value) || 4;
-        const sep   = separator?.value || '-';
+        const sep   = separator?.value ?? '-';
         const cap   = document.getElementById('phrase-capitalize')?.checked ?? true;
         phraseOutput.value = generatePassphrase(count, sep, cap);
-      });
-      phraseBtn.click(); // auto-generate
+      }
+      phraseBtn.addEventListener('click', refreshPhrase);
+      refreshPhrase();
     }
 
     if (phraseCopy) phraseCopy.addEventListener('click', () => {
