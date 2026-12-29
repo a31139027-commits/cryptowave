@@ -87,18 +87,13 @@ const VideoModule = (() => {
   /* ── Video Conversion ─────────────────────────────────── */
 
   async function convertVideo(file, outputFormat, options = {}) {
-    const {
-      quality    = 'medium',
-      resolution = 'original',
-      fps        = '',
-      noAudio    = false,
-    } = options;
+    const { fps = '' } = options;
 
     const fmt = OUTPUT_FORMATS[outputFormat];
     if (!fmt) throw new Error(`Unsupported output format: ${outputFormat}`);
 
     const loaded = await loadFFmpeg();
-    if (!loaded) throw new Error('FFmpeg.wasm could not load. Ensure your server sends Cross-Origin-Isolation headers (COOP + COEP).');
+    if (!loaded) throw new Error('Video engine unavailable. Check your connection and retry.');
 
     const inputName  = `in_${Date.now()}.${getExt(file.name)}`;
     const outputName = `out_${Date.now()}.${fmt.ext}`;
@@ -123,15 +118,20 @@ const VideoModule = (() => {
       }
     }
 
-    ffmpeg.FS('writeFile', inputName, await window._fetchFile(file));
+    const palette = outputFormat === 'gif' ? outputName + '.png' : null;
+    const data = await MediaBatch.withFiles(ffmpeg, file, inputName, outputName,
+      () => runConversion(inputName, outputName, outputFormat, options, palette), palette ? [palette] : []);
+    return { data, mime: fmt.mime, ext: fmt.ext };
+  }
 
+  async function runConversion(inputName, outputName, outputFormat, options, palette) {
+    const { quality = 'medium', resolution = 'original', fps = '', noAudio = false } = options;
     const args = ['-i', inputName];
-    const inputExt = getExt(file.name);
+    const inputExt = getExt(inputName);
     const canFastCopy = shouldUseStreamCopy(inputExt, outputFormat, { resolution, fps, noAudio });
 
     if (outputFormat === 'gif') {
       // GIF special handling — palette for quality
-      const palette = `palette_${Date.now()}.png`;
       const res = RESOLUTION_PRESETS[resolution];
       const scaleFilter = res?.scale ? `scale=${res.scale}:flags=lanczos` : 'scale=480:-1:flags=lanczos';
       const fpsFilter = fps ? `fps=${fps}` : 'fps=10';
@@ -141,7 +141,6 @@ const VideoModule = (() => {
       // Step 2: use palette
       await ffmpeg.run('-i', inputName, '-i', palette, '-lavfi',
         `${fpsFilter},${scaleFilter}[x];[x][1:v]paletteuse`, outputName);
-      try { ffmpeg.FS('unlink', palette); } catch(_) {}
 
     } else if (canFastCopy) {
       args.push('-c', 'copy');
@@ -199,12 +198,6 @@ const VideoModule = (() => {
       args.push(outputName);
       await ffmpeg.run(...args);
     }
-
-    const data = ffmpeg.FS('readFile', outputName);
-    try { ffmpeg.FS('unlink', inputName);  } catch(_) {}
-    try { ffmpeg.FS('unlink', outputName); } catch(_) {}
-
-    return { data: data.buffer, mime: fmt.mime, ext: fmt.ext };
   }
 
   /* ── Helpers ──────────────────────────────────────────── */
@@ -296,6 +289,8 @@ const VideoModule = (() => {
     fileInput.addEventListener('change', () => handleFiles(Array.from(fileInput.files)));
 
     function handleFiles(files) {
+      if (convertBtn.closest('.studio-workspace').inert) return;
+      fileInput.value = '';
       const valid   = files.filter(f => isSupported(f.name));
       const invalid = files.filter(f => !isSupported(f.name));
       if (invalid.length) Utils.showToast(`⚠ ${invalid.length} unsupported file(s) skipped`);
@@ -386,57 +381,18 @@ const VideoModule = (() => {
     // Convert
     convertBtn.addEventListener('click', async () => {
       if (!selectedFiles.length) return;
-      Utils.setLoading(convertBtn, true);
-      resultList.innerHTML = '';
       if (progressWrap) progressWrap.classList.remove('hidden');
-
-      const fmt     = outputFmt.value;
       const options = {
         quality:    qualityEl?.value    || 'medium',
         resolution: resEl?.value        || 'original',
         fps:        fpsEl?.value        || '',
         noAudio:    noAudioEl?.checked  || false,
       };
-
-      for (let i = 0; i < selectedFiles.length; i++) {
-        const file = selectedFiles[i];
-        const finish = window.startConversionMetrics?.('video_convert', file.size);
-        updateProgress(0);
-        if (statusEl) statusEl.textContent = `Converting ${i + 1}/${selectedFiles.length}: ${file.name}`;
-
-        try {
-          const result  = await convertVideo(file, fmt, options);
-          const baseName = file.name.replace(/\.[^.]+$/, '');
-          const outName  = `${baseName}.${result.ext}`;
-          const blob     = new Blob([result.data], { type: result.mime });
-          const url      = URL.createObjectURL(blob);
-
-          const item = document.createElement('div');
-          item.className = 'convert-result fade-in';
-          item.innerHTML = `
-            <span class="convert-result__icon">✓</span>
-            <div class="convert-result__info">
-              <div class="convert-result__name">${Utils.sanitize(outName)}</div>
-              <div class="convert-result__meta">${Utils.formatBytes(result.data.byteLength)} · ${fmt.toUpperCase()}</div>
-            </div>
-            <a href="${url}" download="${outName}" class="btn btn--success btn--sm">⬇ Download</a>
-          `;
-          item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
-          resultList.appendChild(item);
-          finish?.(item);
-        } catch (err) {
-          finish?.();
-          const item = document.createElement('div');
-          item.className = 'convert-result fade-in';
-          item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';
-          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${Utils.sanitize(err.message)}</div></div>`;
-          resultList.appendChild(item);
-        }
-      }
-
-      updateProgress(100);
-      if (statusEl) statusEl.textContent = `Done — ${selectedFiles.length} file(s) processed`;
-      Utils.setLoading(convertBtn, false);
+      await MediaBatch.run({
+        files: selectedFiles, format: outputFmt.value, options,
+        convert: convertVideo, operation: 'video_convert',
+        button: convertBtn, results: resultList, status: statusEl, progress: updateProgress,
+      });
     });
   }
 

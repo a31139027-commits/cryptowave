@@ -83,12 +83,10 @@ const AudioModule = (() => {
     if (!fmt) throw new Error(`Unsupported output format: ${outputFormat}`);
 
     const loaded = await loadFFmpeg();
-    if (!loaded) throw new Error('FFmpeg.wasm could not be loaded. Check that your server sends Cross-Origin-Isolation headers (COOP/COEP).');
+    if (!loaded) throw new Error('Audio engine unavailable. Check your connection and retry.');
 
     const inputName  = `input_${Date.now()}.${getExt(file.name)}`;
     const outputName = `output_${Date.now()}.${fmt.ext}`;
-
-    ffmpeg.FS('writeFile', inputName, await window._fetchFile(file));
 
     const ffmpegArgs = ['-i', inputName];
 
@@ -111,15 +109,9 @@ const AudioModule = (() => {
 
     ffmpegArgs.push(outputName);
 
-    await ffmpeg.run(...ffmpegArgs);
-
-    const data = ffmpeg.FS('readFile', outputName);
-
-    // Cleanup
-    try { ffmpeg.FS('unlink', inputName);  } catch (_) {}
-    try { ffmpeg.FS('unlink', outputName); } catch (_) {}
-
-    return { data: data.buffer, mime: fmt.mime, ext: fmt.ext };
+    const data = await MediaBatch.withFiles(ffmpeg, file, inputName, outputName,
+      () => ffmpeg.run(...ffmpegArgs));
+    return { data, mime: fmt.mime, ext: fmt.ext };
   }
 
   /* ── Helpers ──────────────────────────────────────────── */
@@ -191,6 +183,8 @@ const AudioModule = (() => {
     fileInput.addEventListener('change', () => handleFiles(Array.from(fileInput.files)));
 
     function handleFiles(files) {
+      if (convertBtn.closest('.studio-workspace').inert) return;
+      fileInput.value = '';
       const valid = files.filter(f => isSupported(f.name));
       const invalid = files.filter(f => !isSupported(f.name));
       if (invalid.length) Utils.showToast(`⚠ ${invalid.length} unsupported file(s) skipped`);
@@ -230,65 +224,17 @@ const AudioModule = (() => {
     // Convert
     convertBtn.addEventListener('click', async () => {
       if (!selectedFiles.length) return;
-      Utils.setLoading(convertBtn, true);
-      resultList.innerHTML = '';
       if (progressWrap) progressWrap.classList.remove('hidden');
-
-      const fmt     = outputFmt.value;
-      const totalSize = getBatchSize(selectedFiles);
-      if (statusEl) {
-        statusEl.className = `alert alert--${totalSize >= LARGE_AUDIO_BATCH_BYTES ? 'warning' : 'info'}`;
-        statusEl.textContent = `Preparing local conversion for ${selectedFiles.length} file(s), ${Utils.formatBytes(totalSize)} total. Keep this tab open.`;
-      }
       const options = {
         bitrate:    bitrateEl?.value || '192k',
         sampleRate: srateEl?.value   || '44100',
         channels:   chansEl?.value   || '2',
       };
-
-      for (let i = 0; i < selectedFiles.length; i++) {
-        const file = selectedFiles[i];
-        const finish = window.startConversionMetrics?.('audio_convert', file.size);
-        updateProgress(0);
-        if (statusEl) statusEl.textContent = `Converting ${i + 1}/${selectedFiles.length}: ${file.name}. First run may also load the FFmpeg engine.`;
-
-        try {
-          const result = await convertAudio(file, fmt, options);
-          const baseName = file.name.replace(/\.[^.]+$/, '');
-          const outName  = `${baseName}.${result.ext}`;
-
-          // Create download
-          const blob   = new Blob([result.data], { type: result.mime });
-          const url    = URL.createObjectURL(blob);
-          const item   = document.createElement('div');
-          item.className = 'convert-result fade-in';
-          item.innerHTML = `
-            <span class="convert-result__icon">✓</span>
-            <div class="convert-result__info">
-              <div class="convert-result__name">${Utils.sanitize(outName)}</div>
-              <div class="convert-result__meta">${Utils.formatBytes(result.data.byteLength)} · ${fmt.toUpperCase()}</div>
-            </div>
-            <a href="${url}" download="${outName}" class="btn btn--success btn--sm">⬇ Download</a>
-          `;
-          resultList.appendChild(item);
-          finish?.(item);
-        } catch (err) {
-          finish?.();
-          const item = document.createElement('div');
-          item.className = 'convert-result fade-in';
-          item.style.borderColor = 'var(--orange)';
-          item.style.background  = 'var(--orange-dim)';
-          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--orange)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${Utils.sanitize(err.message)}</div></div>`;
-          resultList.appendChild(item);
-        }
-      }
-
-      updateProgress(100);
-      if (statusEl) {
-        statusEl.className = 'alert alert--success';
-        statusEl.textContent = `Done — ${selectedFiles.length} file(s) processed locally.`;
-      }
-      Utils.setLoading(convertBtn, false);
+      await MediaBatch.run({
+        files: selectedFiles, format: outputFmt.value, options,
+        convert: convertAudio, operation: 'audio_convert',
+        button: convertBtn, results: resultList, status: statusEl, progress: updateProgress,
+      });
     });
   }
 

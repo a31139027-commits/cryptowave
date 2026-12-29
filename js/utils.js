@@ -71,11 +71,13 @@ const Utils = (() => {
       script.crossOrigin = 'anonymous';
       script.async = true;
       script.dataset.ffmpegWrapper = 'true';
-      script.onload = () => resolve(window.FFmpeg);
-      script.onerror = () => {
+      function failed() {
+        script.remove();
         ffmpegScriptPromise = null;
         reject(new Error('FFmpeg wrapper failed to load.'));
-      };
+      }
+      script.onload = () => window.FFmpeg?.createFFmpeg ? resolve(window.FFmpeg) : failed();
+      script.onerror = failed;
       document.head.appendChild(script);
     });
 
