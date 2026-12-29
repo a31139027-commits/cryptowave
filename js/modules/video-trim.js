@@ -19,9 +19,8 @@
   const progressBar= document.getElementById('vt-progress-bar');
   const logEl      = document.getElementById('vt-log');
 
-  let ffmpeg = null;
+  const editor = createVideoEditor({ setStatus, setProgress, logEl });
   let currentFile = null;
-  let isLoaded = false;
 
   function setStatus(msg, type) {
     statusEl.textContent = msg;
@@ -48,44 +47,6 @@
     return m + ':' + sec;
   }
 
-  async function loadFFmpeg() {
-    if (isLoaded) return true;
-    if (window.Utils && Utils.loadFFmpegScript) {
-      try {
-        await Utils.loadFFmpegScript();
-      } catch (e) {
-        if (typeof setStatus === 'function') {
-          setStatus('FFmpeg load failed: ' + e.message, 'error');
-        } else {
-          console.error('FFmpeg wrapper load error:', e);
-        }
-        return false;
-      }
-    }
-    const { createFFmpeg, fetchFile } = window.FFmpeg || {};
-    if (!createFFmpeg) { setStatus('FFmpeg failed to load. Please refresh.', 'error'); return false; }
-    ffmpeg = createFFmpeg({
-      log: false,
-      corePath: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js',
-      progress: ({ ratio }) => {
-        if (ratio > 0) setProgress(Math.round(ratio * 100));
-      },
-      logger: ({ message }) => {
-        if (logEl) logEl.textContent = message;
-      }
-    });
-    setStatus('Loading FFmpeg engine…', 'working');
-    try {
-      await ffmpeg.load();
-      window._fetchFile = fetchFile;
-      isLoaded = true;
-      return true;
-    } catch (e) {
-      setStatus('FFmpeg load failed: ' + e.message, 'error');
-      return false;
-    }
-  }
-
   // Drop zone
   dropZone.addEventListener('click', () => fileInput.click());
   dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drop-zone--over'); });
@@ -99,10 +60,15 @@
   fileInput.addEventListener('change', () => { if (fileInput.files[0]) loadFile(fileInput.files[0]); });
 
   function loadFile(file) {
-    if (!file.type.startsWith('video/')) { setStatus('Please select a video file.', 'error'); return; }
+    if (editor.busy) return;
+    if (!file.type.startsWith('video/')) { Utils.showToast('Please select a video file.'); return; }
     currentFile = file;
-    const url = URL.createObjectURL(file);
-    videoEl.src = url;
+    fileInput.value = '';
+    controlsEl.classList.add('hidden');
+    editor.preview(videoEl, file, () => {
+      currentFile = null;
+      controlsEl.classList.add('hidden');
+    });
     videoEl.onloadedmetadata = () => {
       const dur = videoEl.duration;
       fileNameEl.textContent = file.name;
@@ -131,30 +97,25 @@
     let end   = Math.min(dur, parseFloat(endInput.value) || dur);
     if (end <= start) { setStatus('End time must be after start time.', 'error'); return; }
 
-    if (!await loadFFmpeg()) return;
-
     const ext  = currentFile.name.split('.').pop().toLowerCase() || 'mp4';
     const inputName  = 'input.' + ext;
     const outputName = 'output.' + ext;
     const duration   = (end - start).toFixed(3);
 
-    trimBtn.disabled = true;
     setStatus('Trimming…', 'working');
     setProgress(0);
 
-    try {
-      ffmpeg.FS('writeFile', inputName, await window._fetchFile(currentFile));
+    await editor.run(trimBtn, async ({ write, convert, fetchFile }) => {
+      write(inputName, await fetchFile(currentFile));
       // -ss before -i for fast seek; -t for duration; -c copy for speed (keyframe-accurate)
-      await ffmpeg.run(
+      const data = await convert(outputName,
         '-ss', toHMS(start),
         '-i', inputName,
         '-t', duration,
         '-c', 'copy',
-        '-avoid_negative_ts', 'make_zero',
-        outputName
+        '-avoid_negative_ts', 'make_zero'
       );
-      const data = ffmpeg.FS('readFile', outputName);
-      const blob = new Blob([data.buffer], { type: currentFile.type || 'video/mp4' });
+      const blob = new Blob([data], { type: currentFile.type || 'video/mp4' });
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       const baseName = currentFile.name.replace(/\.[^.]+$/, '');
@@ -162,16 +123,8 @@
       a.download = baseName + '_trimmed.' + ext;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      try { ffmpeg.FS('unlink', inputName);  } catch (_) {}
-      try { ffmpeg.FS('unlink', outputName); } catch (_) {}
-      setProgress(100);
       setStatus('Downloaded: ' + a.download, 'done');
-    } catch (e) {
-      setStatus('Error: ' + e.message, 'error');
-    } finally {
-      trimBtn.disabled = false;
-      setTimeout(() => setProgress(100), 500);
-    }
+    });
   });
 
   setStatus('Upload a video to get started.', 'idle');

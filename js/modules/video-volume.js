@@ -18,8 +18,7 @@
   const progressBar= document.getElementById('vv-progress-bar');
   const logEl      = document.getElementById('vv-log');
 
-  let ffmpeg      = null;
-  let isLoaded    = false;
+  const editor = createVideoEditor({ setStatus, setProgress, logEl });
   let currentFile = null;
   let selectedVol = 1;
 
@@ -66,40 +65,6 @@
     return m + ':' + sec;
   }
 
-  async function loadFFmpeg() {
-    if (isLoaded) return true;
-    if (window.Utils && Utils.loadFFmpegScript) {
-      try {
-        await Utils.loadFFmpegScript();
-      } catch (e) {
-        if (typeof setStatus === 'function') {
-          setStatus('FFmpeg load failed: ' + e.message, 'error');
-        } else {
-          console.error('FFmpeg wrapper load error:', e);
-        }
-        return false;
-      }
-    }
-    const { createFFmpeg, fetchFile } = window.FFmpeg || {};
-    if (!createFFmpeg) { setStatus('FFmpeg failed to load. Please refresh.', 'error'); return false; }
-    ffmpeg = createFFmpeg({
-      log: false,
-      corePath: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js',
-      progress: ({ ratio }) => { if (ratio > 0) setProgress(Math.round(ratio * 100)); },
-      logger: ({ message }) => { if (logEl) logEl.textContent = message; }
-    });
-    setStatus('Loading FFmpeg engine…', 'working');
-    try {
-      await ffmpeg.load();
-      window._fetchFile = window._fetchFile || fetchFile;
-      isLoaded = true;
-      return true;
-    } catch (e) {
-      setStatus('FFmpeg load failed: ' + e.message, 'error');
-      return false;
-    }
-  }
-
   dropZone.addEventListener('click', () => fileInput.click());
   dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drop-zone--over'); });
   dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-zone--over'));
@@ -112,10 +77,14 @@
   fileInput.addEventListener('change', () => { if (fileInput.files[0]) loadFile(fileInput.files[0]); fileInput.value = ''; });
 
   function loadFile(file) {
-    if (!file.type.startsWith('video/')) { setStatus('Please select a video file.', 'error'); return; }
+    if (editor.busy) return;
+    if (!file.type.startsWith('video/')) { Utils.showToast('Please select a video file.'); return; }
     currentFile = file;
-    const url = URL.createObjectURL(file);
-    videoEl.src = url;
+    controlsEl.classList.add('hidden');
+    editor.preview(videoEl, file, () => {
+      currentFile = null;
+      controlsEl.classList.add('hidden');
+    });
     videoEl.onloadedmetadata = () => {
       fileNameEl.textContent = file.name;
       fileSizeEl.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
@@ -128,31 +97,27 @@
   applyBtn.addEventListener('click', async () => {
     if (!currentFile || applyBtn.disabled) return;
     const vol = Math.max(0.05, Math.min(2, parseFloat(slider.value) || selectedVol));
-    if (!await loadFFmpeg()) return;
 
     const ext        = currentFile.name.split('.').pop().toLowerCase() || 'mp4';
     const inputName  = 'input.' + ext;
     const outputName = 'output.mp4';
 
-    applyBtn.disabled = true;
     setProgress(0);
     setStatus('Writing file to FFmpeg…', 'working');
 
-    try {
-      ffmpeg.FS('writeFile', inputName, await window._fetchFile(currentFile));
+    await editor.run(applyBtn, async ({ write, convert, fetchFile }) => {
+      write(inputName, await fetchFile(currentFile));
 
       setStatus('Adjusting volume to ' + Math.round(vol * 100) + '%…', 'working');
 
-      await ffmpeg.run(
+      const data = await convert(outputName,
         '-i', inputName,
         '-af', 'volume=' + vol.toFixed(4),
         '-c:v', 'copy',
-        '-c:a', 'aac',
-        outputName
+        '-c:a', 'aac'
       );
 
-      const data = ffmpeg.FS('readFile', outputName);
-      const blob = new Blob([data.buffer], { type: 'video/mp4' });
+      const blob = new Blob([data], { type: 'video/mp4' });
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       const base = currentFile.name.replace(/\.[^.]+$/, '');
@@ -161,17 +126,8 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
 
-      try { ffmpeg.FS('unlink', inputName);  } catch (_) {}
-      try { ffmpeg.FS('unlink', outputName); } catch (_) {}
-
-      setProgress(100);
       setStatus('Downloaded: ' + a.download, 'done');
-    } catch (e) {
-      setStatus('Error: ' + e.message, 'error');
-    } finally {
-      applyBtn.disabled = false;
-      setTimeout(() => setProgress(100), 500);
-    }
+    });
   });
 
   setStatus('Upload a video file to get started.', 'idle');

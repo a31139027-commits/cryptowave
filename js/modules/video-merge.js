@@ -16,8 +16,7 @@
 
   let files  = [];   // [{ id, file }]
   let nextId = 0;
-  let ffmpeg = null;
-  let isLoaded = false;
+  const editor = createVideoEditor({ setStatus, setProgress, logEl });
 
   function setStatus(msg, type) {
     statusEl.textContent = msg;
@@ -31,40 +30,6 @@
 
   function fmtSize(b) {
     return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1024).toFixed(0) + ' KB';
-  }
-
-  async function loadFFmpeg() {
-    if (isLoaded) return true;
-    if (window.Utils && Utils.loadFFmpegScript) {
-      try {
-        await Utils.loadFFmpegScript();
-      } catch (e) {
-        if (typeof setStatus === 'function') {
-          setStatus('FFmpeg load failed: ' + e.message, 'error');
-        } else {
-          console.error('FFmpeg wrapper load error:', e);
-        }
-        return false;
-      }
-    }
-    const { createFFmpeg, fetchFile } = window.FFmpeg || {};
-    if (!createFFmpeg) { setStatus('FFmpeg failed to load. Please refresh.', 'error'); return false; }
-    ffmpeg = createFFmpeg({
-      log: false,
-      corePath: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js',
-      progress: ({ ratio }) => { if (ratio > 0) setProgress(Math.round(ratio * 100)); },
-      logger: ({ message }) => { if (logEl) logEl.textContent = message; }
-    });
-    setStatus('Loading FFmpeg engine…', 'working');
-    try {
-      await ffmpeg.load();
-      window._fetchFile = window._fetchFile || fetchFile;
-      isLoaded = true;
-      return true;
-    } catch (e) {
-      setStatus('FFmpeg load failed: ' + e.message, 'error');
-      return false;
-    }
   }
 
   // Drop zone
@@ -82,6 +47,7 @@
   });
 
   function addFiles(newFiles) {
+    if (editor.busy) return;
     const videoFiles = newFiles.filter(f => f.type.startsWith('video/'));
     if (!videoFiles.length) { setStatus('Please add video files.', 'error'); return; }
     videoFiles.forEach(f => files.push({ id: nextId++, file: f }));
@@ -169,55 +135,49 @@
 
   mergeBtn.addEventListener('click', async () => {
     if (files.length < 2) return;
-    if (!await loadFFmpeg()) return;
 
-    mergeBtn.disabled = true;
     setProgress(0);
     setStatus('Writing files to FFmpeg…', 'working');
 
     const method = methodSel.value; // 'concat' (stream copy) or 'reencode'
     const names  = [];
 
-    try {
+    await editor.run(mergeBtn, async ({ write, convert, fetchFile }) => {
       // Write all input files to ffmpeg FS
       for (let i = 0; i < files.length; i++) {
         const ext  = files[i].file.name.split('.').pop().toLowerCase() || 'mp4';
         const name = `input${i}.${ext}`;
         names.push(name);
-        ffmpeg.FS('writeFile', name, await window._fetchFile(files[i].file));
+        write(name, await fetchFile(files[i].file));
         setStatus(`Loading file ${i + 1}/${files.length}…`, 'working');
       }
 
-      let outputName;
+      const outputName = 'merged.mp4';
+      let data;
 
       if (method === 'concat') {
         // Concat demuxer (fast, stream copy — requires same codec/format)
         const listContent = names.map(n => `file '${n}'`).join('\n');
         const listBytes   = new TextEncoder().encode(listContent);
-        ffmpeg.FS('writeFile', 'filelist.txt', listBytes);
-        outputName = 'merged.mp4';
+        write('filelist.txt', listBytes);
         setStatus('Merging (stream copy)…', 'working');
-        await ffmpeg.run('-f', 'concat', '-safe', '0', '-i', 'filelist.txt', '-c', 'copy', outputName);
-        try { ffmpeg.FS('unlink', 'filelist.txt'); } catch (_) {}
+        data = await convert(outputName, '-f', 'concat', '-safe', '0', '-i', 'filelist.txt', '-c', 'copy');
       } else {
         // Re-encode with concat filter — works across different formats
         const n      = files.length;
         const inputs = names.flatMap(name => ['-i', name]);
         const filter = names.map((_, i) => `[${i}:v:0][${i}:a:0]`).join('') + `concat=n=${n}:v=1:a=1[v][a]`;
-        outputName   = 'merged.mp4';
         setStatus('Merging (re-encoding)… This may take a while.', 'working');
-        await ffmpeg.run(
+        data = await convert(outputName,
           ...inputs,
           '-filter_complex', filter,
           '-map', '[v]', '-map', '[a]',
           '-c:v', 'libx264', '-preset', 'fast',
-          '-c:a', 'aac',
-          outputName
+          '-c:a', 'aac'
         );
       }
 
-      const data = ffmpeg.FS('readFile', outputName);
-      const blob = new Blob([data.buffer], { type: 'video/mp4' });
+      const blob = new Blob([data], { type: 'video/mp4' });
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       a.href = url;
@@ -225,18 +185,8 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
 
-      // Cleanup
-      names.forEach(n => { try { ffmpeg.FS('unlink', n); } catch (_) {} });
-      try { ffmpeg.FS('unlink', outputName); } catch (_) {}
-
-      setProgress(100);
       setStatus('Downloaded: merged_video.mp4', 'done');
-    } catch (e) {
-      setStatus('Error: ' + e.message + (method === 'concat' ? ' — Try switching to Re-encode mode.' : ''), 'error');
-    } finally {
-      mergeBtn.disabled = false;
-      setTimeout(() => setProgress(100), 500);
-    }
+    }, method === 'concat' ? ' Try Re-encode mode.' : '');
   });
 
   renderList();
