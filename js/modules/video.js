@@ -449,7 +449,52 @@ const VideoModule = (() => {
       : '<span class="alert__icon">⚠</span><div><strong>Cross-Origin Isolation Required:</strong> Your server must send <code>Cross-Origin-Opener-Policy: same-origin</code> and <code>Cross-Origin-Embedder-Policy: require-corp</code> headers.</div>';
   }
 
-  return { init, convertVideo, INPUT_FORMATS, OUTPUT_FORMATS };
+  async function convertMov(file, compatible, onFallback) {
+    if (!await loadFFmpeg()) throw new Error('Video engine unavailable');
+    const input = 'source.mov';
+    const output = 'converted.mp4';
+    const remove = name => {
+      try { ffmpeg.FS('unlink', name); } catch (_) {}
+    };
+    async function encode(codecs) {
+      await ffmpeg.run('-i', input, '-map', '0:V:0', '-map', '0:a:0?', ...codecs,
+        '-movflags', '+faststart', '-max_muxing_queue_size', '4096', output);
+      const data = ffmpeg.FS('readFile', output);
+      // This FFmpeg wrapper can resolve even after a failed mux. Check top-level MP4 boxes.
+      const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+      let movie = false;
+      let media = false;
+      for (let pos = 0; pos + 8 <= data.length;) {
+        const size = view.getUint32(pos);
+        const type = String.fromCharCode(...data.subarray(pos + 4, pos + 8));
+        if (size < 8 || pos + size > data.length) throw new Error('Invalid MP4 box');
+        if (type === 'moov') movie = true;
+        if (type === 'mdat' && size > 8) media = true;
+        pos += size;
+      }
+      if (!movie || !media) throw new Error('Incomplete MP4');
+      return new Blob([data], { type: 'video/mp4' });
+    }
+    try {
+      ffmpeg.FS('writeFile', input, await window._fetchFile(file));
+      if (!compatible) {
+        try {
+          return { blob: await encode(['-c', 'copy']), copied: true };
+        } catch (_) {
+          remove(output);
+          onFallback();
+        }
+      }
+      const blob = await encode(['-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-pix_fmt', 'yuv420p',
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '160k']);
+      return { blob, copied: false };
+    } finally {
+      remove(input);
+      remove(output);
+    }
+  }
+
+  return { init, convertVideo, convertMov, INPUT_FORMATS, OUTPUT_FORMATS };
 
 })();
 
