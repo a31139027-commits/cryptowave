@@ -20,6 +20,12 @@
   let renderedPages = []; // { canvas, pageNum }
   let currentFileName = 'document';
 
+  if (!window.pdfjsLib) {
+    setStatus('PDF reader could not load. Check your connection and reload this page.', 'error');
+    dropZone.replaceWith(statusEl);
+    return;
+  }
+
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 

@@ -373,6 +373,7 @@ const VideoModule = (() => {
 
       for (let i = 0; i < selectedFiles.length; i++) {
         const file = selectedFiles[i];
+        const finish = window.startConversionMetrics?.('video_convert', file.size);
         updateProgress(0);
         if (statusEl) statusEl.textContent = `Converting ${i + 1}/${selectedFiles.length}: ${file.name}`;
 
@@ -395,7 +396,9 @@ const VideoModule = (() => {
           `;
           item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
           resultList.appendChild(item);
+          finish?.(item);
         } catch (err) {
+          finish?.();
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';

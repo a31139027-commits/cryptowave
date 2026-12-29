@@ -49,6 +49,10 @@
     .file-count-badge { font-size: 0.8rem; color: var(--text-muted); margin-left: 8px; }
     .placeholder-msg { text-align: center; padding: 32px 0; color: var(--text-muted); font-size: 0.9rem; }
     .vm-actions { display: flex; gap: 12px; margin-top: 20px; }
+    @media (max-width: 480px) {
+      .vm-actions { flex-direction: column; }
+      .vm-actions .btn { white-space: normal; }
+    }
     .vm-actions .btn { flex: 1; }
     .vm-status { margin-top: 14px; font-size: 0.875rem; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-muted); }
     .vm-status--working { color: var(--accent); border-color: rgba(var(--accent-rgb),.4); background: rgba(var(--accent-rgb),.06); }

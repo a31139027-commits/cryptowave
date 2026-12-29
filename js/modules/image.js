@@ -358,6 +358,7 @@ const ImageModule = (() => {
 
       for (let i = 0; i < selectedFiles.length; i++) {
         const file = selectedFiles[i];
+        const finish = window.startConversionMetrics?.('image_compress', file.size);
         try {
           statusLine.textContent = `Compressing ${i + 1}/${selectedFiles.length}: ${file.name}`;
           btn.innerHTML = `<span class="spinner"></span> Processing ${i + 1}/${selectedFiles.length}…`;
@@ -388,7 +389,9 @@ const ImageModule = (() => {
           `;
           item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
           results.appendChild(item);
+          finish?.(item);
         } catch (err) {
+          finish?.();
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';
@@ -457,6 +460,7 @@ const ImageModule = (() => {
 
       for (let i = 0; i < selectedFiles.length; i++) {
         const file = selectedFiles[i];
+        const finish = window.startConversionMetrics?.('image_convert', file.size);
         try {
           statusLine.textContent = `Converting ${i + 1}/${selectedFiles.length}: ${file.name}`;
           btn.innerHTML = `<span class="spinner"></span> Processing ${i + 1}/${selectedFiles.length}…`;
@@ -478,7 +482,9 @@ const ImageModule = (() => {
           `;
           item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
           results.appendChild(item);
+          finish?.(item);
         } catch (err) {
+          finish?.();
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';

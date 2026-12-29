@@ -50,6 +50,10 @@
     .file-count-badge { font-size: 0.8rem; color: var(--text-muted); margin-left: 8px; }
     .placeholder-msg { text-align: center; padding: 32px 0; color: var(--text-muted); font-size: 0.9rem; }
     .merge-actions { display: flex; gap: 12px; margin-top: 20px; }
+    @media (max-width: 480px) {
+      .merge-actions { flex-direction: column; }
+      .merge-actions .btn { white-space: normal; }
+    }
     .merge-actions .btn { flex: 1; }
   </style>
 <script type="application/ld+json">

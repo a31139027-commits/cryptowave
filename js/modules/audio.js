@@ -248,6 +248,7 @@ const AudioModule = (() => {
 
       for (let i = 0; i < selectedFiles.length; i++) {
         const file = selectedFiles[i];
+        const finish = window.startConversionMetrics?.('audio_convert', file.size);
         updateProgress(0);
         if (statusEl) statusEl.textContent = `Converting ${i + 1}/${selectedFiles.length}: ${file.name}. First run may also load the FFmpeg engine.`;
 
@@ -270,7 +271,9 @@ const AudioModule = (() => {
             <a href="${url}" download="${outName}" class="btn btn--success btn--sm">⬇ Download</a>
           `;
           resultList.appendChild(item);
+          finish?.(item);
         } catch (err) {
+          finish?.();
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.borderColor = 'var(--orange)';
