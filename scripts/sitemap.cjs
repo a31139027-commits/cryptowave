@@ -19,7 +19,7 @@ for (const [entry, url] of previous.matchAll(/  <url>\s*<loc>([^<]+)<\/loc>[^]*?
 const pages = new Map();
 for (const file of files) {
   if (!/^(pages\/)?[\w-]+\.html$/.test(file) || /^(404|google[a-f0-9]+)\.html$/.test(file)) continue;
-  const html = fs.readFileSync(file, 'utf8');
+  const html = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   if (/<meta[^>]+name="robots"[^>]*noindex/i.test(html)) continue;
   const url = 'https://cryptowaveapp.com/' + (file === 'index.html' ? '' : file.slice(0, -5));
   if (!html.includes('rel="canonical" href="' + url + '"')) throw Error('Check canonical: ' + file);
@@ -27,7 +27,7 @@ for (const file of files) {
   if (!entry || staged.has(file)) {
     const date = staged.has(file) ? today : git('log', '-1', '--format=%cs', '--', file);
     const main = html.match(/<main\b[^]*?<\/main>/)?.[0];
-    const oldMain = modified.has(file) && git('show', 'HEAD:' + file).match(/<main\b[^]*?<\/main>/)?.[0];
+    const oldMain = modified.has(file) && git('show', 'HEAD:' + file).replace(/\r\n/g, '\n').match(/<main\b[^]*?<\/main>/)?.[0];
     if (!entry) entry = '  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + date + '</lastmod>\n  </url>';
     else if (main !== oldMain) entry = entry.replace(/<lastmod>[^<]*<\/lastmod>/, '<lastmod>' + date + '</lastmod>');
   }
