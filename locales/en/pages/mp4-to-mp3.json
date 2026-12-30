@@ -1,0 +1,15 @@
+{
+  "messages": {
+    "Ready — FFmpeg.wasm will load on first conversion.": "Ready — FFmpeg.wasm will load on first conversion.",
+    "This browser cannot run the converter. Try a recent desktop browser.": "This browser cannot run the converter. Try a recent desktop browser.",
+    "⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)": "⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)",
+    "⬇ Download MP3": "⬇ Download MP3",
+    "✅ Conversion complete!": "✅ Conversion complete!",
+    "Could not load FFmpeg.wasm. Check your connection and try again.": "Could not load FFmpeg.wasm. Check your connection and try again.",
+    "Could not extract audio. Check that the video has an audio track.": "Could not extract audio. Check that the video has an audio track.",
+    "Remove": "Remove",
+    "Audio Cutter": "Audio Cutter",
+    "Volume Adjust": "Volume Adjust",
+    "Video Converter": "Video Converter"
+  }
+}

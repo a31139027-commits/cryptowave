@@ -1,0 +1,18 @@
+{
+  "messages": {
+    "Images will not be re-encoded.": "Images will not be re-encoded.",
+    "Choose one non-empty PDF file.": "Choose one non-empty PDF file.",
+    "Choose or drop a PDF": "Choose or drop a PDF",
+    "One file at a time": "One file at a time",
+    "Signed PDFs are not supported. Choose an unsigned copy.": "Signed PDFs are not supported. Choose an unsigned copy.",
+    "No pages found.": "No pages found.",
+    "Optimizing embedded photos...": "Optimizing embedded photos...",
+    "Saving PDF...": "Saving PDF...",
+    "No size reduction at this setting. Keep your original PDF.": "No size reduction at this setting. Keep your original PDF.",
+    "Page count changed. Keep your original PDF.": "Page count changed. Keep your original PDF.",
+    "Opening PDF...": "Opening PDF...",
+    "Password-protected PDFs are not supported.": "Password-protected PDFs are not supported.",
+    "Could not compress this PDF. Check your connection and try a valid, unprotected PDF.": "Could not compress this PDF. Check your connection and try a valid, unprotected PDF.",
+    "{before} to {after} ({percent}% smaller). Pages: {pages}. Photos optimized: {photos}.": "{before} to {after} ({percent}% smaller). Pages: {pages}. Photos optimized: {photos}."
+  }
+}

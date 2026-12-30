@@ -4,7 +4,11 @@
     "prefix": "",
     "routes": [
       "/",
-      "/pages/video"
+      "/pages/video",
+      "/pages/pdf-compress",
+      "/pages/pdf-merge",
+      "/pages/image",
+      "/pages/mp4-to-mp3"
     ]
   },
   "es": {
@@ -12,7 +16,11 @@
     "prefix": "/es",
     "routes": [
       "/",
-      "/pages/video"
+      "/pages/video",
+      "/pages/pdf-compress",
+      "/pages/pdf-merge",
+      "/pages/image",
+      "/pages/mp4-to-mp3"
     ]
   }
 }

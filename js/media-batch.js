@@ -33,8 +33,7 @@ window.MediaBatch = (() => {
       item.firstElementChild.style.color = 'var(--red)';
       name.textContent = file.name;
       const fallback = 'Conversion failed. Check the file or try another format.';
-      const showMessage = document.documentElement.lang === 'en' || error?.localized === true;
-      meta.textContent = (showMessage && error?.message) || Utils.t(fallback);
+      meta.textContent = Utils.errorMessage(error, fallback);
       return item;
     }
     name.textContent = file.name.replace(/\.[^.]+$/, '') + '.' + result.ext;

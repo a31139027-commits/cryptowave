@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="es" data-theme="light"><head>
+  <!-- shared:head -->
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="/js/analytics-loader.js?v=3cc8812a3dee" defer=""></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- end:head -->
+  <title>Comprimir PDF sin subir archivos — CryptoWave</title>
+  <meta name="description" content="Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cryptowaveapp.com/es/pages/pdf-compress">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cryptowaveapp.com/es/pages/pdf-compress">
+  <meta property="og:title" content="Comprimir PDF sin subir archivos — CryptoWave">
+  <meta property="og:description" content="Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.">
+  <meta property="og:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <meta property="og:site_name" content="CryptoWave">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comprimir PDF sin subir archivos — CryptoWave">
+  <meta name="twitter:description" content="Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.">
+  <meta name="twitter:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Geist+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=f1d9d7123a64">
+  <style>
+    #compress-drop {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      overflow-wrap:anywhere; text-transform:none; letter-spacing:0;
+    }
+    #compress-drop:focus-within { outline:2px solid var(--accent); }
+    #compress-status { margin:16px 0; overflow-wrap:anywhere; }
+    #compress-options .btn-group { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+    #compress-result { margin-top:14px; width:100%; }
+    #compress-progress { width:100%; accent-color:var(--accent); }
+    #compress-result[hidden] { display:none; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Comprimir PDF","url":"https://cryptowaveapp.com/es/pages/pdf-compress","description":"Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"es","featureList":["Compresión local","Tres modos de compresión","Comparación de tamaños"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://cryptowaveapp.com/es/"},{"@type":"ListItem","position":2,"name":"Comprimir PDF","item":"https://cryptowaveapp.com/es/pages/pdf-compress"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué ajuste me conviene?","acceptedAnswer":{"@type":"Answer","text":"Conservar imágenes originales reorganiza el PDF sin cambiar la calidad de las imágenes. Los otros dos modos también vuelven a codificar las fotos JPEG en RGB compatibles. El límite de píxeles se aplica al lado más largo."}},{"@type":"Question","name":"¿Podré seguir buscando texto?","acceptedAnswer":{"@type":"Answer","text":"El texto sigue siendo texto. No se añade reconocimiento de caracteres a las páginas escaneadas. Comprueba la letra pequeña antes de compartir el archivo."}},{"@type":"Question","name":"¿Por qué no se ha reducido el tamaño?","acceptedAnswer":{"@type":"Answer","text":"Los PDF optimizados o que solo contienen texto pueden ocupar ya muy poco. Solo se ofrece la descarga si el resultado es más pequeño. No uses archivos firmados ni protegidos con contraseña."}},{"@type":"Question","name":"¿Cómo reduzco un PDF escaneado para enviarlo por correo?","acceptedAnswer":{"@type":"Answer","text":"Empieza con Equilibrada (2000 px) y compara el resultado con el límite de los adjuntos. Si lo supera, prueba Archivo más pequeño (1200 px) con el original. Amplía las tablas y los números escritos a mano para comprobar que se lean bien."}}]}]}</script>
+  <!-- locales -->
+  <link rel="alternate" hreflang="en" href="https://cryptowaveapp.com/pages/pdf-compress">
+  <link rel="alternate" hreflang="es" href="https://cryptowaveapp.com/es/pages/pdf-compress">
+  <link rel="alternate" hreflang="x-default" href="https://cryptowaveapp.com/pages/pdf-compress">
+  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/pages/pdf-compress"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/pages/pdf-compress"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","Images will not be re-encoded.":"Se conservará la codificación original de las imágenes.","Choose one non-empty PDF file.":"Elige un solo PDF que no esté vacío.","Choose or drop a PDF":"Elige o arrastra un PDF","One file at a time":"Un archivo a la vez","Signed PDFs are not supported. Choose an unsigned copy.":"No se admiten PDF firmados. Elige una copia sin firmar.","No pages found.":"No se encontraron páginas.","Optimizing embedded photos...":"Optimizando las fotos del PDF…","Saving PDF...":"Guardando el PDF…","No size reduction at this setting. Keep your original PDF.":"Este ajuste no reduce el tamaño. Conserva el PDF original.","Page count changed. Keep your original PDF.":"Ha cambiado el número de páginas. Conserva el PDF original.","Opening PDF...":"Abriendo el PDF…","Password-protected PDFs are not supported.":"No se admiten PDF protegidos con contraseña.","Could not compress this PDF. Check your connection and try a valid, unprotected PDF.":"No se pudo comprimir el PDF. Comprueba tu conexión y prueba con un PDF válido sin protección.","{before} to {after} ({percent}% smaller). Pages: {pages}. Photos optimized: {photos}.":"De {before} a {after} ({percent} % menos). Páginas: {pages}. Fotos optimizadas: {photos}."}}</script>
+  <!-- end locales -->
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/es/" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="/favicon.png" alt=""></div>
+      CryptoWave
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="/es/" data-icon="home">Inicio</a></li>
+
+      <li class="dropdown">
+        <a href="/pages/aes" data-icon="aes">Cifrado <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/aes" data-icon="aes">Cifrado AES</a>
+          <a href="/pages/rsa" data-icon="rsa">Cifrado RSA</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/des" data-icon="des">DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+          <a href="/pages/tripledes" data-icon="tripledes">Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/sha256" data-icon="sha256">Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/sha256" data-icon="sha256">SHA / MD5</a>
+          <a href="/pages/hash#tab-hmac" data-icon="hash">HMAC</a>
+          <a href="/pages/bcrypt" data-icon="bcrypt">Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/encoding" data-icon="encoding">Codificación <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/encoding" data-icon="encoding">Base64</a>
+          <a href="/pages/encoding#tab-hex" data-icon="hex">Hex</a>
+          <a href="/pages/encoding#tab-url" data-icon="url">Codificar URL</a>
+          <a href="/pages/encoding#tab-html-ent" data-icon="html-ent">Entidades HTML</a>
+          <a href="/pages/encoding#tab-jwt" data-icon="jwt">Decodificar JWT</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/audio" data-icon="media">Multimedia <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="audio">Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/pages/audio" data-icon="audio">Convertir audio</a>
+            <a href="/pages/audio-cut" data-icon="audio-cut">Cortar audio</a>
+            <a href="/pages/audio-merge" data-icon="audio-merge">Unir audios</a>
+            <a href="/pages/audio-volume" data-icon="audio-volume">Volumen del audio</a>
+            <a href="/pages/audio-reverse" data-icon="audio-reverse">Invertir audio</a>
+            <a href="/pages/audio-pitch" data-icon="audio-pitch">Tono del audio</a>
+            <a href="/es/pages/mp4-to-mp3" data-icon="convert">MP4 a MP3</a>
+            <a href="/pages/mp4-to-wav" data-icon="convert">MP4 a WAV</a>
+            <a href="/pages/wav-to-mp3" data-icon="convert">WAV a MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="video">Vídeo</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/es/pages/video" data-icon="video">Convertir vídeo</a>
+            <a href="/pages/video-trim" data-icon="video-trim">Cortar vídeo</a>
+            <a href="/pages/video-merge" data-icon="video-merge">Unir vídeos</a>
+            <a href="/pages/video-rotate" data-icon="video-rotate">Girar o voltear vídeo</a>
+            <a href="/pages/video-speed" data-icon="video-speed">Velocidad del vídeo</a>
+            <a href="/pages/video-loop" data-icon="video-loop">Repetir vídeo</a>
+            <a href="/pages/video-volume" data-icon="video-volume">Volumen del vídeo</a>
+            <a href="/pages/video-crop" data-icon="video-crop">Recortar vídeo</a>
+            <a href="/pages/mov-to-mp4" data-icon="convert">MOV a MP4</a>
+            <a href="/pages/gif-to-mp4" data-icon="convert">GIF a MP4</a>
+            <a href="/pages/mp4-to-gif" data-icon="convert">MP4 a GIF</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/es/pages/image" data-icon="image">Imagen <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/es/pages/image" data-icon="image">Comprimir</a>
+          <a href="/es/pages/image#convert" data-icon="convert">Convertir formato</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+          <a href="/pages/image-webp" data-icon="image-webp">Imagen a WebP</a>
+          <a href="/pages/jpg-to-png" data-icon="convert">JPG a PNG</a>
+          <a href="/pages/png-to-jpg" data-icon="convert">PNG a JPG</a>
+          <a href="/pages/webp-to-jpg" data-icon="convert">WebP a JPG</a>
+          <a href="/pages/webp-to-png" data-icon="convert">WebP a PNG</a>
+          <a href="/pages/jpg-to-webp" data-icon="convert">JPG a WebP</a>
+          <a href="/pages/png-to-webp" data-icon="convert">PNG a WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/es/pages/pdf-merge" class="active" data-icon="pdf">PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/es/pages/pdf-merge" data-icon="pdf-merge">Unir PDF</a>
+          <a href="/es/pages/pdf-compress" class="active" data-icon="pdf">Comprimir PDF</a>
+          <a href="/pages/pdf-split" data-icon="pdf-split">Dividir PDF</a>
+          <a href="/pages/pdf-images" data-icon="pdf-images">PDF a imágenes</a>
+          <a href="/pages/pdf-to-jpg" data-icon="convert">PDF a JPG</a>
+          <a href="/pages/pdf-to-png" data-icon="convert">PDF a PNG</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
+        <a href="/pages/password" data-icon="tools">Herramientas <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/password" data-icon="password">Generar contraseñas</a>
+          <a href="/pages/qrcode" data-icon="qrcode">Código QR</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/date-diff" data-icon="date-diff">Diferencia entre fechas</a>
+          <a href="/pages/age" data-icon="age">Calcular edad</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/tts" data-icon="tts">Texto a voz</a>
+          <a href="/pages/word-count" data-icon="word-count">Contar palabras</a>
+          <a href="/pages/base-convert" data-icon="base-convert">Convertir bases</a>
+          <a href="/pages/color-convert" data-icon="color-convert">Convertir colores</a>
+        </div></div>
+      </li>
+    </ul>
+    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/pages/pdf-compress">English</option><option lang="es" value="/es/pages/pdf-compress" selected>Español</option></select>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Claro</span>
+    </button>
+    <button class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <div class="container tool-layout tool-layout--wide">
+
+    <div class="tool-header">
+      <a href="/es/" class="tool-header__back">← Todas las herramientas</a>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg> <span>Comprimir</span> PDF</h1>
+      <p class="tool-header__sub">Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.</p>
+    </div>
+    <div class="tool-controls">
+      <div class="studio-workspace">
+        <label class="drop-zone" id="compress-drop">
+          <input class="sr-only" id="compress-file" type="file" accept="application/pdf,.pdf">
+          <span class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg></span>
+          <span class="drop-zone__title" id="compress-name">Elige o arrastra un PDF</span>
+          <span class="drop-zone__sub" id="compress-size">Un archivo a la vez</span>
+        </label>
+        <div class="panel studio-settings" id="compress-options">
+          <div class="form-group">
+            <label for="compress-mode">Compresión</label>
+            <select id="compress-mode">
+              <option value="original">Conservar imágenes originales</option>
+              <option value="balanced" selected="">Equilibrada (hasta 2000 px)</option>
+              <option value="small">Archivo más pequeño (hasta 1200 px)</option>
+            </select>
+          </div>
+          <div class="btn-group" style="margin-top:16px;">
+            <button class="btn btn--primary btn--lg" id="pdf-compress-btn" disabled="">Comprimir PDF</button>
+            <button class="btn btn--secondary" id="compress-clear" disabled="">Borrar</button>
+          </div>
+          <a class="btn btn--success" id="compress-result" hidden="">Descargar PDF</a>
+          <p id="compress-status" role="status">Los modos Equilibrada y Archivo más pequeño pueden reducir la calidad de las fotos. Conserva el PDF original.</p>
+          <progress id="compress-progress" hidden="" aria-label="Progreso de la compresión"></progress>
+        </div>
+      </div>
+    </div>
+    <section class="panel tool-faq">
+      <div class="panel__head"><h2 class="panel__head-title">Preguntas sobre la compresión de PDF</h2></div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Qué ajuste me conviene?</summary>
+          <div class="faq-item__a">Conservar imágenes originales reorganiza el PDF sin cambiar la calidad de las imágenes. Los otros dos modos también vuelven a codificar las fotos JPEG en RGB compatibles. El límite de píxeles se aplica al lado más largo.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Podré seguir buscando texto?</summary>
+          <div class="faq-item__a">El texto sigue siendo texto. No se añade reconocimiento de caracteres a las páginas escaneadas. Comprueba la letra pequeña antes de compartir el archivo.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Por qué no se ha reducido el tamaño?</summary>
+          <div class="faq-item__a">Los PDF optimizados o que solo contienen texto pueden ocupar ya muy poco. Solo se ofrece la descarga si el resultado es más pequeño. No uses archivos firmados ni protegidos con contraseña.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Cómo reduzco un PDF escaneado para enviarlo por correo?</summary>
+          <div class="faq-item__a">Empieza con Equilibrada (2000 px) y compara el resultado con el límite de los adjuntos. Si lo supera, prueba Archivo más pequeño (1200 px) con el original. Amplía las tablas y los números escritos a mano para comprobar que se lean bien.</div>
+        </details>
+      </div>
+      <div class="btn-group" style="margin-top:20px;">
+        <a class="btn btn--ghost" href="/es/pages/pdf-merge">Unir PDF</a>
+        <a class="btn btn--ghost" href="/pages/pdf-split">Dividir PDF</a>
+        <a class="btn btn--ghost" href="/pages/image-to-pdf">Imagen a PDF</a>
+        <a class="btn btn--ghost" href="/pages/pdf-to-jpg">PDF a JPG</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+    <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Herramientas gratuitas y privadas</div>
+    </div>
+    <nav class="footer__links" aria-label="Información del sitio">
+      <a href="/es/">Inicio</a>
+      <a href="/about">Acerca de</a>
+      <a href="/contact">Contacto</a>
+      <a href="/privacy">Política de privacidad</a>
+      <a href="/terms">Condiciones de uso</a>
+    </nav>
+    <div class="footer__copy">© 2026 CryptoWave · Procesamiento local · Uso de analítica</div>
+  </div>
+</footer>
+
+<script src="/js/utils.js?v=9777be3c3ce7"></script>
+<script src="/js/theme.js?v=85a68da64aaa"></script>
+<script src="/js/modules/pdf-compress.js?v=92e29fb88bcc"></script>
+
+
+</body></html>

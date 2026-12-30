@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="es" data-theme="light"><head>
+  <!-- shared:head -->
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="/js/analytics-loader.js?v=3cc8812a3dee" defer=""></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- end:head -->
+  <title>Comprimir y convertir imágenes JPG, PNG y WebP — CryptoWave</title>
+  <meta name="description" content="Cambia el tamaño de varias fotos, convierte formatos o reúne imágenes en un PDF. Los archivos permanecen en tu dispositivo.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cryptowaveapp.com/es/pages/image">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cryptowaveapp.com/es/pages/image">
+  <meta property="og:title" content="Comprimir y convertir imágenes JPG, PNG y WebP — CryptoWave">
+  <meta property="og:description" content="Cambia el tamaño de varias fotos, convierte formatos o reúne imágenes en un PDF. Los archivos permanecen en tu dispositivo.">
+  <meta property="og:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <meta property="og:site_name" content="CryptoWave">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comprimir y convertir imágenes JPG, PNG y WebP — CryptoWave">
+  <meta name="twitter:description" content="Cambia el tamaño de varias fotos, convierte formatos o reúne imágenes en un PDF. Los archivos permanecen en tu dispositivo.">
+  <meta name="twitter:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Geist+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=f1d9d7123a64">
+  <style>
+    .img-preview-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 14px;
+    }
+    .quality-row {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .quality-row input[type="range"] {
+      flex: 1; -webkit-appearance: none; appearance: none;
+      height: 4px; border-radius: 99px;
+      background: var(--border-strong); border: none;
+      padding: 0; cursor: pointer; outline: none;
+    }
+    .quality-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim); cursor: pointer;
+    }
+    .quality-val {
+      font-family: var(--font-mono); font-size: 1rem;
+      font-weight: 700; color: var(--accent);
+      min-width: 44px; text-align: center;
+    }
+  </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Comprimir y convertir imágenes","url":"https://cryptowaveapp.com/es/pages/image","description":"Cambia el tamaño de varias fotos, convierte formatos o reúne imágenes en un PDF. Los archivos permanecen en tu dispositivo.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Compresión por lotes","Conversión de formatos","Imágenes a PDF"],"inLanguage":"es"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://cryptowaveapp.com/es/"},{"@type":"ListItem","position":2,"name":"Comprimir y convertir imágenes","item":"https://cryptowaveapp.com/es/pages/image"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se suben mis imágenes a un servidor?","acceptedAnswer":{"@type":"Answer","text":"No. El navegador procesa las imágenes en tu dispositivo sin enviarlas a ningún servidor."}},{"@type":"Question","name":"¿Por qué el ajuste de calidad no afecta al PNG?","acceptedAnswer":{"@type":"Answer","text":"PNG utiliza compresión sin pérdida. Reduce las dimensiones máximas o prueba el conversor a WebP para ajustar la calidad sin perder la transparencia."}},{"@type":"Question","name":"¿Puedo comprimir una imagen a 100 KB?","acceptedAnswer":{"@type":"Answer","text":"No hay un ajuste de tamaño exacto. Elige JPEG o WebP y comprueba el resultado. Si supera los 100 KB, reduce las dimensiones o la calidad y vuelve a intentarlo."}},{"@type":"Question","name":"¿Qué calidad elijo para JPEG?","acceptedAnswer":{"@type":"Answer","text":"Para la mayoría de las fotos, entre el 80 y el 85 % reduce el tamaño sin grandes cambios visibles. Para miniaturas prueba entre el 70 y el 75 %. Reserva el 90 al 100 % para edición o impresión en gran formato."}},{"@type":"Question","name":"¿Puedo cambiar el tamaño y comprimir a la vez?","acceptedAnswer":{"@type":"Answer","text":"Sí. Elige un ancho o alto máximo al comprimir. Es útil para sitios web que limitan tanto las dimensiones como el peso de las imágenes."}},{"@type":"Question","name":"¿Se pierde calidad al convertir PNG a JPEG?","acceptedAnswer":{"@type":"Answer","text":"Sí. JPEG utiliza compresión con pérdida y no admite transparencia. Las zonas transparentes pasan a tener un fondo sólido. Si necesitas conservarlas, prueba WebP."}}]},{"@type":"HowTo","name":"Comprimir y convertir imágenes","description":"Cambia el tamaño de varias fotos, convierte formatos o reúne imágenes en un PDF. Los archivos permanecen en tu dispositivo.","step":[{"@type":"HowToStep","position":1,"name":"Elegir imágenes","text":"Selecciona las fotos que quieras comprimir."},{"@type":"HowToStep","position":2,"name":"Configurar la salida","text":"Elige el formato, la calidad y las dimensiones máximas."},{"@type":"HowToStep","position":3,"name":"Comprimir","text":"Pulsa Comprimir imágenes."},{"@type":"HowToStep","position":4,"name":"Descargar","text":"Guarda cada archivo y compara el tamaño."}]}]}</script>
+  <!-- locales -->
+  <link rel="alternate" hreflang="en" href="https://cryptowaveapp.com/pages/image">
+  <link rel="alternate" hreflang="es" href="https://cryptowaveapp.com/es/pages/image">
+  <link rel="alternate" hreflang="x-default" href="https://cryptowaveapp.com/pages/image">
+  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/pages/image"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/pages/image"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","Failed to load image":"No se pudo abrir la imagen.","Could not encode image":"No se pudo codificar la imagen.","Failed to load PDF engine":"No se pudo cargar el motor de PDF.","jsPDF not loaded":"No se pudo cargar jsPDF.","This browser cannot export WebP. Try another browser.":"Este navegador no permite exportar WebP. Prueba con otro navegador.","⚠ Please select image files":"⚠ Selecciona archivos de imagen","Choose files in the indicated image format.":"Elige archivos con el formato de imagen indicado.","{count} image(s), {size} selected. Large batches run locally and may take longer; keep this tab open.":"Imágenes seleccionadas: {count} ({size}). Los lotes grandes pueden tardar más. Mantén la pestaña abierta.","+{count} more":"+{count} más","Processing {count} image(s), {size} total. Keep this tab open until downloads appear.":"Procesando imágenes: {count} ({size}). Mantén esta pestaña abierta hasta que aparezcan las descargas.","Compressing {index}/{total}: {name}":"Comprimiendo {index}/{total}: {name}","Processing {index}/{total}…":"Procesando {index}/{total}…","{percent}% smaller":"{percent} % menos","{percent}% larger":"{percent} % más","⬇ Download":"⬇ Descargar","Done. {count} image(s) processed locally.":"Listo. Imágenes procesadas en tu dispositivo: {count}.","✓ {count} image(s) selected":"✓ Imágenes seleccionadas: {count}","Converting {count} image(s), {size} total. Keep this tab open until downloads appear.":"Convirtiendo imágenes: {count} ({size}). Mantén esta pestaña abierta hasta que aparezcan las descargas.","Converting {index}/{total}: {name}":"Convirtiendo {index}/{total}: {name}","{done} of {total} images converted locally.":"Imágenes convertidas en tu dispositivo: {done} de {total}.","{count} page(s)":"Páginas: {count}","⬇ Download PDF":"⬇ Descargar PDF","Could not process this image.":"No se pudo procesar esta imagen.","Could not create the PDF.":"No se pudo crear el PDF.","Remove":"Quitar","Image to WebP":"Imagen a WebP","JPG to WebP":"JPG a WebP","WebP to PNG":"WebP a PNG","PDF Merge":"Unir PDF","QR Code":"Código QR"}}</script>
+  <!-- end locales -->
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/es/" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="/favicon.png" alt=""></div>
+      CryptoWave
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="/es/" data-icon="home">Inicio</a></li>
+
+      <li class="dropdown">
+        <a href="/pages/aes" data-icon="aes">Cifrado <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/aes" data-icon="aes">Cifrado AES</a>
+          <a href="/pages/rsa" data-icon="rsa">Cifrado RSA</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/des" data-icon="des">DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+          <a href="/pages/tripledes" data-icon="tripledes">Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/sha256" data-icon="sha256">Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/sha256" data-icon="sha256">SHA / MD5</a>
+          <a href="/pages/hash#tab-hmac" data-icon="hash">HMAC</a>
+          <a href="/pages/bcrypt" data-icon="bcrypt">Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/encoding" data-icon="encoding">Codificación <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/encoding" data-icon="encoding">Base64</a>
+          <a href="/pages/encoding#tab-hex" data-icon="hex">Hex</a>
+          <a href="/pages/encoding#tab-url" data-icon="url">Codificar URL</a>
+          <a href="/pages/encoding#tab-html-ent" data-icon="html-ent">Entidades HTML</a>
+          <a href="/pages/encoding#tab-jwt" data-icon="jwt">Decodificar JWT</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/audio" data-icon="media">Multimedia <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="audio">Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/pages/audio" data-icon="audio">Convertir audio</a>
+            <a href="/pages/audio-cut" data-icon="audio-cut">Cortar audio</a>
+            <a href="/pages/audio-merge" data-icon="audio-merge">Unir audios</a>
+            <a href="/pages/audio-volume" data-icon="audio-volume">Volumen del audio</a>
+            <a href="/pages/audio-reverse" data-icon="audio-reverse">Invertir audio</a>
+            <a href="/pages/audio-pitch" data-icon="audio-pitch">Tono del audio</a>
+            <a href="/es/pages/mp4-to-mp3" data-icon="convert">MP4 a MP3</a>
+            <a href="/pages/mp4-to-wav" data-icon="convert">MP4 a WAV</a>
+            <a href="/pages/wav-to-mp3" data-icon="convert">WAV a MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="video">Vídeo</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/es/pages/video" data-icon="video">Convertir vídeo</a>
+            <a href="/pages/video-trim" data-icon="video-trim">Cortar vídeo</a>
+            <a href="/pages/video-merge" data-icon="video-merge">Unir vídeos</a>
+            <a href="/pages/video-rotate" data-icon="video-rotate">Girar o voltear vídeo</a>
+            <a href="/pages/video-speed" data-icon="video-speed">Velocidad del vídeo</a>
+            <a href="/pages/video-loop" data-icon="video-loop">Repetir vídeo</a>
+            <a href="/pages/video-volume" data-icon="video-volume">Volumen del vídeo</a>
+            <a href="/pages/video-crop" data-icon="video-crop">Recortar vídeo</a>
+            <a href="/pages/mov-to-mp4" data-icon="convert">MOV a MP4</a>
+            <a href="/pages/gif-to-mp4" data-icon="convert">GIF a MP4</a>
+            <a href="/pages/mp4-to-gif" data-icon="convert">MP4 a GIF</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/es/pages/image" class="active" data-icon="image">Imagen <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/es/pages/image" class="active" data-icon="image">Comprimir</a>
+          <a href="/es/pages/image#convert" data-icon="convert">Convertir formato</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+          <a href="/pages/image-webp" data-icon="image-webp">Imagen a WebP</a>
+          <a href="/pages/jpg-to-png" data-icon="convert">JPG a PNG</a>
+          <a href="/pages/png-to-jpg" data-icon="convert">PNG a JPG</a>
+          <a href="/pages/webp-to-jpg" data-icon="convert">WebP a JPG</a>
+          <a href="/pages/webp-to-png" data-icon="convert">WebP a PNG</a>
+          <a href="/pages/jpg-to-webp" data-icon="convert">JPG a WebP</a>
+          <a href="/pages/png-to-webp" data-icon="convert">PNG a WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/es/pages/pdf-merge" data-icon="pdf">PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/es/pages/pdf-merge" data-icon="pdf-merge">Unir PDF</a>
+          <a href="/es/pages/pdf-compress" data-icon="pdf">Comprimir PDF</a>
+          <a href="/pages/pdf-split" data-icon="pdf-split">Dividir PDF</a>
+          <a href="/pages/pdf-images" data-icon="pdf-images">PDF a imágenes</a>
+          <a href="/pages/pdf-to-jpg" data-icon="convert">PDF a JPG</a>
+          <a href="/pages/pdf-to-png" data-icon="convert">PDF a PNG</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
+        <a href="/pages/password" data-icon="tools">Herramientas <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/password" data-icon="password">Generar contraseñas</a>
+          <a href="/pages/qrcode" data-icon="qrcode">Código QR</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/date-diff" data-icon="date-diff">Diferencia entre fechas</a>
+          <a href="/pages/age" data-icon="age">Calcular edad</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/tts" data-icon="tts">Texto a voz</a>
+          <a href="/pages/word-count" data-icon="word-count">Contar palabras</a>
+          <a href="/pages/base-convert" data-icon="base-convert">Convertir bases</a>
+          <a href="/pages/color-convert" data-icon="color-convert">Convertir colores</a>
+        </div></div>
+      </li>
+    </ul>
+    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/pages/image">English</option><option lang="es" value="/es/pages/image" selected>Español</option></select>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Claro</span>
+    </button>
+    <button class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <div class="container tool-layout">
+
+    <div class="tool-header">
+      <a href="/es/" class="tool-header__back">← Todas las herramientas</a>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#image"></use></svg> <span>Comprimir</span> y convertir imágenes</h1>
+      <p class="tool-header__sub">Cambia el tamaño de varias fotos, convierte formatos o reúne imágenes en un PDF. Los archivos permanecen en tu dispositivo.</p>
+    </div>
+    <div class="tool-controls">
+
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-compress"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#image"></use></svg> Comprimir</button>
+        <button class="tab-btn" data-tab="tab-convert"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg> Convertir formato</button>
+        <button class="tab-btn" data-tab="tab-pdf"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg> Imagen a PDF</button>
+      </div>
+
+      <!-- ── Compress Tab ── -->
+      <div class="tab-panel active" id="tab-compress">
+        <div class="drop-zone" id="img-drop-zone" style="padding:36px 24px;">
+          <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#image"></use></svg></div>
+          <div class="drop-zone__title">Arrastra aquí las imágenes para comprimirlas</div>
+          <div class="drop-zone__sub">o pulsa para elegir archivos</div>
+          <input type="file" id="img-file-input" multiple="" accept="image/*" style="display:none;">
+          <div class="drop-zone__formats">
+            <span class="format-badge">JPG</span>
+            <span class="format-badge">PNG</span>
+            <span class="format-badge">WebP</span>
+            <span class="format-badge">GIF</span>
+            <span class="format-badge">BMP</span>
+          </div>
+        </div>
+
+        <div id="img-preview" class="img-preview-grid"></div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel__head">
+            <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#settings"></use></svg></div>
+            <div class="panel__head-title">Ajustes de compresión</div>
+          </div>
+
+          <div class="form-group">
+            <label>Calidad</label>
+            <div class="quality-row">
+              <input type="range" id="img-quality" min="0.1" max="1" step="0.05" value="0.8">
+              <span class="quality-val" id="img-quality-val">80%</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="img-output-format">Formato de salida</label>
+              <select id="img-output-format">
+                <option value="jpg" selected="">JPG (menor tamaño)</option>
+                <option value="png">PNG (sin pérdida)</option>
+                <option value="webp">WebP (buena compresión)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="img-max-width">Ancho o alto máximo (px)</label>
+              <select id="img-max-width">
+                <option value="3840">Original (sin redimensionar)</option>
+                <option value="1920" selected="">1920 px (FHD)</option>
+                <option value="1280">1280 px (HD)</option>
+                <option value="800">800 px (web)</option>
+                <option value="400">400 px (miniatura)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn--primary btn--lg" id="img-compress-btn" disabled="">Comprimir imágenes</button>
+          </div>
+        </div>
+
+        <div id="img-results" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- ── Convert Tab ── -->
+      <div class="tab-panel" id="tab-convert">
+        <div class="drop-zone" id="conv-drop-zone" style="padding:36px 24px;">
+          <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+          <div class="drop-zone__title">Arrastra imágenes para cambiar el formato</div>
+          <div class="drop-zone__sub">o pulsa para elegir archivos</div>
+          <input type="file" id="conv-file-input" multiple="" accept="image/*" style="display:none;">
+          <div class="drop-zone__formats">
+            <span class="format-badge">JPG → PNG</span>
+            <span class="format-badge">PNG → WebP</span>
+            <span class="format-badge">WebP → JPG</span>
+            <span class="format-badge">Cualquier formato compatible</span>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel__head">
+            <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#settings"></use></svg></div>
+            <div class="panel__head-title">Ajustes de conversión</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="conv-format">Formato de salida</label>
+              <select id="conv-format">
+                <option value="jpg" selected="">JPG</option>
+                <option value="png">PNG (sin pérdida)</option>
+                <option value="webp">WebP</option>
+                <option value="bmp">BMP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Calidad (JPG / WebP)</label>
+              <div class="quality-row">
+                <input type="range" id="conv-quality" min="0.1" max="1" step="0.05" value="0.92">
+                <span class="quality-val" id="conv-quality-val">92%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn--primary btn--lg" id="conv-btn" disabled="">⇄ Convertir imágenes</button>
+          </div>
+        </div>
+
+        <div id="conv-results" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- ── PDF Tab ── -->
+      <div class="tab-panel" id="tab-pdf">
+        <div class="alert alert--info">
+          <span class="alert__icon">ℹ</span>
+          <div>Combina las imágenes en un PDF, una por página, en el orden de la lista.</div>
+        </div>
+
+        <div class="drop-zone" id="pdf-drop-zone" style="padding:36px 24px;">
+          <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg></div>
+          <div class="drop-zone__title">Arrastra imágenes para crear un PDF</div>
+          <div class="drop-zone__sub">Una página por imagen</div>
+          <input type="file" id="pdf-file-input" multiple="" accept="image/*" style="display:none;">
+          <div class="drop-zone__formats">
+            <span class="format-badge">JPG</span>
+            <span class="format-badge">PNG</span>
+            <span class="format-badge">WebP</span>
+            <span class="format-badge">GIF</span>
+          </div>
+        </div>
+
+        <div id="pdf-file-list" class="file-list"></div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel__head">
+            <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#settings"></use></svg></div>
+            <div class="panel__head-title">Ajustes del PDF</div>
+          </div>
+
+          <div class="options-grid">
+            <div class="form-group">
+              <label for="pdf-page-size">Tamaño de página</label>
+              <select id="pdf-page-size">
+                <option value="a4" selected="">A4</option>
+                <option value="a3">A3</option>
+                <option value="letter">Carta (EE. UU.)</option>
+                <option value="legal">Legal (EE. UU.)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pdf-orientation">Orientación</label>
+              <select id="pdf-orientation">
+                <option value="auto" selected="">Automática (por imagen)</option>
+                <option value="portrait">Vertical</option>
+                <option value="landscape">Horizontal</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pdf-margin">Margen (mm)</label>
+              <select id="pdf-margin">
+                <option value="0">Sin margen</option>
+                <option value="10" selected="">10 mm</option>
+                <option value="20">20 mm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn--primary btn--lg" id="pdf-btn" disabled="">Crear PDF</button>
+          </div>
+        </div>
+
+        <div id="pdf-results" style="margin-top:14px;"></div>
+      </div>
+
+    </div>
+
+      <div class="btn-group" style="margin:16px 0;">
+        <a class="btn btn--ghost" href="/pages/png-to-webp">PNG a WebP</a>
+        <a class="btn btn--ghost" href="/pages/jpg-to-webp">JPG a WebP</a>
+        <a class="btn btn--ghost" href="/pages/webp-to-jpg">WebP a JPG</a>
+        <a class="btn btn--ghost" href="/pages/webp-to-png">WebP a PNG</a>
+        <a class="btn btn--ghost" href="/pages/png-to-jpg">PNG a JPG</a>
+        <a class="btn btn--ghost" href="/pages/jpg-to-png">JPG a PNG</a>
+        <a class="btn btn--ghost" href="/pages/image-to-pdf">Imagen a PDF</a>
+      </div>
+    </div>
+    <div class="panel tool-reference">
+      <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">Cómo funciona</h2></div>
+      <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
+        El navegador procesa las imágenes con su propia <strong>API Canvas</strong>. Tus imágenes no se suben a ningún servidor. Para crear PDF se utiliza <strong>jsPDF</strong>, una biblioteca de JavaScript de código abierto.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <div class="security-note">🔒 API Canvas</div>
+        <div class="security-note">✓ Los archivos permanecen en tu dispositivo</div>
+        <div class="security-note">Procesamiento por lotes</div>
+      </div>
+    </div>
+
+
+    <!-- How it works -->
+    <div class="panel" style="margin-top:24px;">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#settings"></use></svg></div>
+        <h2 class="panel__head-title">Cómo se comprimen las imágenes</h2>
+      </div>
+      <div style="padding:16px 20px;font-size:0.875rem;line-height:1.75;color:var(--text-secondary);">
+        <p>Esta herramienta comprime y convierte imágenes en tu navegador mediante la <strong>API Canvas</strong>. Las imágenes se decodifican, se ajustan a la resolución elegida y se guardan como JPEG, PNG o WebP sin subirlas a un servidor.</p>
+        <p style="margin-top:12px;">Para una foto, empieza con JPEG o WebP al <strong>80 % de calidad</strong>. Para capturas con texto pequeño, prueba PNG y comprueba las letras a tamaño real. Compara el resultado con el original antes de sustituirlo.</p>
+        <p style="margin-top:16px;font-weight:600;color:var(--text-primary);">Usos habituales</p>
+        <ul style="margin-top:8px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+          <li>Reducir el tamaño de las imágenes para un sitio web o gestor de contenidos</li>
+          <li>Convertir capturas PNG a JPEG o WebP para ahorrar espacio</li>
+          <li>Limitar las dimensiones de fotos grandes para enviarlas por correo</li>
+          <li>Optimizar varias imágenes para acelerar la carga de una página</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="panel tool-faq">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#faq"></use></svg></div>
+        <h2 class="panel__head-title">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Se suben mis imágenes a un servidor?</summary>
+          <div class="faq-item__a">No. El navegador procesa las imágenes en tu dispositivo sin enviarlas a ningún servidor.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Por qué el ajuste de calidad no afecta al PNG?</summary>
+          <div class="faq-item__a">PNG utiliza compresión sin pérdida. Reduce las dimensiones máximas o prueba el <a href="/pages/image-webp">conversor a WebP</a> para ajustar la calidad sin perder la transparencia.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Puedo comprimir una imagen a 100 KB?</summary>
+          <div class="faq-item__a">No hay un ajuste de tamaño exacto. Elige JPEG o WebP y comprueba el resultado. Si supera los 100 KB, reduce las dimensiones o la calidad y vuelve a intentarlo.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Qué calidad elijo para JPEG?</summary>
+          <div class="faq-item__a">Para la mayoría de las fotos, entre el 80 y el 85 % reduce el tamaño sin grandes cambios visibles. Para miniaturas prueba entre el 70 y el 75 %. Reserva el 90 al 100 % para edición o impresión en gran formato.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Puedo cambiar el tamaño y comprimir a la vez?</summary>
+          <div class="faq-item__a">Sí. Elige un ancho o alto máximo al comprimir. Es útil para sitios web que limitan tanto las dimensiones como el peso de las imágenes.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Se pierde calidad al convertir PNG a JPEG?</summary>
+          <div class="faq-item__a">Sí. JPEG utiliza compresión con pérdida y no admite transparencia. Las zonas transparentes pasan a tener un fondo sólido. Si necesitas conservarlas, prueba WebP.</div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+    <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Herramientas gratuitas y privadas</div>
+    </div>
+    <nav class="footer__links" aria-label="Información del sitio">
+      <a href="/es/">Inicio</a>
+      <a href="/about">Acerca de</a>
+      <a href="/contact">Contacto</a>
+      <a href="/privacy">Política de privacidad</a>
+      <a href="/terms">Condiciones de uso</a>
+    </nav>
+    <div class="footer__copy">© 2026 CryptoWave · Procesamiento local · Uso de analítica</div>
+  </div>
+</footer>
+
+<script src="/js/utils.js?v=9777be3c3ce7"></script>
+<script src="/js/theme.js?v=85a68da64aaa"></script>
+<script src="/js/conversion-metrics.js?v=f2333aefc843"></script>
+<script src="/js/modules/image.js?v=db3c641de57d"></script>
+
+
+</body></html>

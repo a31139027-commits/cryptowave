@@ -1,0 +1,52 @@
+{
+  "text": {
+    "Compress PDF in Your Browser (No Upload) | CryptoWave": "Comprimir PDF sin subir archivos — CryptoWave",
+    "← Back to all tools": "← Todas las herramientas",
+    "Reduce PDF size locally. Keep selectable text, adjust photo quality and compare file sizes before downloading.": "Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.",
+    "Choose or drop a PDF": "Elige o arrastra un PDF",
+    "One file at a time": "Un archivo a la vez",
+    "Compression": "Compresión",
+    "Keep original images": "Conservar imágenes originales",
+    "Balanced (up to 2000 px)": "Equilibrada (hasta 2000 px)",
+    "Smaller file (up to 1200 px)": "Archivo más pequeño (hasta 1200 px)",
+    "Compress PDF": "Comprimir PDF",
+    "Clear": "Borrar",
+    "Download PDF": "Descargar PDF",
+    "Balanced and Smaller file can reduce photo quality. Keep your original PDF.": "Los modos Equilibrada y Archivo más pequeño pueden reducir la calidad de las fotos. Conserva el PDF original.",
+    "Compression progress": "Progreso de la compresión",
+    "PDF compression questions": "Preguntas sobre la compresión de PDF",
+    "Which setting should I choose?": "¿Qué ajuste me conviene?",
+    "Keep original images repacks the document without changing image quality. Balanced and Smaller file also re-encode compatible RGB JPEG photos. The pixel limit applies to the longer side.": "Conservar imágenes originales reorganiza el PDF sin cambiar la calidad de las imágenes. Los otros dos modos también vuelven a codificar las fotos JPEG en RGB compatibles. El límite de píxeles se aplica al lado más largo.",
+    "Will text still be searchable?": "¿Podré seguir buscando texto?",
+    "The tool leaves text as text. It does not add searchable text to scanned pages. Check small print in scans before sharing.": "El texto sigue siendo texto. No se añade reconocimiento de caracteres a las páginas escaneadas. Comprueba la letra pequeña antes de compartir el archivo.",
+    "Why is my file not smaller?": "¿Por qué no se ha reducido el tamaño?",
+    "Text-only files and optimized PDFs may already be compact. A download is only offered when the new file is smaller. Avoid signed and password-protected PDFs.": "Los PDF optimizados o que solo contienen texto pueden ocupar ya muy poco. Solo se ofrece la descarga si el resultado es más pequeño. No uses archivos firmados ni protegidos con contraseña.",
+    "How do I reduce a scanned PDF for an email limit?": "¿Cómo reduzco un PDF escaneado para enviarlo por correo?",
+    "Start with Balanced (2000 px) and compare the result with the attachment limit. If it is still too large, try Smaller file (1200 px) on the original. Zoom in on table entries and handwritten numbers before sending.": "Empieza con Equilibrada (2000 px) y compara el resultado con el límite de los adjuntos. Si lo supera, prueba Archivo más pequeño (1200 px) con el original. Amplía las tablas y los números escritos a mano para comprobar que se lean bien."
+  },
+  "messages": {
+    "Images will not be re-encoded.": "Se conservará la codificación original de las imágenes.",
+    "Choose one non-empty PDF file.": "Elige un solo PDF que no esté vacío.",
+    "Choose or drop a PDF": "Elige o arrastra un PDF",
+    "One file at a time": "Un archivo a la vez",
+    "Signed PDFs are not supported. Choose an unsigned copy.": "No se admiten PDF firmados. Elige una copia sin firmar.",
+    "No pages found.": "No se encontraron páginas.",
+    "Optimizing embedded photos...": "Optimizando las fotos del PDF…",
+    "Saving PDF...": "Guardando el PDF…",
+    "No size reduction at this setting. Keep your original PDF.": "Este ajuste no reduce el tamaño. Conserva el PDF original.",
+    "Page count changed. Keep your original PDF.": "Ha cambiado el número de páginas. Conserva el PDF original.",
+    "Opening PDF...": "Abriendo el PDF…",
+    "Password-protected PDFs are not supported.": "No se admiten PDF protegidos con contraseña.",
+    "Could not compress this PDF. Check your connection and try a valid, unprotected PDF.": "No se pudo comprimir el PDF. Comprueba tu conexión y prueba con un PDF válido sin protección.",
+    "{before} to {after} ({percent}% smaller). Pages: {pages}. Photos optimized: {photos}.": "De {before} a {after} ({percent} % menos). Páginas: {pages}. Fotos optimizadas: {photos}."
+  },
+  "description": "Reduce el tamaño de un PDF en tu dispositivo. Conserva el texto seleccionable, ajusta la calidad de las fotos y compara los tamaños antes de descargarlo.",
+  "headings": [
+    "Comprimir PDF"
+  ],
+  "features": [
+    "Compresión local",
+    "Tres modos de compresión",
+    "Comparación de tamaños"
+  ]
+}

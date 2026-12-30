@@ -218,6 +218,43 @@ async function testSpanish(page) {
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cw-recent2'))
     .filter(entry => entry.href === 'pages/video').length), 1);
   console.log('Spanish navigation, recent tools, search, batch UI and counter passed');
+  await testSpanishFiles(page, clicks);
+}
+
+async function testSpanishFiles(page, clicks) {
+  const open = slug => page.goto(origin + '/es/pages/' + slug);
+  const pdf = { name:'sample.pdf', mimeType:'application/pdf', buffer:Buffer.from('sample') };
+  await open('pdf-compress');
+  assert.equal((await page.textContent('h1')).trim(), 'Comprimir PDF');
+  await page.setInputFiles('#compress-file', { ...pdf, buffer:Buffer.alloc(0) });
+  assert.match(await page.textContent('#compress-status'), /Elige un solo PDF/);
+  await page.selectOption('#compress-mode', 'original');
+  assert.match(await page.textContent('#compress-status'), /conservará/);
+  await open('pdf-merge');
+  await page.setInputFiles('#pdf-file-input', [pdf, { ...pdf, name:'second.pdf' }]);
+  assert.equal(await page.textContent('#pdf-file-count'), 'Archivos añadidos: 2');
+  await page.locator('.pdf-move-btn[title="Subir"]').last().click();
+  assert.equal(await page.locator('.pdf-row__name').first().textContent(), 'second.pdf');
+  await page.locator('.pdf-remove-btn[title="Quitar"]').first().click();
+  assert.ok(await page.isDisabled('#pdf-merge-btn'));
+  await open('image#convert');
+  assert.ok(await page.isVisible('#tab-convert'));
+  await page.click('[data-tab="tab-compress"]');
+  await page.setInputFiles('#img-file-input', 'favicon.png');
+  await page.click('#img-compress-btn');
+  const download = page.locator('#img-results a[download]');
+  assert.match(await download.textContent(), /Descargar/);
+  assert.equal(await download.evaluate(async a => {
+    const image = await createImageBitmap(await (await fetch(a.href)).blob());
+    return image.width;
+  }), 192);
+  await open('mp4-to-mp3');
+  assert.match(await page.textContent('#m2m-status'), /Todo listo/);
+  await page.setInputFiles('#m2m-file-input', {name:'audio.mp4', mimeType:'video/mp4', buffer:Buffer.from([1])});
+  await page.click('#m2m-convert-btn');
+  assert.match(await page.textContent('#m2m-result a[download]'), /Descargar MP3/);
+  assert.deepEqual(clicks.slice(-2), ['img-compress-btn','m2m-convert-btn']);
+  console.log('Spanish PDF controls, image download and MP3 UI passed');
 }
 
 (async () => {

@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="es" data-theme="light"><head>
+  <!-- shared:head -->
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="/js/analytics-loader.js?v=3cc8812a3dee" defer=""></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- end:head -->
+  <title>Unir PDF en el navegador sin subir archivos — CryptoWave</title>
+  <meta name="description" content="Combina varios PDF en uno. Arrastra los archivos, ordénalos y descarga el resultado sin enviarlos a un servidor.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cryptowaveapp.com/es/pages/pdf-merge">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cryptowaveapp.com/es/pages/pdf-merge">
+  <meta property="og:title" content="Unir PDF en el navegador sin subir archivos — CryptoWave">
+  <meta property="og:description" content="Combina varios PDF en uno. Arrastra los archivos, ordénalos y descarga el resultado sin enviarlos a un servidor.">
+  <meta property="og:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <meta property="og:site_name" content="CryptoWave">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unir PDF en el navegador sin subir archivos — CryptoWave">
+  <meta name="twitter:description" content="Combina varios PDF en uno. Arrastra los archivos, ordénalos y descarga el resultado sin enviarlos a un servidor.">
+  <meta name="twitter:image" content="https://cryptowaveapp.com/social-card.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Geist+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=f1d9d7123a64">
+  <style>
+    .pdf-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--input-bg); border: 1px solid var(--border); margin-bottom: 8px; }
+    .pdf-row__num { font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: var(--accent); min-width: 24px; text-align: center; }
+    .pdf-row__icon { font-size: 1.25rem; flex-shrink: 0; }
+    .pdf-row__info { flex: 1; min-width: 0; }
+    .pdf-row__name { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-row__size { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .pdf-row__actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .pdf-move-btn { background: var(--panel-bg); border: 1px solid var(--border); color: var(--text-primary); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.875rem; transition: background .15s; }
+    .pdf-move-btn:hover:not(:disabled) { background: var(--hover-bg); }
+    .pdf-move-btn:disabled { opacity: 0.3; cursor: default; }
+    .pdf-remove-btn { background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.875rem; transition: color .15s, background .15s; }
+    .pdf-remove-btn:hover { color: #ef4444; background: rgba(239,68,68,.1); border-color: #ef4444; }
+    .file-count-badge { font-size: 0.8rem; color: var(--text-muted); margin-left: 8px; }
+    .placeholder-msg { text-align: center; padding: 32px 0; color: var(--text-muted); font-size: 0.9rem; }
+    .merge-actions { display: flex; gap: 12px; margin-top: 20px; }
+    @media (max-width: 480px) {
+      .merge-actions { flex-direction: column; }
+      .merge-actions .btn { white-space: normal; }
+    }
+    .merge-actions .btn { flex: 1; }
+  </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Unir PDF","url":"https://cryptowaveapp.com/es/pages/pdf-merge","description":"Combina varios PDF en uno. Arrastra los archivos, ordénalos y descarga el resultado sin enviarlos a un servidor.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Unión de PDF sin cifrar","Orden de archivos personalizable","Descarga de un solo PDF"],"inLanguage":"es"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://cryptowaveapp.com/es/"},{"@type":"ListItem","position":2,"name":"Unir PDF","item":"https://cryptowaveapp.com/es/pages/pdf-merge"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se suben mis PDF a un servidor?","acceptedAnswer":{"@type":"Answer","text":"No. La biblioteca pdf-lib se ejecuta en el navegador. Los documentos no se envían a ningún servidor."}},{"@type":"Question","name":"¿Puedo unir PDF cifrados?","acceptedAnswer":{"@type":"Answer","text":"No. Si necesitas una contraseña para abrir un PDF, ábrelo con ella y guarda una copia sin cifrar. Un PDF que se abre sin contraseña también puede impedir la edición o la unión. Esta herramienta no elimina esas restricciones. Si tienes permiso, solicita al propietario una copia sin restricciones."}},{"@type":"Question","name":"¿Cuántos PDF puedo unir?","acceptedAnswer":{"@type":"Answer","text":"No hay un límite fijo de archivos. La cantidad depende de la memoria disponible en el navegador."}},{"@type":"Question","name":"¿Se conservan los marcadores y los enlaces?","acceptedAnswer":{"@type":"Answer","text":"Los enlaces de las páginas pueden conservarse, pero los marcadores de cada documento pueden perderse al combinar archivos con estructuras distintas. Revisa el PDF final."}},{"@type":"Question","name":"¿Puedo cambiar el orden antes de unirlos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Arrastra los archivos para cambiar su orden. Las páginas de cada PDF se añaden en el orden de la lista."}},{"@type":"Question","name":"¿Hay alguna diferencia entre unir y combinar PDF?","acceptedAnswer":{"@type":"Answer","text":"No. Ambos términos describen la creación de un único PDF con todas las páginas de los archivos seleccionados, en el orden que indiques."}}]},{"@type":"HowTo","name":"Unir PDF","description":"Combina varios PDF en uno. Arrastra los archivos, ordénalos y descarga el resultado sin enviarlos a un servidor.","step":[{"@type":"HowToStep","position":1,"name":"Añade tus PDF","text":"Arrastra los PDF al área de selección o pulsa para elegirlos en tu dispositivo."},{"@type":"HowToStep","position":2,"name":"Ordena los archivos","text":"Arrástralos en el orden que quieras. El documento final sigue la lista de arriba abajo."},{"@type":"HowToStep","position":3,"name":"Únelos en el navegador","text":"Pulsa Unir y descargar PDF. La biblioteca pdf-lib combina las páginas en tu dispositivo."},{"@type":"HowToStep","position":4,"name":"Descarga el PDF resultante","text":"Guarda un solo PDF sin subir tus documentos a un servidor."}]}]}</script>
+  <!-- locales -->
+  <link rel="alternate" hreflang="en" href="https://cryptowaveapp.com/pages/pdf-merge">
+  <link rel="alternate" hreflang="es" href="https://cryptowaveapp.com/es/pages/pdf-merge">
+  <link rel="alternate" hreflang="x-default" href="https://cryptowaveapp.com/pages/pdf-merge">
+  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/pages/pdf-merge"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/pages/pdf-merge"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","⚠ Skipped non-PDF files: {count}":"⚠ Archivos omitidos por no ser PDF: {count}","Files added: {count}":"Archivos añadidos: {count}","No PDF files added yet. Drop files above or click to browse.":"Aún no hay archivos. Arrastra los PDF arriba o pulsa para seleccionarlos.","Add at least 2 PDFs to merge":"Añade al menos dos PDF para unirlos","Move up":"Subir","Move down":"Bajar","Remove":"Quitar","⏳ Merging…":"⏳ Uniendo…","{file} is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.":"{file} está cifrado. Sustitúyelo por una copia sin cifrar que tengas permiso para unir. No se ha combinado ningún archivo.","✅ PDF merged and downloaded!":"✅ PDF unido y descargado.","Could not merge the PDFs. Check your connection and the files.":"No se pudieron unir los PDF. Comprueba la conexión y los archivos.","Merge & Download PDF":"Unir y descargar PDF","PDF Split":"Dividir PDF","PDF to Images":"PDF a imágenes","Image Compress":"Comprimir imágenes","Compress PDF":"Comprimir PDF"}}</script>
+  <!-- end locales -->
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/es/" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="/favicon.png" alt=""></div>
+      CryptoWave
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="/es/" data-icon="home">Inicio</a></li>
+
+      <li class="dropdown">
+        <a href="/pages/aes" data-icon="aes">Cifrado <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/aes" data-icon="aes">Cifrado AES</a>
+          <a href="/pages/rsa" data-icon="rsa">Cifrado RSA</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/des" data-icon="des">DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+          <a href="/pages/tripledes" data-icon="tripledes">Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/sha256" data-icon="sha256">Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/sha256" data-icon="sha256">SHA / MD5</a>
+          <a href="/pages/hash#tab-hmac" data-icon="hash">HMAC</a>
+          <a href="/pages/bcrypt" data-icon="bcrypt">Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/encoding" data-icon="encoding">Codificación <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/encoding" data-icon="encoding">Base64</a>
+          <a href="/pages/encoding#tab-hex" data-icon="hex">Hex</a>
+          <a href="/pages/encoding#tab-url" data-icon="url">Codificar URL</a>
+          <a href="/pages/encoding#tab-html-ent" data-icon="html-ent">Entidades HTML</a>
+          <a href="/pages/encoding#tab-jwt" data-icon="jwt">Decodificar JWT</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/audio" data-icon="media">Multimedia <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="audio">Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/pages/audio" data-icon="audio">Convertir audio</a>
+            <a href="/pages/audio-cut" data-icon="audio-cut">Cortar audio</a>
+            <a href="/pages/audio-merge" data-icon="audio-merge">Unir audios</a>
+            <a href="/pages/audio-volume" data-icon="audio-volume">Volumen del audio</a>
+            <a href="/pages/audio-reverse" data-icon="audio-reverse">Invertir audio</a>
+            <a href="/pages/audio-pitch" data-icon="audio-pitch">Tono del audio</a>
+            <a href="/es/pages/mp4-to-mp3" data-icon="convert">MP4 a MP3</a>
+            <a href="/pages/mp4-to-wav" data-icon="convert">MP4 a WAV</a>
+            <a href="/pages/wav-to-mp3" data-icon="convert">WAV a MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="video">Vídeo</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/es/pages/video" data-icon="video">Convertir vídeo</a>
+            <a href="/pages/video-trim" data-icon="video-trim">Cortar vídeo</a>
+            <a href="/pages/video-merge" data-icon="video-merge">Unir vídeos</a>
+            <a href="/pages/video-rotate" data-icon="video-rotate">Girar o voltear vídeo</a>
+            <a href="/pages/video-speed" data-icon="video-speed">Velocidad del vídeo</a>
+            <a href="/pages/video-loop" data-icon="video-loop">Repetir vídeo</a>
+            <a href="/pages/video-volume" data-icon="video-volume">Volumen del vídeo</a>
+            <a href="/pages/video-crop" data-icon="video-crop">Recortar vídeo</a>
+            <a href="/pages/mov-to-mp4" data-icon="convert">MOV a MP4</a>
+            <a href="/pages/gif-to-mp4" data-icon="convert">GIF a MP4</a>
+            <a href="/pages/mp4-to-gif" data-icon="convert">MP4 a GIF</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/es/pages/image" data-icon="image">Imagen <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/es/pages/image" data-icon="image">Comprimir</a>
+          <a href="/es/pages/image#convert" data-icon="convert">Convertir formato</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+          <a href="/pages/image-webp" data-icon="image-webp">Imagen a WebP</a>
+          <a href="/pages/jpg-to-png" data-icon="convert">JPG a PNG</a>
+          <a href="/pages/png-to-jpg" data-icon="convert">PNG a JPG</a>
+          <a href="/pages/webp-to-jpg" data-icon="convert">WebP a JPG</a>
+          <a href="/pages/webp-to-png" data-icon="convert">WebP a PNG</a>
+          <a href="/pages/jpg-to-webp" data-icon="convert">JPG a WebP</a>
+          <a href="/pages/png-to-webp" data-icon="convert">PNG a WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/es/pages/pdf-merge" class="active" data-icon="pdf">PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/es/pages/pdf-merge" class="active" data-icon="pdf-merge">Unir PDF</a>
+          <a href="/es/pages/pdf-compress" data-icon="pdf">Comprimir PDF</a>
+          <a href="/pages/pdf-split" data-icon="pdf-split">Dividir PDF</a>
+          <a href="/pages/pdf-images" data-icon="pdf-images">PDF a imágenes</a>
+          <a href="/pages/pdf-to-jpg" data-icon="convert">PDF a JPG</a>
+          <a href="/pages/pdf-to-png" data-icon="convert">PDF a PNG</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
+        <a href="/pages/password" data-icon="tools">Herramientas <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/password" data-icon="password">Generar contraseñas</a>
+          <a href="/pages/qrcode" data-icon="qrcode">Código QR</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/date-diff" data-icon="date-diff">Diferencia entre fechas</a>
+          <a href="/pages/age" data-icon="age">Calcular edad</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/tts" data-icon="tts">Texto a voz</a>
+          <a href="/pages/word-count" data-icon="word-count">Contar palabras</a>
+          <a href="/pages/base-convert" data-icon="base-convert">Convertir bases</a>
+          <a href="/pages/color-convert" data-icon="color-convert">Convertir colores</a>
+        </div></div>
+      </li>
+    </ul>
+    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/pages/pdf-merge">English</option><option lang="es" value="/es/pages/pdf-merge" selected>Español</option></select>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Claro</span>
+    </button>
+    <button class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <div class="container tool-layout">
+
+    <div class="tool-header">
+      <a href="/es/" class="tool-header__back">← Todas las herramientas</a>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-merge"></use></svg> <span>Unir</span> PDF</h1>
+      <p class="tool-header__sub">Combina varios PDF en uno. Arrastra los archivos, ordénalos y descarga el resultado sin enviarlos a un servidor.</p>
+    </div>
+    <div class="tool-controls">
+
+    <!-- Drop Zone Panel -->
+    <div class="panel">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#folder"></use></svg></div>
+        <div class="panel__head-title">Añadir archivos PDF</div>
+      </div>
+
+      <div class="drop-zone" id="pdf-drop-zone">
+        <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-merge"></use></svg></div>
+        <div class="drop-zone__title">Arrastra aquí los PDF</div>
+        <div class="drop-zone__sub">Elige dos o más PDF sin cifrar que tengas permiso para unir.</div>
+        <input type="file" id="pdf-file-input" accept="application/pdf" multiple="" style="display:none;">
+      </div>
+    </div>
+
+    <!-- File List Panel -->
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#list"></use></svg></div>
+        <div class="panel__head-title">Archivos para unir <span class="file-count-badge" id="pdf-file-count"></span></div>
+      </div>
+
+      <div id="pdf-file-list">
+        <p class="placeholder-msg">Aún no hay archivos. Arrastra los PDF arriba o pulsa para seleccionarlos.</p>
+      </div>
+
+      <div id="pdf-merge-error" class="alert alert--warning hidden" role="alert" style="overflow-wrap:anywhere;"></div>
+      <div class="merge-actions">
+        <button class="btn btn--primary btn--lg" id="pdf-merge-btn" disabled="">Unir y descargar PDF</button>
+        <button class="btn btn--ghost" id="pdf-clear-btn" style="max-width:120px;">🗑 Borrar</button>
+      </div>
+    </div>
+
+    <!-- About Panel -->
+    </div>
+    <div class="panel tool-reference">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#about"></use></svg></div>
+        <h2 class="panel__head-title">Acerca de esta herramienta</h2>
+      </div>
+      <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
+        Esta herramienta utiliza <strong>pdf-lib</strong>, una biblioteca de JavaScript que combina los PDF en tu navegador. Los archivos permanecen en tu dispositivo. Arrástralos para ordenarlos y descarga el documento final.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <div class="security-note">📎 Une varios PDF</div>
+        <div class="security-note">↕ Ordena antes de unir</div>
+        <div class="security-note">✓ Sin enviar archivos al servidor</div>
+      </div>
+    </div>
+
+    <!-- How To -->
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#info"></use></svg></div>
+        <h2 class="panel__head-title">Cómo unir archivos PDF en línea</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-item__q">1. Añade tus PDF</div>
+          <div class="faq-item__a">Arrastra los PDF al área de selección o pulsa para elegirlos en tu dispositivo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-item__q">2. Ordena los archivos</div>
+          <div class="faq-item__a">Arrástralos en el orden que quieras. El documento final sigue la lista de arriba abajo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-item__q">3. Únelos en el navegador</div>
+          <div class="faq-item__a">Pulsa Unir y descargar PDF. La biblioteca pdf-lib combina las páginas en tu dispositivo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-item__q">4. Descarga el PDF resultante</div>
+          <div class="faq-item__a">Guarda un solo PDF sin subir tus documentos a un servidor.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#info"></use></svg></div>
+        <h2 class="panel__head-title">¿Cuándo conviene unir archivos PDF?</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-item__q">Agrupar formularios, facturas y recibos</div>
+          <div class="faq-item__a">Crea un PDF para enviarlo por correo, llevar la contabilidad, presentar una solicitud o entregarlo a un cliente.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-item__q">Preparar un expediente</div>
+          <div class="faq-item__a">Reúne cartas, documentos escaneados, contratos, informes y anexos en un archivo ordenado.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-item__q">Mantener los documentos en tu dispositivo</div>
+          <div class="faq-item__a">Útil para identificaciones, documentos financieros, contratos o archivos internos que no quieras enviar a un servicio externo.</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- FAQ -->
+    <div class="panel tool-faq">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#faq"></use></svg></div>
+        <h2 class="panel__head-title">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Se suben mis PDF a un servidor?</summary>
+          <div class="faq-item__a">No. La biblioteca pdf-lib se ejecuta en el navegador. Los documentos no se envían a ningún servidor.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Puedo unir PDF cifrados?</summary>
+          <div class="faq-item__a">No. Si necesitas una contraseña para abrir un PDF, ábrelo con ella y guarda una copia sin cifrar. Un PDF que se abre sin contraseña también puede impedir la edición o la unión. Esta herramienta no elimina esas restricciones. Si tienes permiso, solicita al propietario una copia sin restricciones.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Cuántos PDF puedo unir?</summary>
+          <div class="faq-item__a">No hay un límite fijo de archivos. La cantidad depende de la memoria disponible en el navegador.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Se conservan los marcadores y los enlaces?</summary>
+          <div class="faq-item__a">Los enlaces de las páginas pueden conservarse, pero los marcadores de cada documento pueden perderse al combinar archivos con estructuras distintas. Revisa el PDF final.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Puedo cambiar el orden antes de unirlos?</summary>
+          <div class="faq-item__a">Sí. Arrastra los archivos para cambiar su orden. Las páginas de cada PDF se añaden en el orden de la lista.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Hay alguna diferencia entre unir y combinar PDF?</summary>
+          <div class="faq-item__a">No. Ambos términos describen la creación de un único PDF con todas las páginas de los archivos seleccionados, en el orden que indiques.</div>
+        </details>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+    <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Herramientas gratuitas y privadas</div>
+    </div>
+    <nav class="footer__links" aria-label="Información del sitio">
+      <a href="/es/">Inicio</a>
+      <a href="/about">Acerca de</a>
+      <a href="/contact">Contacto</a>
+      <a href="/privacy">Política de privacidad</a>
+      <a href="/terms">Condiciones de uso</a>
+    </nav>
+    <div class="footer__copy">© 2026 CryptoWave · Procesamiento local · Uso de analítica</div>
+  </div>
+</footer>
+
+<script src="/js/utils.js?v=9777be3c3ce7"></script>
+<script src="/js/theme.js?v=85a68da64aaa"></script>
+<script src="/js/modules/pdf-merge.js?v=b710a513f8b0"></script>
+
+
+</body></html>

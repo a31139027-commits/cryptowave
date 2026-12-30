@@ -26,7 +26,7 @@
         skipped++;
       }
     }
-    if (skipped) Utils.showToast(`⚠ ${skipped} non-PDF file${skipped > 1 ? 's' : ''} skipped`);
+    if (skipped) Utils.showToast(Utils.t('⚠ Skipped non-PDF files: {count}', { count: skipped }));
     renderList();
   }
 
@@ -49,16 +49,19 @@
     const mergeBtn = document.getElementById('pdf-merge-btn');
     const counter  = document.getElementById('pdf-file-count');
 
-    counter.textContent = files.length ? `${files.length} file${files.length > 1 ? 's' : ''} added` : '';
+    counter.textContent = files.length ? Utils.t('Files added: {count}', { count: files.length }) : '';
 
     if (files.length === 0) {
-      listEl.innerHTML = '<p class="placeholder-msg">No PDF files added yet. Drop files above or click to browse.</p>';
+      const empty = document.createElement('p');
+      empty.className = 'placeholder-msg';
+      empty.textContent = Utils.t('No PDF files added yet. Drop files above or click to browse.');
+      listEl.replaceChildren(empty);
       mergeBtn.disabled = true;
       return;
     }
 
     mergeBtn.disabled = files.length < 2;
-    if (files.length === 1) mergeBtn.title = 'Add at least 2 PDFs to merge';
+    mergeBtn.title = files.length === 1 ? Utils.t('Add at least 2 PDFs to merge') : '';
 
     listEl.innerHTML = files.map((item, idx) => `
       <div class="pdf-row">
@@ -69,9 +72,9 @@
           <div class="pdf-row__size">${formatSize(item.file.size)}</div>
         </div>
         <div class="pdf-row__actions">
-          <button class="pdf-move-btn" onclick="window.__pdfMerge.move(${item.id},-1)" ${idx === 0 ? 'disabled' : ''} title="Move up">↑</button>
-          <button class="pdf-move-btn" onclick="window.__pdfMerge.move(${item.id},1)"  ${idx === files.length - 1 ? 'disabled' : ''} title="Move down">↓</button>
-          <button class="pdf-remove-btn" onclick="window.__pdfMerge.remove(${item.id})" title="Remove">✕</button>
+          <button class="pdf-move-btn" onclick="window.__pdfMerge.move(${item.id},-1)" ${idx === 0 ? 'disabled' : ''} title="${Utils.t('Move up')}">↑</button>
+          <button class="pdf-move-btn" onclick="window.__pdfMerge.move(${item.id},1)"  ${idx === files.length - 1 ? 'disabled' : ''} title="${Utils.t('Move down')}">↓</button>
+          <button class="pdf-remove-btn" onclick="window.__pdfMerge.remove(${item.id})" title="${Utils.t('Remove')}">✕</button>
         </div>
       </div>
     `).join('');
@@ -86,7 +89,7 @@
     error.classList.add('hidden');
     controls.inert = true;
     mergeBtn.disabled = true;
-    mergeBtn.textContent = '⏳ Merging…';
+    mergeBtn.textContent = Utils.t('⏳ Merging…');
 
     try {
       await Utils.loadPdfLibScript();
@@ -101,7 +104,7 @@
         } catch (err) {
           // The bundled pdf-lib build can return a plain Error for encrypted input.
           if (!/input document .* is encrypted/i.test(err.message)) throw err;
-          error.textContent = item.file.name + ' is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.';
+          error.textContent = Utils.t('{file} is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.', { file: item.file.name });
           error.classList.remove('hidden');
           return;
         }
@@ -120,14 +123,14 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      Utils.showToast('✅ PDF merged and downloaded!');
+      Utils.showToast(Utils.t('✅ PDF merged and downloaded!'));
     } catch (err) {
-      Utils.showToast('❌ Error: ' + err.message);
+      Utils.showToast('❌ ' + Utils.errorMessage(err, 'Could not merge the PDFs. Check your connection and the files.'));
       console.error(err);
     } finally {
       controls.inert = false;
       mergeBtn.disabled = files.length < 2;
-      mergeBtn.textContent = 'Merge & Download PDF';
+      mergeBtn.textContent = Utils.t('Merge & Download PDF');
     }
   }
 

@@ -43,7 +43,12 @@ function translate(html, lang, route, url, page) {
     const span = node.childNodes.find(child => child.tagName === 'span');
     const [first, ...rest] = page.headings[i].split(' ');
     span.childNodes[0].value = first;
-    node.childNodes.at(-1).value = rest.length ? ' ' + rest.join(' ') : '';
+    const tail = rest.length ? ' ' + rest.join(' ') : '';
+    if (node.childNodes.at(-1) === span) {
+      node.childNodes.push({ nodeName: '#text', value: tail, parentNode: node });
+    } else {
+      node.childNodes.at(-1).value = tail;
+    }
   });
   for (const node of nodes) {
     const meta = attr(node, 'property') || attr(node, 'name');

@@ -56,3 +56,7 @@
 /pages/word-count.html /pages/word-count 301
 /es/index.html /es/ 301
 /es/pages/video.html /es/pages/video 301
+/es/pages/pdf-compress.html /es/pages/pdf-compress 301
+/es/pages/pdf-merge.html /es/pages/pdf-merge 301
+/es/pages/image.html /es/pages/image 301
+/es/pages/mp4-to-mp3.html /es/pages/mp4-to-mp3 301

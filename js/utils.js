@@ -18,6 +18,11 @@ const Utils = (() => {
     return error;
   }
 
+  function errorMessage(error, fallback) {
+    const showMessage = document.documentElement.lang === 'en' || error?.localized === true;
+    return (showMessage && error?.message) || t(fallback);
+  }
+
   function initLanguage() {
     const select = document.querySelector('.cw-language');
     if (!select) return;
@@ -637,7 +642,7 @@ const Utils = (() => {
   document.addEventListener('DOMContentLoaded', initToolIcons);
 
   return {
-    t, localizedError, copyToClipboard, showToast, formatBytes, sanitize,
+    t, localizedError, errorMessage, copyToClipboard, showToast, formatBytes, sanitize,
     requireField, setOutput, downloadText, downloadBlob,
     loadFFmpegScript, loadPdfLibScript,
     debounce, bindCharCounter, setLoading, initTabs, initNavbar,

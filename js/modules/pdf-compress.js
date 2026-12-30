@@ -17,7 +17,7 @@
     if (result.hasAttribute('href')) URL.revokeObjectURL(result.href);
     result.removeAttribute('href');
     result.hidden = true;
-    status.textContent = mode.value === 'original' ? 'Images will not be re-encoded.' : hint;
+    status.textContent = mode.value === 'original' ? Utils.t('Images will not be re-encoded.') : hint;
   }
 
   function select(files) {
@@ -27,15 +27,15 @@
     file = null;
     if (files.length) {
       if (files.length !== 1 || !candidate.size || !/\.pdf$/i.test(candidate.name)) {
-        status.textContent = 'Choose one non-empty PDF file.';
+        status.textContent = Utils.t('Choose one non-empty PDF file.');
       } else {
         file = candidate;
       }
     }
     input.value = '';
     button.disabled = clear.disabled = !file;
-    get('name').textContent = file ? file.name : 'Choose or drop a PDF';
-    get('size').textContent = file ? Utils.formatBytes(file.size) : 'One file at a time';
+    get('name').textContent = file ? file.name : Utils.t('Choose or drop a PDF');
+    get('size').textContent = file ? Utils.formatBytes(file.size) : Utils.t('One file at a time');
   }
 
   input.addEventListener('change', () => select(input.files));
@@ -90,16 +90,16 @@
     if (objects.some(([, obj]) => obj instanceof PDFDict &&
         (obj.has(PDFName.of('ByteRange')) || String(obj.get(PDFName.of('Type'))) === '/Sig' ||
          (String(obj.get(PDFName.of('FT'))) === '/Sig' && obj.has(PDFName.of('V')))))) {
-      throw new Error('Signed PDFs are not supported. Choose an unsigned copy.');
+      throw Utils.localizedError('Signed PDFs are not supported. Choose an unsigned copy.');
     }
     const count = doc.getPageCount();
-    if (!count) throw new Error('No pages found.');
+    if (!count) throw Utils.localizedError('No pages found.');
     let changed = 0;
     if (mode.value !== 'original' && window.createImageBitmap) {
       const small = mode.value === 'small';
       const streams = objects.filter(([, obj]) => obj instanceof PDFRawStream);
       progress.max = streams.length + 1;
-      status.textContent = 'Optimizing embedded photos...';
+      status.textContent = Utils.t('Optimizing embedded photos...');
       for (const [index, [ref, stream]] of streams.entries()) {
         // An unsupported JPEG should not prevent the rest of the PDF from being packed.
         const photo = await shrinkPhoto(stream, small ? 1200 : 2000, small ? 0.62 : 0.82).catch(() => null);
@@ -110,18 +110,19 @@
         progress.value = index + 1;
       }
     }
-    status.textContent = 'Saving PDF...';
+    status.textContent = Utils.t('Saving PDF...');
     const bytes = await doc.save({ useObjectStreams: true, updateFieldAppearances: false });
     if (bytes.length >= file.size) {
-      status.textContent = 'No size reduction at this setting. Keep your original PDF.';
+      status.textContent = Utils.t('No size reduction at this setting. Keep your original PDF.');
       return;
     }
     const check = await PDFDocument.load(bytes, options);
-    if (check.getPageCount() !== count) throw new Error('Page count changed. Keep your original PDF.');
+    if (check.getPageCount() !== count) throw Utils.localizedError('Page count changed. Keep your original PDF.');
     const saved = (file.size - bytes.length) / file.size * 100;
-    status.textContent = Utils.formatBytes(file.size) + ' to ' + Utils.formatBytes(bytes.length) +
-      ' (' + (saved < 0.1 ? '<0.1' : saved.toFixed(1)) + '% smaller). Pages: ' + count +
-      '. Photos optimized: ' + changed + '.';
+    status.textContent = Utils.t('{before} to {after} ({percent}% smaller). Pages: {pages}. Photos optimized: {photos}.', {
+      before: Utils.formatBytes(file.size), after: Utils.formatBytes(bytes.length),
+      percent: saved < 0.1 ? '<0.1' : saved.toFixed(1), pages: count, photos: changed,
+    });
     result.download = file.name.replace(/\.pdf$/i, '') + '-compressed.pdf';
     result.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     result.hidden = false;
@@ -134,14 +135,14 @@
     Utils.setLoading(button, true);
     progress.removeAttribute('value');
     progress.hidden = false;
-    status.textContent = 'Opening PDF...';
+    status.textContent = Utils.t('Opening PDF...');
     try {
       await compress();
     } catch (error) {
       status.textContent = /encrypted/i.test(error.message)
-        ? 'Password-protected PDFs are not supported.'
-        : /^(Signed PDFs|Page count|No pages)/.test(error.message) ? error.message
-        : 'Could not compress this PDF. Check your connection and try a valid, unprotected PDF.';
+        ? Utils.t('Password-protected PDFs are not supported.')
+        : error.localized || /^(Signed PDFs|Page count|No pages)/.test(error.message) ? error.message
+        : Utils.t('Could not compress this PDF. Check your connection and try a valid, unprotected PDF.');
     } finally {
       input.disabled = clear.disabled = mode.disabled = false;
       progress.hidden = true;

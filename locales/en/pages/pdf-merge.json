@@ -1,0 +1,20 @@
+{
+  "messages": {
+    "⚠ Skipped non-PDF files: {count}": "⚠ Skipped non-PDF files: {count}",
+    "Files added: {count}": "Files added: {count}",
+    "No PDF files added yet. Drop files above or click to browse.": "No PDF files added yet. Drop files above or click to browse.",
+    "Add at least 2 PDFs to merge": "Add at least 2 PDFs to merge",
+    "Move up": "Move up",
+    "Move down": "Move down",
+    "Remove": "Remove",
+    "⏳ Merging…": "⏳ Merging…",
+    "{file} is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.": "{file} is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.",
+    "✅ PDF merged and downloaded!": "✅ PDF merged and downloaded!",
+    "Could not merge the PDFs. Check your connection and the files.": "Could not merge the PDFs. Check your connection and the files.",
+    "Merge & Download PDF": "Merge & Download PDF",
+    "PDF Split": "PDF Split",
+    "PDF to Images": "PDF to Images",
+    "Image Compress": "Image Compress",
+    "Compress PDF": "Compress PDF"
+  }
+}

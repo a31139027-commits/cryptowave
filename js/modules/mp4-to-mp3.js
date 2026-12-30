@@ -49,7 +49,7 @@
 
   async function convert(file, bitrate) {
     const loaded = await loadFFmpeg();
-    if (!loaded) throw new Error('FFmpeg.wasm could not load. Ensure your server sends Cross-Origin-Isolation headers.');
+    if (!loaded) throw Utils.localizedError('Could not load FFmpeg.wasm. Check your connection and try again.');
 
     const inputName  = 'input_' + Date.now() + '.' + getExt(file.name);
     const outputName = 'output_' + Date.now() + '.mp3';
@@ -81,15 +81,15 @@
     // FFmpeg check
     if (typeof SharedArrayBuffer !== 'undefined') {
       statusEl.className = 'alert alert--success';
-      statusEl.innerHTML = '<span class="alert__icon">✓</span> Ready — FFmpeg.wasm will load on first conversion.';
+      statusEl.textContent = '✓ ' + Utils.t('Ready — FFmpeg.wasm will load on first conversion.');
     } else {
       statusEl.className = 'alert alert--warning';
-      statusEl.innerHTML = '<span class="alert__icon">⚠</span><div><strong>Cross-Origin Isolation Required:</strong> Your server must send <code>Cross-Origin-Opener-Policy: same-origin</code> and <code>Cross-Origin-Embedder-Policy: require-corp</code> headers.</div>';
+      statusEl.textContent = '⚠ ' + Utils.t('This browser cannot run the converter. Try a recent desktop browser.');
     }
 
     function setFile(file) {
       if (!VIDEO_EXTS.includes(getExt(file.name))) {
-        Utils.showToast('⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)');
+        Utils.showToast(Utils.t('⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)'));
         return;
       }
       selectedFile = file;
@@ -100,7 +100,7 @@
             <div class="file-item__name">${Utils.sanitize(file.name)}</div>
             <div class="file-item__size">${Utils.formatBytes(file.size)} · ${getExt(file.name).toUpperCase()}</div>
           </div>
-          <button class="file-item__remove" id="m2m-remove">✕</button>
+          <button class="file-item__remove" id="m2m-remove" aria-label="${Utils.t('Remove')}">✕</button>
         </div>`;
       document.getElementById('m2m-remove').addEventListener('click', () => {
         selectedFile = null;
@@ -139,11 +139,12 @@
               <div class="convert-result__name">${Utils.sanitize(outName)}</div>
               <div class="convert-result__meta">${Utils.formatBytes(buf.byteLength)} · MP3 · ${bitrate}</div>
             </div>
-            <a href="${url}" download="${outName}" class="btn btn--success btn--sm">⬇ Download MP3</a>
+            <a href="${url}" download class="btn btn--success btn--sm">${Utils.t('⬇ Download MP3')}</a>
           </div>`;
-        Utils.showToast('✅ Conversion complete!');
+        resultEl.querySelector('a').download = outName;
+        Utils.showToast(Utils.t('✅ Conversion complete!'));
       } catch (err) {
-        resultEl.innerHTML = `<div class="alert alert--warning"><span class="alert__icon">✗</span> ${Utils.sanitize(err.message)}</div>`;
+        resultEl.innerHTML = `<div class="alert alert--warning"><span class="alert__icon">✗</span> ${Utils.sanitize(Utils.errorMessage(err, 'Could not extract audio. Check that the video has an audio track.'))}</div>`;
       } finally {
         Utils.setLoading(convertBtn, false);
       }

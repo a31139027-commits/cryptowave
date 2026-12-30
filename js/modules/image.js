@@ -46,7 +46,7 @@ const ImageModule = (() => {
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        reject(new Error('Failed to load image'));
+        reject(Utils.localizedError('Failed to load image'));
       };
       img.src = url;
     });
@@ -58,7 +58,7 @@ const ImageModule = (() => {
 
   function canvasToBlob(canvas, mime, quality) {
     return new Promise((resolve, reject) => {
-      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not encode image')), mime, quality);
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(Utils.localizedError('Could not encode image')), mime, quality);
     });
   }
 
@@ -160,7 +160,7 @@ const ImageModule = (() => {
       script.crossOrigin = 'anonymous';
       if (integrity) script.integrity = integrity;
       script.onload = resolve;
-      script.onerror = () => reject(new Error('Failed to load PDF engine'));
+      script.onerror = () => reject(Utils.localizedError('Failed to load PDF engine'));
       document.head.appendChild(script);
     });
   }
@@ -168,7 +168,7 @@ const ImageModule = (() => {
   async function ensureJsPDF() {
     if (window.jspdf?.jsPDF) return window.jspdf.jsPDF;
     jsPdfPromise = jsPdfPromise || loadScriptOnce(JSPDF_URL, JSPDF_INTEGRITY).then(() => {
-      if (!window.jspdf?.jsPDF) throw new Error('jsPDF not loaded');
+      if (!window.jspdf?.jsPDF) throw Utils.localizedError('jsPDF not loaded');
       return window.jspdf.jsPDF;
     });
     return jsPdfPromise;
@@ -211,7 +211,7 @@ const ImageModule = (() => {
       canvas.width = 0;
       canvas.height = 0;
       if (outputFormat === 'webp' && blob.type !== mime) {
-        throw new Error('This browser cannot export WebP. Try another browser.');
+        throw Utils.localizedError('This browser cannot export WebP. Try another browser.');
       }
       return { blob, width, height, mime };
     } finally {
@@ -316,7 +316,7 @@ const ImageModule = (() => {
 
     function handleFiles(files) {
       const valid = files.filter(f => f.type.startsWith('image/'));
-      if (!valid.length) { Utils.showToast('⚠ Please select image files'); return; }
+      if (!valid.length) { Utils.showToast(Utils.t('⚠ Please select image files')); return; }
       selectedFiles = valid;
       renderPreviews();
       btn.disabled = false;
@@ -328,7 +328,8 @@ const ImageModule = (() => {
       const batchSize = getBatchSize(selectedFiles);
       if (selectedFiles.length > 1 || batchSize >= LARGE_IMAGE_BATCH_BYTES) {
         const note = createStatusLine(
-          `${selectedFiles.length} image(s), ${Utils.formatBytes(batchSize)} selected. Large batches run locally and may take longer; keep this tab open.`,
+          Utils.t('{count} image(s), {size} selected. Large batches run locally and may take longer; keep this tab open.',
+          { count: selectedFiles.length, size: Utils.formatBytes(batchSize) }),
           batchSize >= LARGE_IMAGE_BATCH_BYTES ? 'warning' : 'info'
         );
         preview.appendChild(note);
@@ -350,7 +351,7 @@ const ImageModule = (() => {
       if (selectedFiles.length > MAX_PREVIEW_ITEMS) {
         const more = document.createElement('div');
         more.style.cssText = 'width:80px;height:80px;border-radius:8px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;text-align:center;font-size:0.72rem;color:var(--text-muted);padding:8px;';
-        more.textContent = `+${selectedFiles.length - MAX_PREVIEW_ITEMS} more`;
+        more.textContent = Utils.t('+{count} more', { count: selectedFiles.length - MAX_PREVIEW_ITEMS });
         preview.appendChild(more);
       }
     }
@@ -361,7 +362,8 @@ const ImageModule = (() => {
       results.innerHTML = '';
       const batchSize = getBatchSize(selectedFiles);
       const statusLine = createStatusLine(
-        `Processing ${selectedFiles.length} image(s), ${Utils.formatBytes(batchSize)} total. Keep this tab open until downloads appear.`,
+        Utils.t('Processing {count} image(s), {size} total. Keep this tab open until downloads appear.',
+          { count: selectedFiles.length, size: Utils.formatBytes(batchSize) }),
         batchSize >= LARGE_IMAGE_BATCH_BYTES ? 'warning' : 'info'
       );
       results.appendChild(statusLine);
@@ -370,8 +372,8 @@ const ImageModule = (() => {
         const file = selectedFiles[i];
         const finish = window.startConversionMetrics?.('image_compress', file.size);
         try {
-          statusLine.textContent = `Compressing ${i + 1}/${selectedFiles.length}: ${file.name}`;
-          btn.innerHTML = `<span class="spinner"></span> Processing ${i + 1}/${selectedFiles.length}…`;
+          statusLine.textContent = Utils.t('Compressing {index}/{total}: {name}', { index: i + 1, total: selectedFiles.length, name: file.name });
+          btn.innerHTML = `<span class="spinner"></span> ${Utils.t('Processing {index}/{total}…', { index: i + 1, total: selectedFiles.length })}`;
           const opts = {
             quality:      parseFloat(quality?.value || 0.8),
             maxWidth:     parseInt(maxW?.value || 1920),
@@ -391,13 +393,14 @@ const ImageModule = (() => {
               <div class="convert-result__name">${Utils.sanitize(outName)}</div>
               <div class="convert-result__meta">
                 ${Utils.formatBytes(file.size)} → ${Utils.formatBytes(result.blob.size)}
-                <span style="color:var(--green-text);margin-left:8px;">↓ ${saved}% smaller</span>
+                <span style="color:var(--green-text);margin-left:8px;">${saved < 0 ? '↑ ' + Utils.t('{percent}% larger', { percent: Math.abs(saved) }) : '↓ ' + Utils.t('{percent}% smaller', { percent: saved })}</span>
                 · ${result.width}×${result.height}px
               </div>
             </div>
-            <a href="${url}" download="${outName}" class="btn btn--success btn--sm">⬇ Download</a>
+            <a href="${url}" download class="btn btn--success btn--sm">${Utils.t('⬇ Download')}</a>
           `;
           item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
+          item.querySelector('a').download = outName;
           results.appendChild(item);
           finish?.(item);
         } catch (err) {
@@ -405,13 +408,13 @@ const ImageModule = (() => {
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';
-          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${err.message}</div></div>`;
+          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${Utils.sanitize(Utils.errorMessage(err, 'Could not process this image.'))}</div></div>`;
           results.appendChild(item);
         }
         await yieldToBrowser();
       }
       statusLine.className = 'alert alert--success';
-      statusLine.textContent = `Done. ${selectedFiles.length} image(s) processed locally.`;
+      statusLine.textContent = Utils.t('Done. {count} image(s) processed locally.', { count: selectedFiles.length });
       Utils.setLoading(btn, false);
     });
   }
@@ -459,17 +462,17 @@ const ImageModule = (() => {
       input.value = '';
       const valid = files.filter(f => f.type.startsWith('image/') && (input.accept === 'image/*' || input.accept === f.type));
       if (valid.length !== files.length) {
-        Utils.showToast('Choose files in the indicated image format.');
+        Utils.showToast(Utils.t('Choose files in the indicated image format.'));
         return;
       }
-      if (!valid.length) { Utils.showToast('⚠ Please select image files'); return; }
+      if (!valid.length) { Utils.showToast(Utils.t('⚠ Please select image files')); return; }
       clearDownloads(results);
       selectedFiles = valid;
       const selection = createStatusLine(valid.map(file => file.name).join(', '));
       selection.style.overflowWrap = 'anywhere';
       results.appendChild(selection);
       btn.disabled = false;
-      Utils.showToast(`✓ ${valid.length} image(s) selected`);
+      Utils.showToast(Utils.t('✓ {count} image(s) selected', { count: valid.length }));
     }
 
     btn.addEventListener('click', async () => {
@@ -479,7 +482,8 @@ const ImageModule = (() => {
       clearDownloads(results);
       const batchSize = getBatchSize(selectedFiles);
       const statusLine = createStatusLine(
-        `Converting ${selectedFiles.length} image(s), ${Utils.formatBytes(batchSize)} total. Keep this tab open until downloads appear.`,
+        Utils.t('Converting {count} image(s), {size} total. Keep this tab open until downloads appear.',
+          { count: selectedFiles.length, size: Utils.formatBytes(batchSize) }),
         batchSize >= LARGE_IMAGE_BATCH_BYTES ? 'warning' : 'info'
       );
       results.appendChild(statusLine);
@@ -489,8 +493,8 @@ const ImageModule = (() => {
         const file = selectedFiles[i];
         const finish = window.startConversionMetrics?.('image_convert', file.size);
         try {
-          statusLine.textContent = `Converting ${i + 1}/${selectedFiles.length}: ${file.name}`;
-          btn.innerHTML = `<span class="spinner"></span> Processing ${i + 1}/${selectedFiles.length}…`;
+          statusLine.textContent = Utils.t('Converting {index}/{total}: {name}', { index: i + 1, total: selectedFiles.length, name: file.name });
+          btn.innerHTML = `<span class="spinner"></span> ${Utils.t('Processing {index}/{total}…', { index: i + 1, total: selectedFiles.length })}`;
           const outFmt  = fmt?.value || 'jpg';
           const q       = parseFloat(quality?.value || 0.92);
           const result  = await convertFormat(file, outFmt, q);
@@ -505,7 +509,7 @@ const ImageModule = (() => {
               <div class="convert-result__name">${Utils.sanitize(outName)}</div>
               <div class="convert-result__meta">${result.width}×${result.height}px · ${Utils.formatBytes(result.blob.size)} · ${outFmt.toUpperCase()}</div>
             </div>
-            <a href="${url}" download class="btn btn--success btn--sm">⬇ Download</a>
+            <a href="${url}" download class="btn btn--success btn--sm">${Utils.t('⬇ Download')}</a>
           `;
           item.querySelector('a').download = outName;
           converted++;
@@ -516,13 +520,13 @@ const ImageModule = (() => {
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';
-          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${Utils.sanitize(err.message)}</div></div>`;
+          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${Utils.sanitize(Utils.errorMessage(err, 'Could not process this image.'))}</div></div>`;
           results.appendChild(item);
         }
         await yieldToBrowser();
       }
       statusLine.className = converted === selectedFiles.length ? 'alert alert--success' : 'alert alert--warning';
-      statusLine.textContent = `${converted} of ${selectedFiles.length} images converted locally.`;
+      statusLine.textContent = Utils.t('{done} of {total} images converted locally.', { done: converted, total: selectedFiles.length });
       delete btn.dataset.busy;
       Utils.setLoading(btn, false);
     });
@@ -557,10 +561,10 @@ const ImageModule = (() => {
       input.value = '';
       const valid = files.filter(f => f.type.startsWith('image/') && (input.accept === 'image/*' || input.accept === f.type));
       if (valid.length !== files.length) {
-        Utils.showToast('Choose files in the indicated image format.');
+        Utils.showToast(Utils.t('Choose files in the indicated image format.'));
         return;
       }
-      if (!valid.length) { Utils.showToast('⚠ Please select image files'); return; }
+      if (!valid.length) { Utils.showToast(Utils.t('⚠ Please select image files')); return; }
       clearDownloads(results);
       selectedFiles = [...selectedFiles, ...valid];
       renderList();
@@ -579,7 +583,7 @@ const ImageModule = (() => {
             <div class="file-item__name">${Utils.sanitize(file.name)}</div>
             <div class="file-item__size">${Utils.formatBytes(file.size)}</div>
           </div>
-          <button class="file-item__remove" data-idx="${idx}">✕</button>
+          <button class="file-item__remove" aria-label="${Utils.t('Remove')}" data-idx="${idx}">✕</button>
         `;
         fileList.appendChild(item);
       });
@@ -614,13 +618,13 @@ const ImageModule = (() => {
           <span class="convert-result__icon">📄</span>
           <div class="convert-result__info">
             <div class="convert-result__name">${name}</div>
-            <div class="convert-result__meta">${selectedFiles.length} page(s) · ${Utils.formatBytes(blob.size)}</div>
+            <div class="convert-result__meta">${Utils.t('{count} page(s)', { count: selectedFiles.length })} · ${Utils.formatBytes(blob.size)}</div>
           </div>
-          <a href="${url}" download="${name}" class="btn btn--success btn--sm">⬇ Download PDF</a>
+          <a href="${url}" download="${name}" class="btn btn--success btn--sm">${Utils.t('⬇ Download PDF')}</a>
         `;
         results.appendChild(item);
       } catch (err) {
-        Utils.showToast(`✗ ${err.message}`);
+        Utils.showToast(`✗ ${Utils.errorMessage(err, 'Could not create the PDF.')}`);
       }
       delete btn.dataset.busy;
       Utils.setLoading(btn, false);
