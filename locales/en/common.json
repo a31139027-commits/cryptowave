@@ -1,0 +1,18 @@
+{
+  "messages": {
+    "Language": "Language",
+    "Back to top": "Back to top",
+    "Processing…": "Processing…",
+    "Copied!": "Copied!",
+    "Related Tools": "Related Tools",
+    "uses": "uses",
+    "Dark": "Dark",
+    "Ocean": "Ocean",
+    "Ocean Light": "Ocean Light",
+    "Forest": "Forest",
+    "Forest Light": "Forest Light",
+    "Light": "Light"
+  },
+  "prompt": "View this page in English?",
+  "close": "Dismiss"
+}

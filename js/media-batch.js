@@ -8,9 +8,9 @@ window.MediaBatch = (() => {
       try {
         bytes = engine.FS('readFile', output);
       } catch (_) {
-        throw new Error('No output file. Check that the source plays or try another format.');
+        throw Utils.localizedError('No output file. Check that the source plays or try another format.');
       }
-      if (!bytes.byteLength) throw new Error('Empty output. Try a shorter clip or another format.');
+      if (!bytes.byteLength) throw Utils.localizedError('Empty output. Try a shorter clip or another format.');
       return bytes.buffer;
     } finally {
       for (const name of [input, output, ...extra]) {
@@ -32,14 +32,16 @@ window.MediaBatch = (() => {
       item.style.borderColor = 'var(--red-border)';
       item.firstElementChild.style.color = 'var(--red)';
       name.textContent = file.name;
-      meta.textContent = error?.message || 'Conversion failed. Check the file or try another format.';
+      const fallback = 'Conversion failed. Check the file or try another format.';
+      const showMessage = document.documentElement.lang === 'en' || error?.localized === true;
+      meta.textContent = (showMessage && error?.message) || Utils.t(fallback);
       return item;
     }
     name.textContent = file.name.replace(/\.[^.]+$/, '') + '.' + result.ext;
     meta.textContent = Utils.formatBytes(result.data.byteLength) + ' · ' + format.toUpperCase();
     const link = document.createElement('a');
     link.className = 'btn btn--success btn--sm';
-    link.textContent = '⬇ Download';
+    link.textContent = Utils.t('⬇ Download');
     link.download = name.textContent;
     link.href = URL.createObjectURL(new Blob([result.data], { type: result.mime }));
     item.append(link);
@@ -61,7 +63,7 @@ window.MediaBatch = (() => {
       for (const [index, file] of batch.entries()) {
         const finish = window.startConversionMetrics?.(operation, file.size);
         progress(0);
-        status.textContent = `Converting ${index + 1}/${batch.length}: ${file.name}`;
+        status.textContent = Utils.t('Converting {index}/{total}: {name}', { index: index + 1, total: batch.length, name: file.name });
         try {
           const result = await convert(file, format, options);
           const item = resultRow(file, result, format);
@@ -75,8 +77,8 @@ window.MediaBatch = (() => {
       }
       progress(100);
       status.className = failed ? 'alert alert--warning' : 'alert alert--success';
-      status.textContent = `${batch.length - failed} of ${batch.length} converted.` +
-        (failed ? ` ${failed} failed. See results below.` : '');
+      status.textContent = Utils.t('{done} of {total} converted.', { done: batch.length - failed, total: batch.length }) +
+        (failed ? ' ' + Utils.t('{failed} failed. See results below.', { failed }) : '');
     } finally {
       workspace.inert = false;
       Utils.setLoading(button, false);

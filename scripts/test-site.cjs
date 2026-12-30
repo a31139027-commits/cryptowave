@@ -10,6 +10,7 @@ for (const script of ['sync-site', 'sitemap']) {
 }
 
 const origin = 'https://cryptowaveapp.com';
+const { localized } = require('./i18n/index.cjs');
 const routes = new Map([['/404', '404.html']]);
 for (const line of fs.readFileSync('_redirects', 'utf8').trim().split(/\r?\n/)) {
   const [source, target] = line.split(' ');
@@ -26,7 +27,9 @@ async function run(browser) {
     const url = new URL(route.request().url());
     if (url.origin !== origin || url.pathname.startsWith('/api/')) return route.abort();
     const file = routes.get(url.pathname) || url.pathname.slice(1);
-    if (fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return route.fulfill({ path: file });
+    if (fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return route.fulfill({ path: file, headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp',
+    } });
     errors.add('Missing asset: ' + url.pathname);
     return route.abort();
   });
@@ -34,7 +37,15 @@ async function run(browser) {
     await page.setViewportSize({ width, height: 768 });
     for (const route of routes.keys()) {
       await page.goto(origin + route);
-      if (width === 375 && (route === '/' || route.startsWith('/pages/'))) {
+      const variant = localized.find(v => v.url === route);
+      const base = variant?.route || route;
+      if (width === 375 && (base === '/' || base.startsWith('/pages/'))) {
+        const tags = await page.locator('link[hreflang]').evaluateAll(nodes => nodes.map(n => [n.hreflang, n.href]));
+        const expected = localized.filter(v => v.route === base).map(v => [v.lang, origin + v.url]);
+        if (expected.length) expected.push(['x-default', origin + base]);
+        assert.deepEqual(tags, expected, route);
+        assert.equal(await page.locator('html').getAttribute('lang'), variant?.lang || 'en');
+        assert.equal(await page.textContent('.footer__brand'), 'CryptoWave');
         const { graph, visible, groups } = await page.evaluate(() => {
           const clean = el => el.textContent.replace(/\s+/g, ' ').trim();
           return {
@@ -51,11 +62,12 @@ async function run(browser) {
           assert.equal(matches.length, 1, route + ': ' + type);
           return matches[0];
         };
-        if (route === '/') {
+        if (base === '/') {
           const list = get('ItemList').itemListElement;
           assert.deepEqual(list.map(item => item.position), list.map((_, i) => i + 1));
           const tools = [...routes.keys()].filter(url => url.startsWith('/pages/'));
-          assert.deepEqual(list.map(item => item.url).sort(), tools.map(url => origin + url).sort());
+          assert.deepEqual(list.map(item => item.url).sort(), tools.map(url =>
+            origin + (localized.find(v => v.route === url && v.lang === variant?.lang)?.url || url)).sort());
         } else {
           get('WebApplication');
           get('BreadcrumbList');
@@ -82,14 +94,14 @@ async function run(browser) {
       const key = width + ' ' + route;
       state.buttons.forEach(id => trackedButtons.add(id));
       const footer = ['/about', '/contact', '/privacy', '/terms'];
-      if (route !== '/') footer.unshift('/');
+      if (base !== '/') footer.unshift(localized.find(v => v.lang === variant?.lang && v.route === '/')?.url || '/');
       assert.deepEqual(state.footer, footer, key + ': footer links');
       if (route !== '/404' && (!state.metadata || state.canonical !== origin + route)) {
         errors.add(key + ': invalid page metadata');
       }
       if (!state.theme) errors.add(key + ': missing theme');
       if (state.overflow || !state.logo || !state.styles) errors.add(key + ': layout or asset failure');
-      if (route.startsWith('/pages/') && !state.active.includes(route)) errors.add(key + ': inactive menu');
+      if (base.startsWith('/pages/') && !state.active.includes(route)) errors.add(key + ': inactive menu');
       for (const icon of state.icons) {
         if (!icon || !sprite.includes('<symbol id="' + icon + '"')) errors.add(key + ': invalid icon ' + icon);
       }
@@ -114,6 +126,98 @@ async function run(browser) {
   assert.equal(await page.textContent('#wc-words'), '0');
   assert.deepEqual([...errors], []);
   console.log('Mobile navigation and word counter passed');
+  await testSpanish(page);
+  assert.deepEqual([...errors], []);
+}
+
+async function testSpanish(page) {
+  const clicks = [];
+  await page.route('**/api/counts', r => r.fulfill({ json: [{button_id:'video-convert-btn',count:150}] }));
+  await page.route('**/api/increment', r => {
+    clicks.push(r.request().postDataJSON().button_id);
+    return r.fulfill({ body:'OK' });
+  });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { value: ['es-MX', 'en'] });
+    // Exercise the UI, not the external codec or the production counter.
+    window.FFmpeg = {
+      fetchFile: async () => new Uint8Array([1]),
+      createFFmpeg: () => ({
+        load: async () => {}, run: async () => {},
+        FS: action => action === 'readFile' ? new Uint8Array([1]) : undefined,
+      }),
+    };
+  });
+  await page.goto(origin);
+  await page.tap('h1');
+  await page.tap('.cw-language-notice button');
+  await page.reload();
+  await page.tap('h1');
+  assert.equal(await page.locator('.cw-language-notice').count(), 0);
+  await page.selectOption('.cw-language', '/es/');
+  await page.waitForURL(origin + '/es/');
+  await page.fill('#cw-tool-search', 'xxxunknown');
+  assert.match(await page.textContent('#cw-search-empty'), /No hay resultados/);
+  await page.fill('#cw-tool-search', 'vídeo');
+  await page.tap('section[data-category] .tool-card[href="/es/pages/video"]');
+  await page.waitForURL(origin + '/es/pages/video');
+  for (const width of [320, 1081, 1200, 1271, 1331, 375]) {
+    await page.setViewportSize({width, height:750});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'Video width ' + width);
+  }
+  await page.waitForSelector('.tool-usage');
+  assert.match(await page.textContent('.tool-usage'), /150 usos/);
+  assert.equal(await page.locator('.related-tools a[href="/pages/video-trim"]').count(), 1);
+  await page.setInputFiles('#video-file-input', { name:'clip.mp4', mimeType:'video/mp4', buffer:Buffer.from([1]) });
+  assert.match(await page.textContent('#video-size-hint'), /Conversión local/);
+  await page.tap('#video-convert-btn');
+  await page.waitForSelector('#video-result-list a[download]');
+  assert.match(await page.textContent('#video-result-list'), /Descargar/);
+  assert.match(await page.textContent('#video-status'), /Conversiones realizadas: 1 de 1/);
+  await page.getByText('151 usos', {exact:true}).waitFor();
+  assert.deepEqual(clicks, ['video-convert-btn']);
+  const messages = await page.evaluate(async () => {
+    const results = document.querySelector('#video-result-list');
+    const engine = { FS(action, filename) {
+      if (action !== 'readFile') return;
+      if (filename === 'missing') throw new Error('File not found');
+      return new Uint8Array(0);
+    } };
+    await MediaBatch.run({
+      files: ['missing', 'empty', 'format', 'native', 'untranslated'].map(name => ({name, size:1})),
+      button: document.querySelector('#video-convert-btn'), results,
+      status: document.querySelector('#video-status'), progress() {},
+      convert(file) {
+        if (file.name === 'format') return VideoModule.convertVideo(file, 'xyz');
+        if (file.name === 'native') throw new Error('Native FFmpeg failure');
+        if (file.name === 'untranslated') throw Utils.localizedError('Missing translation');
+        return MediaBatch.withFiles(engine, file, 'input', file.name, async () => {});
+      },
+    });
+    return [...results.querySelectorAll('.convert-result__meta')].map(el => el.textContent);
+  });
+  assert.equal(messages.length, 5);
+  assert.match(messages[0], /^No se generó el archivo/);
+  assert.match(messages[1], /^El resultado está vacío/);
+  assert.equal(messages[2], 'Formato de salida no compatible: xyz');
+  assert.match(messages[3], /^No se pudo convertir/);
+  assert.equal(messages[4], messages[3]);
+  await page.reload();
+  await page.evaluate(() => {
+    window.FFmpeg.createFFmpeg = () => ({ load: async () => { throw new Error('Offline'); } });
+  });
+  await page.setInputFiles('#video-file-input', { name:'offline.mp4', mimeType:'video/mp4', buffer:Buffer.from([1]) });
+  await page.tap('#video-convert-btn');
+  const engineError = await page.textContent('#video-result-list .convert-result__meta');
+  assert.match(engineError, /^Motor de vídeo no disponible. Comprueba tu conexión/);
+  console.log('Translated media errors and native error fallback passed');
+  await page.selectOption('.cw-language', '/pages/video');
+  await page.waitForURL(origin + '/pages/video');
+  await page.goto(origin + '/es/');
+  assert.equal(await page.locator('#cw-recent-grid a[href="/es/pages/video"]').count(), 1);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cw-recent2'))
+    .filter(entry => entry.href === 'pages/video').length), 1);
+  console.log('Spanish navigation, recent tools, search, batch UI and counter passed');
 }
 
 (async () => {

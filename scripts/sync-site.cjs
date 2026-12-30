@@ -152,16 +152,20 @@ pending.set('index.html', indexPage.replace(jsonLD, (_, source) => {
   }));
   return '<script type="application/ld+json">\n' + serialize(schema) + '\n</script>';
 }));
+require('./i18n/index.cjs').generate(pending, redirects);
 pending.set('_redirects', redirects.join('\n') + '\n');
 const docs = read('README.md');
 const list = block('README.md', docs, /<!-- tools:start -->[^]*?<!-- tools:end -->/);
 pending.set('README.md', docs.replace(list, () => ['<!-- tools:start -->', ...directory, '<!-- tools:end -->'].join('\n')));
 
-const stale = [...pending].filter(([file, content]) => content !== read(file));
+const stale = [...pending].filter(([file, content]) => !fs.existsSync(file) || content !== read(file));
 if (check && stale.length) {
   console.error('Out of sync:', stale.map(([file]) => file).join(', '));
   process.exitCode = 1;
 } else if (!check) {
-  for (const [file, content] of stale) fs.writeFileSync(file, content);
+  for (const [file, content] of stale) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+  }
 }
 console.log(pages.length + ' tools, ' + redirects.length + ' redirects, ' + stale.length + ' differences');

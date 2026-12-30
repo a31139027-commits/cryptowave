@@ -5,7 +5,8 @@ const { execFileSync } = require('node:child_process');
 process.chdir(path.resolve(__dirname, '..'));
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
-const files = git('ls-files', '--', '*.html').split(/\r?\n/);
+const translated = new Map(require('./i18n/index.cjs').localized.map(v => [v.file, v.url]));
+const files = new Set([...git('ls-files', '--', '*.html').split(/\r?\n/), ...translated.keys()]);
 const staged = new Set(git('diff', '--cached', '--name-only', '--', '*.html').split(/\r?\n/));
 const modified = new Set(git('diff', '--cached', '--diff-filter=M', '--name-only', '--', '*.html').split(/\r?\n/));
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format();
@@ -22,14 +23,15 @@ function pageContent(html) {
 
 const pages = new Map();
 for (const file of files) {
-  if (!/^(pages\/)?[\w-]+\.html$/.test(file) || /^(404|google[a-f0-9]+)\.html$/.test(file)) continue;
+  if (!translated.has(file) && !/^(pages\/)?[\w-]+\.html$/.test(file)) continue;
+  if (/^(404|google[a-f0-9]+)\.html$/.test(file)) continue;
   const html = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   if (/<meta[^>]+name="robots"[^>]*noindex/i.test(html)) continue;
-  const url = 'https://cryptowaveapp.com/' + (file === 'index.html' ? '' : file.slice(0, -5));
+  const url = 'https://cryptowaveapp.com' + (translated.get(file) || '/' + file.slice(0, -5));
   if (!html.includes('rel="canonical" href="' + url + '"')) throw Error('Check canonical: ' + file);
   let entry = existing.get(url);
   if (!entry || staged.has(file)) {
-    const date = staged.has(file) ? today : git('log', '-1', '--format=%cs', '--', file);
+    const date = staged.has(file) ? today : git('log', '-1', '--format=%cs', '--', file) || today;
     const main = pageContent(html);
     const oldMain = modified.has(file) && pageContent(git('show', 'HEAD:' + file).replace(/\r\n/g, '\n'));
     if (!entry) entry = '  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + date + '</lastmod>\n  </url>';

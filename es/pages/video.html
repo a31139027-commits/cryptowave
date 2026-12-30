@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="es" data-theme="light"><head>
+  <!-- shared:head -->
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="/js/analytics-loader.js?v=3cc8812a3dee" defer=""></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- end:head -->
+  <title>Convertir vídeos a MP4, WebM o GIF sin subir archivos | CryptoWave</title>
+  <meta name="description" content="Convierte vídeos MP4, MKV, MOV, AVI y WebM o crea GIF en tu navegador. Ajusta calidad, resolución y FPS sin subir archivos.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cryptowaveapp.com/es/pages/video">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cryptowaveapp.com/es/pages/video">
+  <meta property="og:title" content="Convertir vídeos a MP4, WebM o GIF sin subir archivos | CryptoWave">
+  <meta property="og:description" content="Convierte vídeos MP4, MKV, MOV, AVI y WebM o crea GIF en tu navegador. Ajusta calidad, resolución y FPS sin subir archivos.">
+  <meta property="og:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <meta property="og:site_name" content="CryptoWave">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convertir vídeos a MP4, WebM o GIF sin subir archivos | CryptoWave">
+  <meta name="twitter:description" content="Convierte vídeos MP4, MKV, MOV, AVI y WebM o crea GIF en tu navegador. Ajusta calidad, resolución y FPS sin subir archivos.">
+  <meta name="twitter:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Geist+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=f1d9d7123a64">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Conversor de vídeo","url":"https://cryptowaveapp.com/es/pages/video","description":"Convierte vídeos MP4, MKV, MOV, AVI y WebM o crea GIF en tu navegador. Ajusta calidad, resolución y FPS sin subir archivos.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Conversión de MP4, MKV, AVI, WebM y MOV","Vídeo a GIF","Resolución, FPS y calidad ajustables","Sin subir archivos"],"inLanguage":"es"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://cryptowaveapp.com/es/"},{"@type":"ListItem","position":2,"name":"Conversor de vídeo","item":"https://cryptowaveapp.com/es/pages/video"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se suben mis vídeos a un servidor?","acceptedAnswer":{"@type":"Answer","text":"No. FFmpeg.wasm convierte los vídeos en tu navegador. Los archivos permanecen en tu dispositivo y no se envían a ningún servidor."}},{"@type":"Question","name":"¿A qué formato debería convertir mi vídeo?","acceptedAnswer":{"@type":"Answer","text":"Elige MP4 con H.264 para reproducirlo en distintos dispositivos y navegadores. Usa WebM para la web o MKV si necesitas un contenedor que admita varias pistas de audio o subtítulos."}},{"@type":"Question","name":"¿Por qué tarda tanto la conversión?","acceptedAnswer":{"@type":"Answer","text":"El navegador procesa el vídeo en tu dispositivo mediante WebAssembly. El tiempo depende del procesador, el tamaño del archivo y la complejidad del vídeo."}},{"@type":"Question","name":"¿Cuál es el mejor formato de vídeo para la web?","acceptedAnswer":{"@type":"Answer","text":"MP4 con H.264 es compatible con la mayoría de navegadores y dispositivos. WebM con VP9 puede reducir el tamaño. H.265 ofrece buena compresión, pero su compatibilidad es más limitada."}},{"@type":"Question","name":"¿Puedo convertir MOV a MP4 sin subir mi archivo?","acceptedAnswer":{"@type":"Answer","text":"Sí. Usa el conversor de MOV a MP4 para cambiar de contenedor rápidamente o codificar con H.264. Ambos modos funcionan en tu navegador sin subir el archivo."}},{"@type":"Question","name":"¿Hay un límite de tamaño para convertir vídeos?","acceptedAnswer":{"@type":"Answer","text":"No hay un límite impuesto por un servidor. El límite práctico depende de la memoria RAM disponible. Los vídeos de 2 GB o más pueden tardar mucho o agotar la memoria en equipos antiguos."}}]},{"@type":"HowTo","name":"Conversor de vídeo","description":"Convierte vídeos MP4, MKV, MOV, AVI y WebM o crea GIF en tu navegador. Ajusta calidad, resolución y FPS sin subir archivos.","step":[{"@type":"HowToStep","position":1,"name":"Seleccionar vídeo","text":"Arrastra el vídeo o elígelo en tu dispositivo."},{"@type":"HowToStep","position":2,"name":"Elegir formato","text":"Selecciona el formato de salida."},{"@type":"HowToStep","position":3,"name":"Convertir","text":"Pulsa Convertir vídeo para procesarlo en el navegador."},{"@type":"HowToStep","position":4,"name":"Descargar","text":"Pulsa Descargar para guardar el resultado."}]}]}</script>
+  <!-- locales -->
+  <link rel="alternate" hreflang="en" href="https://cryptowaveapp.com/pages/video">
+  <link rel="alternate" hreflang="es" href="https://cryptowaveapp.com/es/pages/video">
+  <link rel="alternate" hreflang="x-default" href="https://cryptowaveapp.com/pages/video">
+  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/pages/video"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/pages/video"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","Video Trim":"Cortar vídeo","Video Rotate":"Girar vídeo","Video Speed":"Velocidad del vídeo","MP4 to MP3":"MP4 a MP3","MOV to MP4":"MOV a MP4","GIF to MP4":"GIF a MP4","Remove":"Quitar","⬇ Download":"⬇ Descargar","Converting {index}/{total}: {name}":"Convirtiendo {index}/{total}: {name}","{done} of {total} converted.":"Conversiones realizadas: {done} de {total}.","{failed} failed. See results below.":"Errores: {failed}. Consulta los resultados.","Conversion failed. Check the file or try another format.":"No se pudo convertir. Comprueba el archivo o prueba otro formato.","No output file. Check that the source plays or try another format.":"No se generó el archivo. Comprueba que se pueda reproducir el original o prueba otro formato.","Empty output. Try a shorter clip or another format.":"El resultado está vacío. Prueba con un vídeo más corto u otro formato.","Video engine unavailable. Check your connection and retry.":"Motor de vídeo no disponible. Comprueba tu conexión e inténtalo de nuevo.","Video conversion is unavailable in this browser. Try opening this page in a recent desktop version of Chrome, Edge or Firefox.":"Este navegador no permite convertir vídeos. Prueba con una versión reciente de Chrome, Edge o Firefox en un ordenador.","⚠ {count} unsupported file(s) skipped":"⚠ Archivos no compatibles omitidos: {count}","Unsupported output format: {format}":"Formato de salida no compatible: {format}","Local conversion selected: {count} file(s), {size} total. Small files and same-container remuxes are usually fastest.":"Conversión local: {count} archivo(s), {size} en total. Los archivos pequeños y los cambios sin recodificación suelen tardar menos.","Large local job: {count} file(s), {size} total. Browser conversion may take several minutes and depends on your CPU and memory.":"Conversión grande: {count} archivo(s), {size} en total. Puede tardar varios minutos según el procesador y la memoria.","Medium local job: {count} file(s), {size} total. Keep the resolution and FPS unchanged for the fastest result.":"Conversión local: {count} archivo(s), {size} en total. Mantén la resolución y los FPS para ahorrar tiempo."}}</script>
+  <!-- end locales -->
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/es/" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="/favicon.png" alt=""></div>
+      CryptoWave
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="/es/" data-icon="home">Inicio</a></li>
+
+      <li class="dropdown">
+        <a href="/pages/aes" data-icon="aes">Cifrado <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/aes" data-icon="aes">Cifrado AES</a>
+          <a href="/pages/rsa" data-icon="rsa">Cifrado RSA</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/des" data-icon="des">DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+          <a href="/pages/tripledes" data-icon="tripledes">Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/sha256" data-icon="sha256">Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/sha256" data-icon="sha256">SHA / MD5</a>
+          <a href="/pages/hash#tab-hmac" data-icon="hash">HMAC</a>
+          <a href="/pages/bcrypt" data-icon="bcrypt">Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/encoding" data-icon="encoding">Codificación <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/encoding" data-icon="encoding">Base64</a>
+          <a href="/pages/encoding#tab-hex" data-icon="hex">Hex</a>
+          <a href="/pages/encoding#tab-url" data-icon="url">Codificar URL</a>
+          <a href="/pages/encoding#tab-html-ent" data-icon="html-ent">Entidades HTML</a>
+          <a href="/pages/encoding#tab-jwt" data-icon="jwt">Decodificar JWT</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/audio" class="active" data-icon="media">Multimedia <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="audio">Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/pages/audio" data-icon="audio">Convertir audio</a>
+            <a href="/pages/audio-cut" data-icon="audio-cut">Cortar audio</a>
+            <a href="/pages/audio-merge" data-icon="audio-merge">Unir audios</a>
+            <a href="/pages/audio-volume" data-icon="audio-volume">Volumen del audio</a>
+            <a href="/pages/audio-reverse" data-icon="audio-reverse">Invertir audio</a>
+            <a href="/pages/audio-pitch" data-icon="audio-pitch">Tono del audio</a>
+            <a href="/pages/mp4-to-mp3" data-icon="convert">MP4 a MP3</a>
+            <a href="/pages/mp4-to-wav" data-icon="convert">MP4 a WAV</a>
+            <a href="/pages/wav-to-mp3" data-icon="convert">WAV a MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="video">Vídeo</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/es/pages/video" class="active" data-icon="video">Convertir vídeo</a>
+            <a href="/pages/video-trim" data-icon="video-trim">Cortar vídeo</a>
+            <a href="/pages/video-merge" data-icon="video-merge">Unir vídeos</a>
+            <a href="/pages/video-rotate" data-icon="video-rotate">Girar o voltear vídeo</a>
+            <a href="/pages/video-speed" data-icon="video-speed">Velocidad del vídeo</a>
+            <a href="/pages/video-loop" data-icon="video-loop">Repetir vídeo</a>
+            <a href="/pages/video-volume" data-icon="video-volume">Volumen del vídeo</a>
+            <a href="/pages/video-crop" data-icon="video-crop">Recortar vídeo</a>
+            <a href="/pages/mov-to-mp4" data-icon="convert">MOV a MP4</a>
+            <a href="/pages/gif-to-mp4" data-icon="convert">GIF a MP4</a>
+            <a href="/pages/mp4-to-gif" data-icon="convert">MP4 a GIF</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/image" data-icon="image">Imagen <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/image" data-icon="image">Comprimir</a>
+          <a href="/pages/image#convert" data-icon="convert">Convertir formato</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+          <a href="/pages/image-webp" data-icon="image-webp">Imagen a WebP</a>
+          <a href="/pages/jpg-to-png" data-icon="convert">JPG a PNG</a>
+          <a href="/pages/png-to-jpg" data-icon="convert">PNG a JPG</a>
+          <a href="/pages/webp-to-jpg" data-icon="convert">WebP a JPG</a>
+          <a href="/pages/webp-to-png" data-icon="convert">WebP a PNG</a>
+          <a href="/pages/jpg-to-webp" data-icon="convert">JPG a WebP</a>
+          <a href="/pages/png-to-webp" data-icon="convert">PNG a WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/pdf-merge" data-icon="pdf">PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/pdf-merge" data-icon="pdf-merge">Unir PDF</a>
+          <a href="/pages/pdf-compress" data-icon="pdf">Comprimir PDF</a>
+          <a href="/pages/pdf-split" data-icon="pdf-split">Dividir PDF</a>
+          <a href="/pages/pdf-images" data-icon="pdf-images">PDF a imágenes</a>
+          <a href="/pages/pdf-to-jpg" data-icon="convert">PDF a JPG</a>
+          <a href="/pages/pdf-to-png" data-icon="convert">PDF a PNG</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
+        <a href="/pages/password" data-icon="tools">Herramientas <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/password" data-icon="password">Generar contraseñas</a>
+          <a href="/pages/qrcode" data-icon="qrcode">Código QR</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/date-diff" data-icon="date-diff">Diferencia entre fechas</a>
+          <a href="/pages/age" data-icon="age">Calcular edad</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/tts" data-icon="tts">Texto a voz</a>
+          <a href="/pages/word-count" data-icon="word-count">Contar palabras</a>
+          <a href="/pages/base-convert" data-icon="base-convert">Convertir bases</a>
+          <a href="/pages/color-convert" data-icon="color-convert">Convertir colores</a>
+        </div></div>
+      </li>
+    </ul>
+    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/pages/video">English</option><option lang="es" value="/es/pages/video" selected>Español</option></select>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Claro</span>
+    </button>
+    <button class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <div class="container tool-layout tool-layout--wide">
+
+    <div class="tool-header">
+      <a href="/es/" class="tool-header__back">← Todas las herramientas</a>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video"></use></svg> <span>Conversor</span> de vídeo</h1>
+
+    </div>
+    <div class="tool-controls">
+
+    <!-- Status -->
+    <div id="video-status" role="status" class="hidden"></div>
+
+
+    <div id="video-size-hint" class="alert alert--info hidden" aria-live="polite"></div>
+
+    <!-- Drop Zone -->
+    <div class="studio-workspace">
+    <section class="studio-files">
+      <h2>Archivos</h2>
+      <p id="video-engine-note" style="margin-bottom:12px;color:var(--text-secondary);font-size:0.875rem;">La primera conversión descarga unos 30 MB de software. Tus vídeos permanecen en este dispositivo.</p>
+    <div id="video-drop-zone" class="drop-zone" aria-describedby="video-engine-note">
+      <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video"></use></svg></div>
+      <div class="drop-zone__title">Arrastra aquí tus vídeos</div>
+      <div class="drop-zone__sub">o pulsa para elegir archivos</div>
+      <input type="file" id="video-file-input" multiple="" accept="video/*" style="display:none;">
+      <div class="drop-zone__formats">
+        <span class="format-badge">MP4</span>
+        <span class="format-badge">MKV</span>
+        <span class="format-badge">MOV</span>
+        <span class="format-badge">AVI</span>
+        <span class="format-badge">WebM</span>
+        <span class="format-badge">FLV</span>
+        <span class="format-badge">3GP</span>
+        <span class="format-badge">WMV</span>
+        <span class="format-badge">TS</span>
+        <span class="format-badge">M4V</span>
+      </div>
+    </div>
+
+    <!-- File List -->
+    <div id="video-file-list" class="file-list"></div>
+
+    <!-- Settings -->
+    </section>
+    <div class="panel studio-settings">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#settings"></use></svg></div>
+        <div class="panel__head-title">Ajustes de conversión</div>
+      </div>
+
+      <div class="options-grid">
+        <!-- Output Format -->
+        <div class="form-group">
+          <label for="video-format">Formato de salida</label>
+          <select id="video-format">
+            <option value="mp4" selected="">MP4 (H.264) — Mayor compatibilidad</option>
+            <option value="mkv">MKV — Contenedor de alta calidad</option>
+            <option value="mov">MOV — Apple QuickTime</option>
+            <option value="avi">AVI — Windows clásico</option>
+            <option value="webm">WebM — Web / VP9</option>
+            <option value="flv">FLV — Flash clásico</option>
+            <option value="3gp">3GP — Móviles</option>
+            <option value="gif">GIF — Animado</option>
+          </select>
+        </div>
+
+        <!-- Quality -->
+        <div class="form-group" id="video-quality-group">
+          <label for="video-quality">Calidad</label>
+          <select id="video-quality">
+            <option value="low">Baja (archivo más pequeño)</option>
+            <option value="medium" selected="">Media (equilibrada)</option>
+            <option value="high">Alta (archivo más grande)</option>
+            <option value="best">Máxima (más lenta)</option>
+          </select>
+        </div>
+
+        <!-- Resolution -->
+        <div class="form-group">
+          <label for="video-resolution">Resolución</label>
+          <select id="video-resolution">
+            <option value="original" selected="">Mantener original</option>
+            <option value="1080p">1080p FHD</option>
+            <option value="720p">720p HD</option>
+            <option value="480p">480p SD</option>
+            <option value="360p">360p</option>
+          </select>
+        </div>
+
+        <!-- FPS -->
+        <div class="form-group">
+          <label for="video-fps">Fotogramas por segundo (FPS)</label>
+          <select id="video-fps">
+            <option value="" selected="">Mantener original</option>
+            <option value="60">60 FPS</option>
+            <option value="30">30 FPS</option>
+            <option value="25">25 FPS (PAL)</option>
+            <option value="24">24 FPS (cine)</option>
+            <option value="15">15 FPS</option>
+            <option value="10">10 FPS (GIF)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Audio options -->
+      <div class="form-group" id="video-audio-group">
+        <label class="check-item" style="text-transform:none;font-size:0.875rem;">
+          <input type="checkbox" id="video-no-audio">
+          <span class="check-item__box"></span>
+          Quitar la pista de audio (solo vídeo)
+        </label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn--primary btn--lg" id="video-convert-btn" disabled="">
+          Convertir vídeo
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    </div>
+    <div id="video-progress-wrap" class="panel hidden" style="margin-top:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span class="output-label">Progreso</span>
+        <span class="output-label" id="video-progress-label">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar__fill" id="video-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="video-result-list" style="margin-top:14px;"></div>
+    <div class="btn-group" style="margin-top:16px;">
+        <a class="btn btn--ghost" href="/pages/gif-to-mp4">GIF a MP4</a>
+        <a class="btn btn--ghost" href="/pages/mp4-to-wav">MP4 a WAV</a>
+    </div>
+
+    </div>
+    <div class="panel tool-reference">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#list"></use></svg></div>
+        <h2 class="panel__head-title">¿Qué formato elegir?</h2>
+      </div>
+      <div style="display:grid;gap:10px;">
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:var(--bg-input);border-radius:var(--radius);border:1px solid var(--border);">
+          <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);background:var(--accent-dim);padding:3px 8px;border-radius:4px;white-space:nowrap;">MP4</span>
+          <div class="faq-item__a">Amplia compatibilidad con dispositivos, navegadores y reproductores. Recomendado para compartir vídeos y publicarlos en la web.</div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:var(--bg-input);border-radius:var(--radius);border:1px solid var(--border);">
+          <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--green-text);background:var(--green-dim);padding:3px 8px;border-radius:4px;white-space:nowrap;">MKV</span>
+          <div class="faq-item__a">Formato abierto que admite varias pistas de audio y subtítulos. Útil para archivar vídeos de alta calidad.</div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:var(--bg-input);border-radius:var(--radius);border:1px solid var(--border);">
+          <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--violet);background:var(--violet-dim);padding:3px 8px;border-radius:4px;white-space:nowrap;">MOV</span>
+          <div class="faq-item__a">Formato de Apple para trabajar con macOS, iOS y Final Cut Pro. Puede generar archivos grandes.</div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:var(--bg-input);border-radius:var(--radius);border:1px solid var(--border);">
+          <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--text-secondary);background:var(--bg-card);padding:3px 8px;border-radius:4px;white-space:nowrap;border:1px solid var(--border);">WebM</span>
+          <div class="faq-item__a">Formato de Google para insertar vídeos en páginas web. Compatible con Chrome, Firefox y Edge.</div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:var(--bg-input);border-radius:var(--radius);border:1px solid var(--border);">
+          <span style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--orange);background:var(--orange-dim);padding:3px 8px;border-radius:4px;white-space:nowrap;">GIF</span>
+          <div class="faq-item__a">Imágenes animadas sin sonido. Para exportar una sola escena, selecciona un fragmento en el <a href="/pages/mp4-to-gif">conversor de MP4 a GIF</a>.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="panel" style="margin-top:14px;">
+      <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">Cómo funciona</h2></div>
+      <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
+        Este conversor utiliza <strong>FFmpeg.wasm</strong> , una versión de FFmpeg en WebAssembly que funciona en tu navegador. Tus vídeos <strong>nunca se envían a un servidor</strong>. Todo el proceso se realiza en tu dispositivo.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <div class="security-note">🎬 FFmpeg.wasm</div>
+        <div class="security-note">🔒 Los archivos se quedan en tu dispositivo</div>
+        <div class="security-note">⚡ Con tecnología WebAssembly</div>
+      </div>
+    </div>
+
+
+    <!-- FAQ -->
+    <div class="panel tool-faq">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#faq"></use></svg></div>
+        <h2 class="panel__head-title">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Se suben mis vídeos a un servidor?</summary>
+          <div class="faq-item__a">No. FFmpeg.wasm convierte los vídeos en tu navegador. Los archivos permanecen en tu dispositivo y no se envían a ningún servidor.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿A qué formato debería convertir mi vídeo?</summary>
+          <div class="faq-item__a">Elige MP4 con H.264 para reproducirlo en distintos dispositivos y navegadores. Usa WebM para la web o MKV si necesitas un contenedor que admita varias pistas de audio o subtítulos.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Por qué tarda tanto la conversión?</summary>
+          <div class="faq-item__a">El navegador procesa el vídeo en tu dispositivo mediante WebAssembly. El tiempo depende del procesador, el tamaño del archivo y la complejidad del vídeo.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Cuál es el mejor formato de vídeo para la web?</summary>
+          <div class="faq-item__a">MP4 con H.264 es compatible con la mayoría de navegadores y dispositivos. WebM con VP9 puede reducir el tamaño. H.265 ofrece buena compresión, pero su compatibilidad es más limitada.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Puedo convertir MOV a MP4 sin subir mi archivo?</summary>
+          <div class="faq-item__a">Sí. Usa el <a href="/pages/mov-to-mp4">conversor de MOV a MP4</a> para cambiar de contenedor rápidamente o codificar con H.264. Ambos modos funcionan en tu navegador sin subir el archivo.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">¿Hay un límite de tamaño para convertir vídeos?</summary>
+          <div class="faq-item__a">No hay un límite impuesto por un servidor. El límite práctico depende de la memoria RAM disponible. Los vídeos de 2 GB o más pueden tardar mucho o agotar la memoria en equipos antiguos.</div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+    <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Herramientas gratuitas y privadas</div>
+    </div>
+    <nav class="footer__links" aria-label="Información del sitio">
+      <a href="/es/">Inicio</a>
+      <a href="/about">Acerca de</a>
+      <a href="/contact">Contacto</a>
+      <a href="/privacy">Política de privacidad</a>
+      <a href="/terms">Condiciones de uso</a>
+    </nav>
+    <div class="footer__copy">© 2026 CryptoWave · Procesamiento local · Uso de analítica</div>
+  </div>
+</footer>
+<script src="/js/utils.js?v=0b2c0f745baa"></script>
+<script src="/js/theme.js?v=85a68da64aaa"></script>
+<script src="/js/conversion-metrics.js?v=f2333aefc843"></script>
+<script src="/js/media-batch.js?v=38c89a00926d"></script>
+<script src="/js/modules/video.js?v=8fdfe21c6daf"></script>
+
+
+</body></html>

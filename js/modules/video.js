@@ -90,10 +90,10 @@ const VideoModule = (() => {
     const { fps = '' } = options;
 
     const fmt = OUTPUT_FORMATS[outputFormat];
-    if (!fmt) throw new Error(`Unsupported output format: ${outputFormat}`);
+    if (!fmt) throw Utils.localizedError('Unsupported output format: {format}', { format: outputFormat });
 
     const loaded = await loadFFmpeg();
-    if (!loaded) throw new Error('Video engine unavailable. Check your connection and retry.');
+    if (!loaded) throw Utils.localizedError('Video engine unavailable. Check your connection and retry.');
 
     const inputName  = `in_${Date.now()}.${getExt(file.name)}`;
     const outputName = `out_${Date.now()}.${fmt.ext}`;
@@ -263,7 +263,7 @@ const VideoModule = (() => {
 
     if (!supported) {
       statusEl.className = 'alert alert--warning';
-      statusEl.textContent = 'Video conversion is unavailable in this browser. Try opening this page in a recent desktop version of Chrome, Edge or Firefox.';
+      statusEl.textContent = Utils.t('Video conversion is unavailable in this browser. Try opening this page in a recent desktop version of Chrome, Edge or Firefox.');
     }
 
     // Hide quality for GIF and some formats
@@ -299,7 +299,7 @@ const VideoModule = (() => {
       fileInput.value = '';
       const valid   = files.filter(f => isSupported(f.name));
       const invalid = files.filter(f => !isSupported(f.name));
-      if (invalid.length) Utils.showToast(`⚠ ${invalid.length} unsupported file(s) skipped`);
+      if (invalid.length) Utils.showToast(Utils.t('⚠ {count} unsupported file(s) skipped', { count: invalid.length }));
       selectedFiles = [...selectedFiles, ...valid];
       renderFileList();
       updateFileSizeHint();
@@ -326,7 +326,7 @@ const VideoModule = (() => {
             <div class="file-item__name">${Utils.sanitize(file.name)}</div>
             <div class="file-item__size">${Utils.formatBytes(file.size)} · ${getExt(file.name).toUpperCase()}</div>
           </div>
-          <button class="file-item__remove" data-idx="${idx}" title="Remove">✕</button>
+          <button class="file-item__remove" data-idx="${idx}" title="${Utils.sanitize(Utils.t('Remove'))}">✕</button>
         `;
         fileList.appendChild(item);
       });
@@ -355,14 +355,17 @@ const VideoModule = (() => {
       const totalLabel = Utils.formatBytes(totalBytes);
 
       let level = 'info';
-      let message = `Local conversion selected: ${selectedFiles.length} file(s), ${totalLabel} total. Small files and same-container remuxes are usually fastest.`;
+      let message = Utils.t('Local conversion selected: {count} file(s), {size} total. Small files and same-container remuxes are usually fastest.',
+        { count: selectedFiles.length, size: totalLabel });
 
       if (largestMb >= 500) {
         level = 'warning';
-        message = `Large local job: ${selectedFiles.length} file(s), ${totalLabel} total. Browser conversion may take several minutes and depends on your CPU and memory.`;
+        message = Utils.t('Large local job: {count} file(s), {size} total. Browser conversion may take several minutes and depends on your CPU and memory.',
+        { count: selectedFiles.length, size: totalLabel });
       } else if (largestMb >= 100) {
         level = 'warning';
-        message = `Medium local job: ${selectedFiles.length} file(s), ${totalLabel} total. Keep the resolution and FPS unchanged for the fastest result.`;
+        message = Utils.t('Medium local job: {count} file(s), {size} total. Keep the resolution and FPS unchanged for the fastest result.',
+        { count: selectedFiles.length, size: totalLabel });
       }
 
       sizeHintEl.className = `alert alert--${level}`;

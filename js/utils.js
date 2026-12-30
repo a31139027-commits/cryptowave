@@ -6,9 +6,55 @@
 'use strict';
 
 const Utils = (() => {
+  const locale = JSON.parse(document.getElementById('cw-i18n')?.textContent || '{}');
+  function t(key, values = {}) {
+    const message = locale.messages?.[key] ?? key;
+    return message.replace(/\{(\w+)\}/g, (token, name) => values[name] ?? token);
+  }
+
+  function localizedError(key, values) {
+    const error = new Error(t(key, values));
+    error.localized = Boolean(locale.messages?.[key]);
+    return error;
+  }
+
+  function initLanguage() {
+    const select = document.querySelector('.cw-language');
+    if (!select) return;
+    const current = document.documentElement.lang;
+    const remember = lang => {
+      try { localStorage.setItem('cw-language', lang); } catch {}
+    };
+    select.addEventListener('change', () => {
+      remember(select.selectedOptions[0].lang);
+      location.assign(select.value + location.search + location.hash);
+    });
+    let saved;
+    try { saved = localStorage.getItem('cw-language'); } catch {}
+    const choices = saved ? [saved] : navigator.languages;
+    const match = choices.map(code => locale.variants.find(v => v.lang === code)
+      || locale.variants.find(v => v.lang === code.split('-')[0])).find(Boolean);
+    if (!match || match.lang === current) return;
+    window.addEventListener('click', event => {
+      if (event.target.closest('.cw-language,.hamburger,.theme-toggle')) return;
+      const notice = document.createElement('div');
+      notice.className = 'cw-language-notice';
+      const link = document.createElement('a');
+      link.lang = match.lang;
+      link.href = match.url + location.search + location.hash;
+      link.textContent = match.prompt;
+      link.onclick = () => remember(match.lang);
+      const close = document.createElement('button');
+      close.textContent = '×';
+      close.setAttribute('aria-label', locale.close);
+      close.onclick = () => { remember(current); notice.remove(); };
+      notice.append(link, close);
+      document.body.append(notice);
+    }, { once: true });
+  }
 
   /** Copy text to clipboard, show toast */
-  async function copyToClipboard(text, label = 'Copied!') {
+  async function copyToClipboard(text, label = t('Copied!')) {
     try {
       await navigator.clipboard.writeText(text);
       showToast(`✓ ${label}`);
@@ -188,7 +234,8 @@ const Utils = (() => {
   function setLoading(btnEl, loading, originalText) {
     if (loading) {
       btnEl.dataset.orig = btnEl.innerHTML;
-      btnEl.innerHTML = '<span class="spinner"></span> Processing…';
+      btnEl.innerHTML = '<span class="spinner"></span>';
+      btnEl.append(' ' + t('Processing…'));
       btnEl.disabled = true;
     } else {
       btnEl.innerHTML = originalText || btnEl.dataset.orig || btnEl.innerHTML;
@@ -286,12 +333,12 @@ const Utils = (() => {
     // Track recently used tool
     const activeToolLink = document.querySelector('.navbar__nav .dropdown__menu a.active');
     if (activeToolLink) {
-      const href = activeToolLink.getAttribute('href').split('#')[0];
+      const href = activeToolLink.pathname.split('/').pop();
       try {
-        const rootHref = window.location.pathname.includes('/pages/') ? 'pages/' + href : href;
+        const rootHref = 'pages/' + href;
         const entry = { href: rootHref, ts: Date.now() };
         const recent = JSON.parse(localStorage.getItem('cw-recent2') || '[]');
-        const filtered = recent.filter(r => r.href !== entry.href);
+        const filtered = recent.filter(r => r.href?.split('/').pop() !== href);
         filtered.unshift(entry);
         localStorage.setItem('cw-recent2', JSON.stringify(filtered.slice(0, 6)));
       } catch (_) {}
@@ -302,7 +349,7 @@ const Utils = (() => {
   function initBackToTop() {
     const btn = document.createElement('button');
     btn.className = 'back-to-top';
-    btn.setAttribute('aria-label', 'Back to top');
+    btn.setAttribute('aria-label', t('Back to top'));
     btn.innerHTML = '↑';
     document.body.appendChild(btn);
     window.addEventListener('scroll', function () {
@@ -398,7 +445,7 @@ const Utils = (() => {
         anchor.after(label);
       }
       label.textContent = visible.map(entry =>
-        (group.length > 1 ? entry.name + ': ' : '') + usageLabel(entry.count) + ' uses'
+        (group.length > 1 ? entry.name + ': ' : '') + usageLabel(entry.count) + ' ' + t('uses')
       ).join(' · ');
     }
 
@@ -450,6 +497,7 @@ const Utils = (() => {
 
   /** Auto-track primary action button clicks across all tool pages */
   function initAnalytics() {
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
     const updateLabel = initUsageLabels();
     const page = window.location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
     document.addEventListener('click', function (e) {
@@ -520,13 +568,17 @@ const Utils = (() => {
     if (staticLinks.length) {
       RELATED[page] = Array.from(staticLinks, a => [a.textContent.trim(), a.getAttribute('href')]);
     }
-    var tools = RELATED[page];
+    var tools = RELATED[page]?.map(([label, slug]) => {
+      if (staticLinks.length) return [label, slug];
+      const target = Array.from(document.querySelectorAll('.dropdown__menu a')).find(a => a.pathname.endsWith('/' + slug));
+      return [t(label), target?.pathname || '/pages/' + slug];
+    });
     if (!tools || !tools.length) return;
     const related = document.querySelector('.tool-related .btn-group, .tool-faq .btn-group');
     if (related) {
-      const links = new Set(Array.from(related.querySelectorAll('a'), a => a.getAttribute('href')));
+      const links = new Set(Array.from(related.querySelectorAll('a'), a => a.pathname));
       for (const [label, href] of tools) {
-        if (links.has(href)) continue;
+        if (links.has(new URL(href, location.href).pathname)) continue;
         const link = document.createElement('a');
         link.className = 'btn btn--ghost';
         link.href = href;
@@ -540,11 +592,16 @@ const Utils = (() => {
     var sec = document.createElement('section');
     sec.className = 'related-tools';
     var html = '<div class="container container--narrow"><p class="related-tools__label">Related Tools</p><div class="related-tools__grid">';
-    tools.forEach(function(t) {
-      html += '<a href="' + t[1] + '" class="related-tools__item">' + t[0] + '</a>';
-    });
     html += '</div></div>';
     sec.innerHTML = html;
+    sec.querySelector('.related-tools__label').textContent = t('Related Tools');
+    for (const [label, href] of tools) {
+      const link = document.createElement('a');
+      link.className = 'related-tools__item';
+      link.href = href;
+      link.textContent = label;
+      sec.querySelector('.related-tools__grid').append(link);
+    }
     footer.before(sec);
   }
 
@@ -573,13 +630,14 @@ const Utils = (() => {
 
   // Init back-to-top on every page
   document.addEventListener('DOMContentLoaded', initNavbar);
+  document.addEventListener('DOMContentLoaded', initLanguage);
   document.addEventListener('DOMContentLoaded', initBackToTop);
   document.addEventListener('DOMContentLoaded', initAnalytics);
   document.addEventListener('DOMContentLoaded', initRelatedTools);
   document.addEventListener('DOMContentLoaded', initToolIcons);
 
   return {
-    copyToClipboard, showToast, formatBytes, sanitize,
+    t, localizedError, copyToClipboard, showToast, formatBytes, sanitize,
     requireField, setOutput, downloadText, downloadBlob,
     loadFFmpegScript, loadPdfLibScript,
     debounce, bindCharCounter, setLoading, initTabs, initNavbar,

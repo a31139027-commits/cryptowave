@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
 
   var googleAdsId = 'AW-18036940841';
   var googleAnalyticsId = 'G-DMKQ5TY77T';

@@ -77,9 +77,22 @@ Edit visible FAQ entries in each tool's `details.faq-item` elements. Sync genera
 FAQ structured data from these entries and the homepage ItemList from unique
 tool card destinations. Keep each tool's WebApplication metadata in its JSON-LD graph.
 
-1. Run `node scripts/sync-site.cjs` to sync shared markup, asset versions, this directory and redirects.
+1. Install the build-time HTML parser once with `npm ci --prefix scripts/i18n`. Run `node scripts/sync-site.cjs` to sync shared markup, localized pages, asset versions, this directory and redirects.
 2. Stage the changed pages (including new tools), then run `node scripts/sitemap.cjs` and stage the sitemap if changed.
 3. Before pushing, run `node scripts/sync-site.cjs --check` and `node scripts/sitemap.cjs --check`.
+
+### Static translations
+
+Edit English source pages and the matching dictionaries under `locales/`, not generated
+`es/` files. Register each translated route in `locales/routes.json` for both English
+and the target language. Use lower-case URL prefixes and BCP 47 language tags.
+Only registered variants get alternate links and a language selector. Other links
+stay in English. The generator validates visible text and registered runtime messages.
+Use `Utils.t('English fallback', values)` for dynamic labels. Keep placeholders such
+as `{count}` intact. Run sync before sitemap and browser checks.
+
+Preview at `http://127.0.0.1:4174/es/` with `node scripts/preview.cjs`.
+The preview sets isolation headers for FFmpeg and disables production analytics.
 
 ### Browser regression checks
 

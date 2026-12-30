@@ -1,0 +1,1082 @@
+<!DOCTYPE html><html lang="es" data-theme="light"><head>
+  <!-- shared:head -->
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="/js/analytics-loader.js?v=3cc8812a3dee" defer=""></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- end:head -->
+  <title>Herramientas gratuitas para PDF, imágenes, vídeo y cifrado — CryptoWave</title>
+  <meta name="description" content="Herramientas gratuitas para convertir vídeos, comprimir PDF, editar imágenes y cifrar texto en el navegador sin subir archivos.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cryptowaveapp.com/es/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cryptowaveapp.com/es/">
+  <meta property="og:title" content="Herramientas gratuitas para PDF, imágenes, vídeo y cifrado — CryptoWave">
+  <meta property="og:description" content="Herramientas gratuitas para convertir vídeos, comprimir PDF, editar imágenes y cifrar texto en el navegador sin subir archivos.">
+  <meta property="og:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <meta property="og:site_name" content="CryptoWave">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Herramientas gratuitas para PDF, imágenes, vídeo y cifrado — CryptoWave">
+  <meta name="twitter:description" content="Herramientas gratuitas para convertir vídeos, comprimir PDF, editar imágenes y cifrar texto en el navegador sin subir archivos.">
+  <meta name="twitter:image" content="https://cryptowaveapp.com/social-card.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Geist+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=f1d9d7123a64">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","url":"https://cryptowaveapp.com/es/","name":"CryptoWave","description":"Herramientas gratuitas para convertir vídeos, comprimir PDF, editar imágenes y cifrar texto en el navegador sin subir archivos.","publisher":{"@type":"Organization","@id":"https://cryptowaveapp.com/#organization","name":"CryptoWave","url":"https://cryptowaveapp.com","logo":{"@type":"ImageObject","url":"https://cryptowaveapp.com/favicon.png"}},"inLanguage":"es"},{"@type":"ItemList","name":"Herramientas de CryptoWave","itemListElement":[{"@type":"ListItem","position":1,"name":"Cifrado AES","url":"https://cryptowaveapp.com/pages/aes"},{"@type":"ListItem","position":2,"name":"Cifrado RSA","url":"https://cryptowaveapp.com/pages/rsa"},{"@type":"ListItem","position":3,"name":"Generar hashes","url":"https://cryptowaveapp.com/pages/sha256"},{"@type":"ListItem","position":4,"name":"Generador HMAC","url":"https://cryptowaveapp.com/pages/hash"},{"@type":"ListItem","position":5,"name":"Bcrypt","url":"https://cryptowaveapp.com/pages/bcrypt"},{"@type":"ListItem","position":6,"name":"Base64","url":"https://cryptowaveapp.com/pages/encoding"},{"@type":"ListItem","position":7,"name":"Conversor de vídeo","url":"https://cryptowaveapp.com/es/pages/video"},{"@type":"ListItem","position":8,"name":"GIF a MP4","url":"https://cryptowaveapp.com/pages/gif-to-mp4"},{"@type":"ListItem","position":9,"name":"MOV a MP4","url":"https://cryptowaveapp.com/pages/mov-to-mp4"},{"@type":"ListItem","position":10,"name":"MP4 a GIF","url":"https://cryptowaveapp.com/pages/mp4-to-gif"},{"@type":"ListItem","position":11,"name":"Cortar vídeo","url":"https://cryptowaveapp.com/pages/video-trim"},{"@type":"ListItem","position":12,"name":"Unir vídeos","url":"https://cryptowaveapp.com/pages/video-merge"},{"@type":"ListItem","position":13,"name":"Girar y voltear vídeo","url":"https://cryptowaveapp.com/pages/video-rotate"},{"@type":"ListItem","position":14,"name":"Cambiar velocidad","url":"https://cryptowaveapp.com/pages/video-speed"},{"@type":"ListItem","position":15,"name":"Vídeo en bucle","url":"https://cryptowaveapp.com/pages/video-loop"},{"@type":"ListItem","position":16,"name":"Volumen del vídeo","url":"https://cryptowaveapp.com/pages/video-volume"},{"@type":"ListItem","position":17,"name":"Recortar vídeo","url":"https://cryptowaveapp.com/pages/video-crop"},{"@type":"ListItem","position":18,"name":"MP4 a WAV","url":"https://cryptowaveapp.com/pages/mp4-to-wav"},{"@type":"ListItem","position":19,"name":"WAV a MP3","url":"https://cryptowaveapp.com/pages/wav-to-mp3"},{"@type":"ListItem","position":20,"name":"MP4 a MP3","url":"https://cryptowaveapp.com/pages/mp4-to-mp3"},{"@type":"ListItem","position":21,"name":"Conversor de audio","url":"https://cryptowaveapp.com/pages/audio"},{"@type":"ListItem","position":22,"name":"Cortar audio","url":"https://cryptowaveapp.com/pages/audio-cut"},{"@type":"ListItem","position":23,"name":"Unir audios","url":"https://cryptowaveapp.com/pages/audio-merge"},{"@type":"ListItem","position":24,"name":"Volumen del audio","url":"https://cryptowaveapp.com/pages/audio-volume"},{"@type":"ListItem","position":25,"name":"Invertir audio","url":"https://cryptowaveapp.com/pages/audio-reverse"},{"@type":"ListItem","position":26,"name":"Cambiar tono","url":"https://cryptowaveapp.com/pages/audio-pitch"},{"@type":"ListItem","position":27,"name":"Cifrado DES","url":"https://cryptowaveapp.com/pages/des"},{"@type":"ListItem","position":28,"name":"Triple DES (3DES)","url":"https://cryptowaveapp.com/pages/tripledes"},{"@type":"ListItem","position":29,"name":"Comprimir imágenes","url":"https://cryptowaveapp.com/pages/image"},{"@type":"ListItem","position":30,"name":"PNG a WebP","url":"https://cryptowaveapp.com/pages/png-to-webp"},{"@type":"ListItem","position":31,"name":"JPG a WebP","url":"https://cryptowaveapp.com/pages/jpg-to-webp"},{"@type":"ListItem","position":32,"name":"WebP a JPG","url":"https://cryptowaveapp.com/pages/webp-to-jpg"},{"@type":"ListItem","position":33,"name":"WebP a PNG","url":"https://cryptowaveapp.com/pages/webp-to-png"},{"@type":"ListItem","position":34,"name":"PNG a JPG","url":"https://cryptowaveapp.com/pages/png-to-jpg"},{"@type":"ListItem","position":35,"name":"JPG a PNG","url":"https://cryptowaveapp.com/pages/jpg-to-png"},{"@type":"ListItem","position":36,"name":"Imagen a WebP","url":"https://cryptowaveapp.com/pages/image-webp"},{"@type":"ListItem","position":37,"name":"Comprimir PDF","url":"https://cryptowaveapp.com/pages/pdf-compress"},{"@type":"ListItem","position":38,"name":"Unir PDF","url":"https://cryptowaveapp.com/pages/pdf-merge"},{"@type":"ListItem","position":39,"name":"Dividir PDF","url":"https://cryptowaveapp.com/pages/pdf-split"},{"@type":"ListItem","position":40,"name":"PDF a JPG","url":"https://cryptowaveapp.com/pages/pdf-to-jpg"},{"@type":"ListItem","position":41,"name":"PDF a PNG","url":"https://cryptowaveapp.com/pages/pdf-to-png"},{"@type":"ListItem","position":42,"name":"PDF a imágenes","url":"https://cryptowaveapp.com/pages/pdf-images"},{"@type":"ListItem","position":43,"name":"Imagen a PDF","url":"https://cryptowaveapp.com/pages/image-to-pdf"},{"@type":"ListItem","position":44,"name":"Generar contraseñas","url":"https://cryptowaveapp.com/pages/password"},{"@type":"ListItem","position":45,"name":"Calculadora de fechas","url":"https://cryptowaveapp.com/pages/date-diff"},{"@type":"ListItem","position":46,"name":"Calcular edad","url":"https://cryptowaveapp.com/pages/age"},{"@type":"ListItem","position":47,"name":"Texto a voz","url":"https://cryptowaveapp.com/pages/tts"},{"@type":"ListItem","position":48,"name":"Contar palabras","url":"https://cryptowaveapp.com/pages/word-count"},{"@type":"ListItem","position":49,"name":"Convertir bases","url":"https://cryptowaveapp.com/pages/base-convert"},{"@type":"ListItem","position":50,"name":"Convertir colores","url":"https://cryptowaveapp.com/pages/color-convert"},{"@type":"ListItem","position":51,"name":"Generar códigos QR","url":"https://cryptowaveapp.com/pages/qrcode"}]}]}</script>
+  <!-- locales -->
+  <link rel="alternate" hreflang="en" href="https://cryptowaveapp.com/">
+  <link rel="alternate" hreflang="es" href="https://cryptowaveapp.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://cryptowaveapp.com/">
+  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","No matches for \"{query}\".":"No hay resultados para «{query}».","{count} matching tool for \"{query}\".":"{count} herramienta para «{query}».","{count} matching tools for \"{query}\".":"{count} herramientas para «{query}»."}}</script>
+  <!-- end locales -->
+</head>
+<body>
+
+<!-- ══ Navbar ══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/es/" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="/favicon.png" alt=""></div>
+      CryptoWave
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="/es/" class="active" data-icon="home">Inicio</a></li>
+
+      <li class="dropdown">
+        <a href="/pages/aes" data-icon="aes">Cifrado <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/aes" data-icon="aes">Cifrado AES</a>
+          <a href="/pages/rsa" data-icon="rsa">Cifrado RSA</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/des" data-icon="des">DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+          <a href="/pages/tripledes" data-icon="tripledes">Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Heredado</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/sha256" data-icon="sha256">Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/sha256" data-icon="sha256">SHA / MD5</a>
+          <a href="/pages/hash#tab-hmac" data-icon="hash">HMAC</a>
+          <a href="/pages/bcrypt" data-icon="bcrypt">Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/encoding" data-icon="encoding">Codificación <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/encoding" data-icon="encoding">Base64</a>
+          <a href="/pages/encoding#tab-hex" data-icon="hex">Hex</a>
+          <a href="/pages/encoding#tab-url" data-icon="url">Codificar URL</a>
+          <a href="/pages/encoding#tab-html-ent" data-icon="html-ent">Entidades HTML</a>
+          <a href="/pages/encoding#tab-jwt" data-icon="jwt">Decodificar JWT</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/audio" data-icon="media">Multimedia <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="audio">Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/pages/audio" data-icon="audio">Convertir audio</a>
+            <a href="/pages/audio-cut" data-icon="audio-cut">Cortar audio</a>
+            <a href="/pages/audio-merge" data-icon="audio-merge">Unir audios</a>
+            <a href="/pages/audio-volume" data-icon="audio-volume">Volumen del audio</a>
+            <a href="/pages/audio-reverse" data-icon="audio-reverse">Invertir audio</a>
+            <a href="/pages/audio-pitch" data-icon="audio-pitch">Tono del audio</a>
+            <a href="/pages/mp4-to-mp3" data-icon="convert">MP4 a MP3</a>
+            <a href="/pages/mp4-to-wav" data-icon="convert">MP4 a WAV</a>
+            <a href="/pages/wav-to-mp3" data-icon="convert">WAV a MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head" data-icon="video">Vídeo</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="/es/pages/video" data-icon="video">Convertir vídeo</a>
+            <a href="/pages/video-trim" data-icon="video-trim">Cortar vídeo</a>
+            <a href="/pages/video-merge" data-icon="video-merge">Unir vídeos</a>
+            <a href="/pages/video-rotate" data-icon="video-rotate">Girar o voltear vídeo</a>
+            <a href="/pages/video-speed" data-icon="video-speed">Velocidad del vídeo</a>
+            <a href="/pages/video-loop" data-icon="video-loop">Repetir vídeo</a>
+            <a href="/pages/video-volume" data-icon="video-volume">Volumen del vídeo</a>
+            <a href="/pages/video-crop" data-icon="video-crop">Recortar vídeo</a>
+            <a href="/pages/mov-to-mp4" data-icon="convert">MOV a MP4</a>
+            <a href="/pages/gif-to-mp4" data-icon="convert">GIF a MP4</a>
+            <a href="/pages/mp4-to-gif" data-icon="convert">MP4 a GIF</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/image" data-icon="image">Imagen <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/image" data-icon="image">Comprimir</a>
+          <a href="/pages/image#convert" data-icon="convert">Convertir formato</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+          <a href="/pages/image-webp" data-icon="image-webp">Imagen a WebP</a>
+          <a href="/pages/jpg-to-png" data-icon="convert">JPG a PNG</a>
+          <a href="/pages/png-to-jpg" data-icon="convert">PNG a JPG</a>
+          <a href="/pages/webp-to-jpg" data-icon="convert">WebP a JPG</a>
+          <a href="/pages/webp-to-png" data-icon="convert">WebP a PNG</a>
+          <a href="/pages/jpg-to-webp" data-icon="convert">JPG a WebP</a>
+          <a href="/pages/png-to-webp" data-icon="convert">PNG a WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="/pages/pdf-merge" data-icon="pdf">PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/pdf-merge" data-icon="pdf-merge">Unir PDF</a>
+          <a href="/pages/pdf-compress" data-icon="pdf">Comprimir PDF</a>
+          <a href="/pages/pdf-split" data-icon="pdf-split">Dividir PDF</a>
+          <a href="/pages/pdf-images" data-icon="pdf-images">PDF a imágenes</a>
+          <a href="/pages/pdf-to-jpg" data-icon="convert">PDF a JPG</a>
+          <a href="/pages/pdf-to-png" data-icon="convert">PDF a PNG</a>
+          <a href="/pages/image-to-pdf" data-icon="pdf">Imagen a PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
+        <a href="/pages/password" data-icon="tools">Herramientas <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="/pages/password" data-icon="password">Generar contraseñas</a>
+          <a href="/pages/qrcode" data-icon="qrcode">Código QR</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/date-diff" data-icon="date-diff">Diferencia entre fechas</a>
+          <a href="/pages/age" data-icon="age">Calcular edad</a>
+          <div class="dropdown__divider"></div>
+          <a href="/pages/tts" data-icon="tts">Texto a voz</a>
+          <a href="/pages/word-count" data-icon="word-count">Contar palabras</a>
+          <a href="/pages/base-convert" data-icon="base-convert">Convertir bases</a>
+          <a href="/pages/color-convert" data-icon="color-convert">Convertir colores</a>
+        </div></div>
+      </li>
+    </ul>
+    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/">English</option><option lang="es" value="/es/" selected>Español</option></select>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Claro</span>
+    </button>
+    <button class="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ Hero ════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1 class="hero__title" style="text-wrap: balance;">Herramientas para PDF, imágenes, vídeo y cifrado</h1>
+      <p class="hero__subtitle">Todo en tu dispositivo, sin subir archivos.</p>
+    </div>
+
+    <div class="tool-search" role="search">
+      <label class="sr-only" for="cw-tool-search">Buscar herramientas</label>
+      <input id="cw-tool-search" type="search" placeholder="Buscar herramientas" autocomplete="off">
+      <button type="button" id="cw-search-clear" aria-label="Borrar búsqueda">Borrar</button>
+    </div>
+
+    <div class="quick-tools" aria-label="Herramientas populares">
+      <a href="/es/pages/video">Convertir vídeo</a>
+      <a href="/pages/pdf-merge">Unir PDF</a>
+      <a href="/pages/aes">Cifrado AES</a>
+      <a href="/pages/sha256">Generar hashes</a>
+      <a href="/pages/image">Comprimir imágenes</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Recently Used ════════════════════════════════════════ -->
+<section class="tools-section" id="cw-recent-section" style="display:none;">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#history"></use></svg> <span>Usadas</span> recientemente</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid" id="cw-recent-grid"></div>
+  </div>
+</section>
+
+<!-- ══ Filter Bar ═══════════════════════════════════════════ -->
+<section class="tools-section" style="padding-bottom:0;">
+  <div class="container">
+    <div class="filter-bar" id="cw-filter-bar">
+      <button class="filter-pill active" data-filter="all">Todas</button>
+      <button class="filter-pill" data-filter="crypto">Cifrado</button>
+      <button class="filter-pill" data-filter="hash">Hash</button>
+      <button class="filter-pill" data-filter="encoding">Codificación</button>
+      <button class="filter-pill" data-filter="media">Multimedia</button>
+      <button class="filter-pill" data-filter="image">Imagen</button>
+      <button class="filter-pill" data-filter="pdf">PDF</button>
+      <button class="filter-pill" data-filter="tools">Utilidades</button>
+    </div>
+    <p class="search-empty" id="cw-search-empty" hidden=""></p>
+  </div>
+</section>
+
+<!-- ══ Encryption Tools ═══════════════════════════════════ -->
+<section class="tools-section" data-category="crypto">
+  <div class="container">
+
+    <!-- Crypto -->
+    <div class="section-head" data-section="crypto">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#aes"></use></svg> <span>Cifrado</span> y descifrado</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/aes" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#aes"></use></svg></div>
+        <div class="tool-card__name">Cifrado AES</div>
+        <p class="tool-card__desc">Cifra y descifra texto con AES en modo GCM, CBC o CTR y claves de 128, 192 o 256 bits.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">GCM</span>
+          <span class="tool-card__tag">CBC</span>
+          <span class="tool-card__tag">CTR</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/rsa" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#rsa"></use></svg></div>
+        <div class="tool-card__name">Cifrado RSA</div>
+        <p class="tool-card__desc">Genera pares de claves de 1024 a 4096 bits y utiliza cifrado asimétrico con OAEP o PKCS#1.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">OAEP</span>
+          <span class="tool-card__tag">PKCS#1</span>
+          <span class="tool-card__tag">4096 bits</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Hashing -->
+    <div class="section-head" data-section="hash" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#sha256"></use></svg> <span>Hashes</span> y verificación</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/sha256" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#sha256"></use></svg></div>
+        <div class="tool-card__name">Generar hashes</div>
+        <p class="tool-card__desc">Genera hashes SHA-256, SHA-512, MD5 y otros para verificar la integridad de los datos.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">SHA-256</span>
+          <span class="tool-card__tag">SHA-512</span>
+          <span class="tool-card__tag">MD5</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/hash#hmac" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#hash"></use></svg></div>
+        <div class="tool-card__name">Generador HMAC</div>
+        <p class="tool-card__desc">Comprueba la integridad y autenticidad de un mensaje con una clave compartida.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">HMAC-SHA256</span>
+          <span class="tool-card__tag">HMAC-SHA512</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/bcrypt" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#bcrypt"></use></svg></div>
+        <div class="tool-card__name">Bcrypt</div>
+        <p class="tool-card__desc">Genera y verifica hashes de contraseñas con un factor de trabajo configurable.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Bcrypt</span>
+          <span class="tool-card__tag">De 4 a 12 rondas</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Encoding -->
+    <div class="section-head" data-section="encoding" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#encoding"></use></svg> <span>Codificación</span> y decodificación</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/encoding" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#encoding"></use></svg></div>
+        <div class="tool-card__name">Base64</div>
+        <p class="tool-card__desc">Codifica y decodifica texto o datos binarios en Base64 estándar o compatible con URL.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">Estándar</span>
+          <span class="tool-card__tag">Apto para URL</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/encoding#hex" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#hex"></use></svg></div>
+        <div class="tool-card__name">Codificador hexadecimal</div>
+        <p class="tool-card__desc">Convierte texto a hexadecimal y viceversa para inspeccionar datos binarios.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">UTF-8</span>
+          <span class="tool-card__tag">Binario</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/encoding#url" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#url"></use></svg></div>
+        <div class="tool-card__name">Codificar URL</div>
+        <p class="tool-card__desc">Codifica caracteres especiales en URL y parámetros de consulta según RFC 3986.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">RFC 3986</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/encoding#jwt" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#jwt"></use></svg></div>
+        <div class="tool-card__name">Decodificar JWT</div>
+        <p class="tool-card__desc">Examina la cabecera, el contenido y la caducidad de un JWT sin verificar la firma.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">Cabecera</span>
+          <span class="tool-card__tag">Contenido</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Video Converter -->
+    <div class="section-head" data-section="media" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video"></use></svg> <span>Conversión</span> de vídeo</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/es/pages/video" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video"></use></svg></div>
+        <div class="tool-card__name">Conversor de vídeo</div>
+        <p class="tool-card__desc">Convierte MP4, AVI, MKV, MOV, WebM, FLV, 3GP y GIF. Ajusta resolución, calidad y fotogramas por segundo en el navegador.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">MP4 · MKV · WebM</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/gif-to-mp4" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video"></use></svg></div>
+        <div class="tool-card__name">GIF a MP4</div>
+        <p class="tool-card__desc">Convierte GIF animados en vídeos H.264 sin sonido. Elige la calidad y guarda cada animación como MP4.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">H.264</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/mov-to-mp4" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video"></use></svg></div>
+        <div class="tool-card__name">MOV a MP4</div>
+        <p class="tool-card__desc">Convierte vídeos de iPhone y QuickTime a MP4. Conserva los códecs o elige H.264 y AAC.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Cambio de contenedor</span>
+          <span class="tool-card__tag">H.264</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/mp4-to-gif" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#gif"></use></svg></div>
+        <div class="tool-card__name">MP4 a GIF</div>
+        <p class="tool-card__desc">Crea un GIF en bucle a partir de un MP4. Elige el inicio, la duración, el ancho y los fotogramas por segundo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">GIF animado</span>
+          <span class="tool-card__tag">FPS ajustables</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-trim" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-trim"></use></svg></div>
+        <div class="tool-card__name">Cortar vídeo</div>
+        <p class="tool-card__desc">Elige el inicio y el final en la vista previa y descarga el fragmento en el formato original.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">MP4 · MKV · MOV</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-merge" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-merge"></use></svg></div>
+        <div class="tool-card__name">Unir vídeos</div>
+        <p class="tool-card__desc">Une varios vídeos en un MP4. Ordénalos y elige entre copiar las pistas o volver a codificarlas.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">Ordenar clips</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-rotate" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-rotate"></use></svg></div>
+        <div class="tool-card__name">Girar y voltear vídeo</div>
+        <p class="tool-card__desc">Gira el vídeo 90° o 180° o inviértelo en horizontal o vertical. Guarda el resultado como MP4.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">Girar y voltear</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-speed" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-speed"></use></svg></div>
+        <div class="tool-card__name">Cambiar velocidad</div>
+        <p class="tool-card__desc">Reproduce el vídeo a cámara lenta o aceléralo de 0,25× a 4× con el audio sincronizado.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">0.25× – 4×</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-loop" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-loop"></use></svg></div>
+        <div class="tool-card__name">Vídeo en bucle</div>
+        <p class="tool-card__desc">Repite el vídeo de 2 a 20 veces y descarga un único MP4 sin volver a codificarlo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">2× – 20×</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-volume" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-volume"></use></svg></div>
+        <div class="tool-card__name">Volumen del vídeo</div>
+        <p class="tool-card__desc">Ajusta el volumen del 0 al 200 % sin volver a codificar la imagen.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">0–200%</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/video-crop" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#video-crop"></use></svg></div>
+        <div class="tool-card__name">Recortar vídeo</div>
+        <p class="tool-card__desc">Recorta en formato 16:9, 4:3, cuadrado, vertical o con dimensiones personalizadas. Elimina las barras negras.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">Proporción</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Audio -->
+    <div class="section-head" data-section="media" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio"></use></svg> <span>Conversión</span> de audio</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/mp4-to-wav" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio"></use></svg></div>
+        <div class="tool-card__name">MP4 a WAV</div>
+        <p class="tool-card__desc">Extrae la pista de un MP4 como audio PCM de 16 bits. Conserva o cambia la frecuencia de muestreo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">PCM</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/wav-to-mp3" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio"></use></svg></div>
+        <div class="tool-card__name">WAV a MP3</div>
+        <p class="tool-card__desc">Convierte grabaciones WAV a MP3. Elige la tasa de bits para voz o música y conserva el WAV original.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">MP3</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/mp4-to-mp3" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#mp4-to-mp3"></use></svg></div>
+        <div class="tool-card__name">MP4 a MP3</div>
+        <p class="tool-card__desc">Extrae audio MP3 de MP4, MKV, MOV, AVI o WebM. Ajusta la tasa de bits de 128 a 320 kbps sin subir el vídeo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">FFmpeg.wasm</span>
+          <span class="tool-card__tag">Sin subir archivos</span>
+        </div>
+      </a>
+      <a href="/pages/audio" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio"></use></svg></div>
+        <div class="tool-card__name">Conversor de audio</div>
+        <p class="tool-card__desc">Convierte entre MP3, WAV, FLAC, AAC, OGG, OPUS, M4A y AIFF o extrae el audio de un vídeo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">MP3 · WAV · FLAC</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/audio-cut" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio-cut"></use></svg></div>
+        <div class="tool-card__name">Cortar audio</div>
+        <p class="tool-card__desc">Corta archivos MP3, WAV, OGG o FLAC. Escucha el fragmento antes de descargarlo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Web Audio API</span>
+          <span class="tool-card__tag">Forma de onda</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/audio#audio-drop-zone" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#extract"></use></svg></div>
+        <div class="tool-card__name">Vídeo → Audio</div>
+        <p class="tool-card__desc">Extrae audio de vídeos MP4, MKV, MOV, AVI y WebM y elige el formato de salida.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">MP4 · MKV</span>
+          <span class="tool-card__tag">MOV · AVI</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/audio-merge" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio-merge"></use></svg></div>
+        <div class="tool-card__name">Unir audios</div>
+        <p class="tool-card__desc">Une pistas MP3, WAV, OGG o FLAC. Ordénalas, añade silencios y descarga un WAV.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Web Audio API</span>
+          <span class="tool-card__tag">Ordenar pistas</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/audio-volume" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio-volume"></use></svg></div>
+        <div class="tool-card__name">Volumen del audio</div>
+        <p class="tool-card__desc">Ajusta el volumen del 0 al 200 % en MP3, WAV, OGG, FLAC, AAC y M4A con FFmpeg.wasm.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">0–200%</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/audio-reverse" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio-reverse"></use></svg></div>
+        <div class="tool-card__name">Invertir audio</div>
+        <p class="tool-card__desc">Invierte grabaciones MP3, WAV, OGG o FLAC para crear efectos de sonido.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">areverse</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/audio-pitch" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#audio-pitch"></use></svg></div>
+        <div class="tool-card__name">Cambiar tono</div>
+        <p class="tool-card__desc">Sube o baja el tono por semitonos sin cambiar la velocidad de reproducción.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">FFmpeg.wasm</span>
+          <span class="tool-card__tag">±12 semitonos</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- DES / 3DES -->
+    <div class="section-head" data-section="crypto" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#des"></use></svg> <span>Cifrado</span> heredado</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/des" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#des"></use></svg></div>
+        <div class="tool-card__name">Cifrado DES</div>
+        <p class="tool-card__desc">DES en modos CBC, ECB, CFB y OFB. Solo para sistemas antiguos, no para proyectos nuevos.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">CBC</span>
+          <span class="tool-card__tag">ECB</span>
+          <span class="tool-card__tag" style="color:var(--red);border-color:rgba(248,113,113,0.3);background:var(--red-dim);">Heredado</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/tripledes" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#tripledes"></use></svg></div>
+        <div class="tool-card__name">Triple DES (3DES)</div>
+        <p class="tool-card__desc">Aplica DES tres veces por bloque. Solo para mantener la compatibilidad con sistemas antiguos.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag">112 bits</span>
+          <span class="tool-card__tag">168 bits</span>
+          <span class="tool-card__tag" style="color:var(--orange);border-color:rgba(251,146,60,0.3);background:var(--orange-dim);">Obsoleto</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Image Tools -->
+    <div class="section-head" data-section="image" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#image"></use></svg> <span>Herramientas</span> de imagen</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/image" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#image"></use></svg></div>
+        <div class="tool-card__name">Comprimir imágenes</div>
+        <p class="tool-card__desc">Comprime imágenes JPG, PNG y WebP. Ajusta la calidad y la resolución máxima y comprueba el ahorro antes de descargar.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Canvas API</span>
+          <span class="tool-card__tag">JPG · PNG · WebP</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/image#convert" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">Conversor de imágenes</div>
+        <p class="tool-card__desc">Convierte imágenes JPG, PNG, WebP y BMP por lotes con calidad ajustable.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">PNG → WebP</span>
+          <span class="tool-card__tag">JPG → PNG</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/png-to-webp" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">PNG a WebP</div>
+        <p class="tool-card__desc">Convierte imágenes PNG a WebP por lotes. Ajusta la calidad y conserva la transparencia y las dimensiones.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">WebP</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/jpg-to-webp" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">JPG a WebP</div>
+        <p class="tool-card__desc">Convierte fotos JPG o JPEG a WebP y compara el tamaño antes de publicarlas.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">WebP</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/webp-to-jpg" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">WebP a JPG</div>
+        <p class="tool-card__desc">Crea fotos JPG con fondo blanco para aplicaciones que no aceptan WebP.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">JPG</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/webp-to-png" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">WebP a PNG</div>
+        <p class="tool-card__desc">Convierte WebP a PNG para editar imágenes sin perder la transparencia ni cambiar las dimensiones.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/png-to-jpg" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">PNG a JPG</div>
+        <p class="tool-card__desc">Convierte PNG a JPG con calidad ajustable. Las zonas transparentes quedan blancas.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/jpg-to-png" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">JPG a PNG</div>
+        <p class="tool-card__desc">Guarda fotos JPG como PNG por lotes sin cambiar el tamaño ni volver a comprimir en JPEG.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/image-webp" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#image-webp"></use></svg></div>
+        <div class="tool-card__name">Imagen a WebP</div>
+        <p class="tool-card__desc">Convierte JPG, PNG, GIF y AVIF a WebP por lotes con calidad ajustable.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Canvas API</span>
+          <span class="tool-card__tag">Por lotes</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-head" data-section="pdf" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg> <span>Herramientas</span> PDF</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/pdf-compress" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg></div>
+        <div class="tool-card__name">Comprimir PDF</div>
+        <p class="tool-card__desc">Reduce el tamaño de las fotos de un PDF y compara el resultado con el original sin subirlo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">PDF</span>
+          <span class="tool-card__tag">3 modos</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/pdf-merge" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-merge"></use></svg></div>
+        <div class="tool-card__name">Unir PDF</div>
+        <p class="tool-card__desc">Arrastra y ordena varios PDF para unirlos en un documento y descargarlo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Sin subir archivos</span>
+          <span class="tool-card__tag">Ordenar páginas</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/pdf-split" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-split"></use></svg></div>
+        <div class="tool-card__name">Dividir PDF</div>
+        <p class="tool-card__desc">Separa páginas de un PDF o extrae intervalos. Descárgalos por separado o como un solo documento.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Sin subir archivos</span>
+          <span class="tool-card__tag">Intervalos</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/pdf-to-jpg" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="tool-card__name">PDF a JPG</div>
+        <p class="tool-card__desc">Crea vistas previas JPG de un PDF. Elige la resolución y descarga una página o un ZIP con todas.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Descarga ZIP</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/pdf-to-png" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="tool-card__name">PDF a PNG</div>
+        <p class="tool-card__desc">Guarda cada página como PNG sin pérdida. Conserva la nitidez del texto y los diagramas y descarga un ZIP.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Descarga ZIP</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/pdf-images" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="tool-card__name">PDF a imágenes</div>
+        <p class="tool-card__desc">Convierte cada página a PNG o JPG. Ajusta la resolución y revisa las imágenes antes de descargarlas.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">PDF.js</span>
+          <span class="tool-card__tag">PNG · JPG · ZIP</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/image-to-pdf" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#pdf"></use></svg></div>
+        <div class="tool-card__name">Imagen a PDF</div>
+        <p class="tool-card__desc">Reúne varias imágenes en un PDF. Elige tamaño, orientación y márgenes. Cada imagen ocupa una página.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">jsPDF</span>
+          <span class="tool-card__tag">A4 · Carta · A3</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Password -->
+    <div class="section-head" data-section="tools" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#password"></use></svg> <span>Contraseñas</span> seguras</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/password" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#password"></use></svg></div>
+        <div class="tool-card__name">Generar contraseñas</div>
+        <p class="tool-card__desc">Genera hasta 100 contraseñas con longitud y caracteres configurables y comprueba su fortaleza.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">crypto.getRandomValues</span>
+          <span class="tool-card__tag">Frase de contraseña</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/password#tab-passphrase" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#passphrase"></use></svg></div>
+        <div class="tool-card__name">Generar frases de contraseña</div>
+        <p class="tool-card__desc">Combina entre 3 y 6 palabras. Elige un separador y personaliza las mayúsculas.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Fácil de recordar</span>
+          <span class="tool-card__tag">Alta entropía</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Utility Tools -->
+    <div class="section-head" data-section="tools" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#tools"></use></svg> <span>Otras</span> herramientas</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/date-diff" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#date-diff"></use></svg></div>
+        <div class="tool-card__name">Calculadora de fechas</div>
+        <p class="tool-card__desc">Calcula días, semanas, meses y años entre dos fechas, incluidos los días laborables.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Días · Semanas · Meses</span>
+          <span class="tool-card__tag">Días laborables</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/age" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#age"></use></svg></div>
+        <div class="tool-card__name">Calcular edad</div>
+        <p class="tool-card__desc">Calcula tu edad en una fecha concreta y cuánto falta para tu próximo cumpleaños.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Edad exacta</span>
+          <span class="tool-card__tag">Próximo cumpleaños</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/tts" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#tts"></use></svg></div>
+        <div class="tool-card__name">Texto a voz</div>
+        <p class="tool-card__desc">Escucha texto con las voces del navegador. Elige idioma, velocidad, tono y volumen.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">Web Speech API</span>
+          <span class="tool-card__tag">Varios idiomas</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/word-count" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#word-count"></use></svg></div>
+        <div class="tool-card__name">Contar palabras</div>
+        <p class="tool-card__desc">Cuenta palabras, caracteres, frases y párrafos al escribir. Estima el tiempo de lectura y de locución.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">En tiempo real</span>
+          <span class="tool-card__tag">Frecuencia de palabras</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/base-convert" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#base-convert"></use></svg></div>
+        <div class="tool-card__name">Convertir bases</div>
+        <p class="tool-card__desc">Convierte entre binario, octal, decimal y hexadecimal al escribir en cualquier campo.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">En tiempo real</span>
+          <span class="tool-card__tag">Bin · Oct · Dec · Hex</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/color-convert" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#color-convert"></use></svg></div>
+        <div class="tool-card__name">Convertir colores</div>
+        <p class="tool-card__desc">Convierte entre HEX, RGB, HSL, HSV y CMYK con selector de color, muestras y copia rápida.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">5 formatos</span>
+          <span class="tool-card__tag">Selector de color</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- QR Code -->
+    <div class="section-head" data-section="tools" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#qrcode"></use></svg> <span>Códigos</span> QR</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="/pages/qrcode" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#qrcode"></use></svg></div>
+        <div class="tool-card__name">Generar códigos QR</div>
+        <p class="tool-card__desc">Crea códigos QR para URL, texto, redes wifi y contactos. Personaliza el color y el tamaño y descarga un PNG.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">URL · Texto · Wifi</span>
+          <span class="tool-card__tag">Descargar PNG</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="/pages/qrcode#tab-scan" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#scan"></use></svg></div>
+        <div class="tool-card__name">Escanear códigos QR</div>
+        <p class="tool-card__desc">Lee códigos QR de imágenes para extraer enlaces, texto o datos de redes wifi en el navegador.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">PNG · JPG · WebP</span>
+          <span class="tool-card__tag">Lectura instantánea</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Privacy Banner ═════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="panel">
+      <h3 style="font-family:var(--font-head);font-size:1.125rem;font-weight:700;margin-bottom:6px;">Procesamiento local de archivos</h3>
+      <p style="font-size:0.875rem;color:var(--text-secondary);max-width:85ch;">Tus archivos se procesan en el navegador. La <a href="/privacy" style="color:inherit;text-decoration:underline;">Política de privacidad</a> explica el uso de analítica, almacenamiento del navegador y servicios de voz. Consulta las <a href="/terms" style="color:inherit;text-decoration:underline;">Condiciones de uso</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Footer ══════════════════════════════════════════════ -->
+<footer class="footer" style="padding-bottom:72px;">
+    <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Herramientas gratuitas y privadas</div>
+    </div>
+    <nav class="footer__links" aria-label="Información del sitio">
+      <a href="/about">Acerca de</a>
+      <a href="/contact">Contacto</a>
+      <a href="/privacy">Política de privacidad</a>
+      <a href="/terms">Condiciones de uso</a>
+    </nav>
+    <div class="footer__copy">© 2026 CryptoWave · Procesamiento local · Uso de analítica</div>
+  </div>
+</footer>
+
+<script src="/js/utils.js?v=0b2c0f745baa"></script>
+<script src="/js/theme.js?v=85a68da64aaa"></script>
+<script>
+(function () {
+  var bar = document.getElementById('cw-filter-bar');
+  var search = document.getElementById('cw-tool-search');
+  var clear = document.getElementById('cw-search-clear');
+  var empty = document.getElementById('cw-search-empty');
+  if (!bar) return;
+
+  var activeFilter = 'all';
+  var recentSection = document.getElementById('cw-recent-section');
+  var mainTools = Array.prototype.slice.call(document.querySelectorAll('section.tools-section[data-category] .tool-card'));
+
+  function setVisible(el, visible) {
+    if (!el) return;
+    el.hidden = !visible;
+    el.style.display = visible ? '' : 'none';
+  }
+
+  function findSection(card) {
+    var grid = card.closest('.tools-grid');
+    var node = grid ? grid.previousElementSibling : null;
+    while (node && !node.classList.contains('section-head')) {
+      node = node.previousElementSibling;
+    }
+    return node && node.dataset ? node.dataset.section : '';
+  }
+
+  function cardMatches(card, query) {
+    if (!query) return true;
+    var name = card.querySelector('.tool-card__name');
+    var haystack = [
+      card.textContent || '',
+      card.getAttribute('href') || '',
+      name ? name.textContent : ''
+    ].join(' ').toLowerCase();
+    return query.split(/\s+/).every(function (term) {
+      return haystack.indexOf(term) !== -1;
+    });
+  }
+
+  function syncRecentSection(query) {
+    var hasRecent = recentSection && recentSection.getAttribute('data-has-recent') === 'true';
+    setVisible(recentSection, Boolean(hasRecent && !query));
+  }
+
+  function syncSearchMode(query) {
+    document.body.classList.toggle('cw-search-active', Boolean(query));
+  }
+
+  function updateSections() {
+    document.querySelectorAll('.section-head[data-section]').forEach(function (head) {
+      var node = head.nextElementSibling;
+      var hasVisibleCard = false;
+
+      while (node && !node.classList.contains('section-head')) {
+        if (node.classList.contains('tools-grid')) {
+          var visibleCards = node.querySelectorAll('.tool-card:not([hidden])');
+          if (visibleCards.length) hasVisibleCard = true;
+          setVisible(node, Boolean(visibleCards.length));
+        }
+        node = node.nextElementSibling;
+      }
+
+      setVisible(head, hasVisibleCard);
+    });
+  }
+
+  function applyToolFilters() {
+    var query = search ? search.value.trim().toLowerCase() : '';
+    var visibleCount = 0;
+
+    mainTools.forEach(function (card) {
+      var section = findSection(card);
+      var sectionMatches = activeFilter === 'all' || section === activeFilter;
+      var showCard = sectionMatches && cardMatches(card, query);
+      setVisible(card, showCard);
+      if (showCard) visibleCount += 1;
+    });
+
+    syncSearchMode(query);
+    syncRecentSection(query);
+    updateSections();
+    if (empty) {
+      setVisible(empty, Boolean(query));
+      const pattern = visibleCount === 1 ? '{count} matching tool for "{query}".'
+        : visibleCount ? '{count} matching tools for "{query}".' : 'No matches for "{query}".';
+      empty.textContent = Utils.t(pattern, { count: visibleCount, query: search.value.trim() });
+    }
+  }
+
+  bar.addEventListener('click', function (e) {
+    var pill = e.target.closest('.filter-pill');
+    if (!pill) return;
+    activeFilter = pill.dataset.filter;
+    bar.querySelectorAll('.filter-pill').forEach(function (p) {
+      p.classList.toggle('active', p === pill);
+    });
+    applyToolFilters();
+  });
+
+  if (search) {
+    search.addEventListener('input', applyToolFilters);
+  }
+  if (clear && search) {
+    clear.addEventListener('click', function () {
+      search.value = '';
+      search.focus();
+      applyToolFilters();
+    });
+  }
+})();
+</script>
+<script>
+(function() {
+  try {
+    const recent = JSON.parse(localStorage.getItem('cw-recent2') || '[]');
+    if (!recent.length) return;
+    const section = document.getElementById('cw-recent-section');
+    const grid = document.getElementById('cw-recent-grid');
+    if (!section || !grid) return;
+    const search = document.getElementById('cw-tool-search');
+    const hasQuery = Boolean(search && search.value.trim());
+    // History stores page-level links; use the first directory card for each page.
+    const cards = new Map();
+    const pageKey = href => href.split(/[?#]/)[0].replace(/\.html$/, '').split('/').pop();
+    document.querySelectorAll('section[data-category] a.tool-card').forEach(card => {
+      const key = pageKey(card.href);
+      if (!cards.has(key)) cards.set(key, card);
+    });
+    for (const entry of recent) {
+      if (typeof entry?.href !== 'string') continue;
+      const key = pageKey(new URL(entry.href, document.baseURI).href);
+      const source = cards.get(key);
+      if (!source) continue;
+      const card = source.cloneNode(true);
+      card.hidden = false;
+      card.style.removeProperty('display');
+      grid.appendChild(card);
+      cards.delete(key);
+    }
+    if (!grid.childElementCount) return;
+    section.setAttribute('data-has-recent', 'true');
+    section.hidden = hasQuery;
+    section.style.display = hasQuery ? 'none' : '';
+  } catch (_) {}
+})();
+</script>
+
+
+</body></html>

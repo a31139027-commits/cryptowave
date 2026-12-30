@@ -1,0 +1,18 @@
+{
+  "en": {
+    "label": "English",
+    "prefix": "",
+    "routes": [
+      "/",
+      "/pages/video"
+    ]
+  },
+  "es": {
+    "label": "Español",
+    "prefix": "/es",
+    "routes": [
+      "/",
+      "/pages/video"
+    ]
+  }
+}

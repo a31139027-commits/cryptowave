@@ -26,7 +26,7 @@
       var icon  = btn.querySelector('.theme-toggle__icon');
       var label = btn.querySelector('.theme-toggle__label');
       if (icon)  icon.textContent  = info.icon;
-      if (label) label.textContent = info.label;
+      if (label) label.textContent = window.Utils?.t(info.label) || info.label;
     });
     // Mark active item in all open pickers
     document.querySelectorAll('.theme-picker__item').forEach(function(el) {
@@ -58,7 +58,7 @@
       var item = document.createElement('button');
       item.className = 'theme-picker__item' + (t.name === cur ? ' active' : '');
       item.dataset.theme = t.name;
-      item.textContent = t.icon + ' ' + t.label;
+      item.textContent = t.icon + ' ' + (window.Utils?.t(t.label) || t.label);
       item.addEventListener('click', function(ev) {
         ev.stopPropagation();
         window.cwSetTheme(t.name);

@@ -1,0 +1,7 @@
+{
+  "messages": {
+    "No matches for \"{query}\".": "No matches for \"{query}\".",
+    "{count} matching tool for \"{query}\".": "{count} matching tool for \"{query}\".",
+    "{count} matching tools for \"{query}\".": "{count} matching tools for \"{query}\"."
+  }
+}

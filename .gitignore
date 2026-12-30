@@ -11,6 +11,8 @@ Thumbs.db
 
 # Editor
 /node_modules/
+/scripts/i18n/node_modules/
+/worker/package-lock.json
 *.swp
 *.swo
 .vscode/*

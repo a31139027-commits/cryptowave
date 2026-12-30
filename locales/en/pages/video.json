@@ -1,0 +1,25 @@
+{
+  "messages": {
+    "Video Trim": "Video Trim",
+    "Video Rotate": "Video Rotate",
+    "Video Speed": "Video Speed",
+    "MP4 to MP3": "MP4 to MP3",
+    "MOV to MP4": "MOV to MP4",
+    "GIF to MP4": "GIF to MP4",
+    "Remove": "Remove",
+    "⬇ Download": "⬇ Download",
+    "Converting {index}/{total}: {name}": "Converting {index}/{total}: {name}",
+    "{done} of {total} converted.": "{done} of {total} converted.",
+    "{failed} failed. See results below.": "{failed} failed. See results below.",
+    "Conversion failed. Check the file or try another format.": "Conversion failed. Check the file or try another format.",
+    "No output file. Check that the source plays or try another format.": "No output file. Check that the source plays or try another format.",
+    "Empty output. Try a shorter clip or another format.": "Empty output. Try a shorter clip or another format.",
+    "Video engine unavailable. Check your connection and retry.": "Video engine unavailable. Check your connection and retry.",
+    "Video conversion is unavailable in this browser. Try opening this page in a recent desktop version of Chrome, Edge or Firefox.": "Video conversion is unavailable in this browser. Try opening this page in a recent desktop version of Chrome, Edge or Firefox.",
+    "⚠ {count} unsupported file(s) skipped": "⚠ {count} unsupported file(s) skipped",
+    "Unsupported output format: {format}": "Unsupported output format: {format}",
+    "Local conversion selected: {count} file(s), {size} total. Small files and same-container remuxes are usually fastest.": "Local conversion selected: {count} file(s), {size} total. Small files and same-container remuxes are usually fastest.",
+    "Large local job: {count} file(s), {size} total. Browser conversion may take several minutes and depends on your CPU and memory.": "Large local job: {count} file(s), {size} total. Browser conversion may take several minutes and depends on your CPU and memory.",
+    "Medium local job: {count} file(s), {size} total. Keep the resolution and FPS unchanged for the fastest result.": "Medium local job: {count} file(s), {size} total. Keep the resolution and FPS unchanged for the fastest result."
+  }
+}
