@@ -438,7 +438,7 @@
       <div class="tab-panel" id="tab-pdf">
         <div class="alert alert--info">
           <span class="alert__icon">ℹ</span>
-          <div>Upload multiple images to combine them into a single PDF. Each image becomes one page. Drag to reorder before converting.</div>
+          <div>Combine images into one PDF, with one page per image in list order.</div>
         </div>
 
         <div class="drop-zone" id="pdf-drop-zone" style="padding:36px 24px;">
@@ -500,7 +500,12 @@
 
     </div>
 
-    <!-- Info -->
+      <div class="btn-group" style="margin:16px 0;">
+        <a class="btn btn--ghost" href="webp-to-png">WebP to PNG</a>
+        <a class="btn btn--ghost" href="png-to-jpg">PNG to JPG</a>
+        <a class="btn btn--ghost" href="jpg-to-png">JPG to PNG</a>
+        <a class="btn btn--ghost" href="image-to-pdf">Image to PDF</a>
+      </div>
     </div>
     <div class="panel tool-reference">
       <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">How It Works</h2></div>
@@ -611,6 +616,6 @@
 <script src="../js/utils.js?v=nav3"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/conversion-metrics.js"></script>
-<script src="../js/modules/image.js?v=metrics-1"></script>
+<script src="../js/modules/image.js?v=formats1"></script>
 </body>
 </html>

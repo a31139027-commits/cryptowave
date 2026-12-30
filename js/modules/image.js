@@ -267,9 +267,16 @@ const ImageModule = (() => {
   /* ── UI Init ──────────────────────────────────────────── */
 
   function init() {
-    if (!document.getElementById('img-drop-zone')) return;
+    document.querySelectorAll('.drop-zone[role="button"]').forEach(zone => {
+      zone.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          zone.click();
+        }
+      });
+    });
     Utils.initTabs(document.querySelector('.tabs-container') || document.body);
-    initCompress();
+    if (document.getElementById('img-drop-zone')) initCompress();
     initConvert();
     initToPDF();
   }
@@ -408,6 +415,11 @@ const ImageModule = (() => {
 
   /* ── Convert UI ───────────────────────────────────────── */
 
+  function clearDownloads(results) {
+    results.querySelectorAll('a[download]').forEach(link => URL.revokeObjectURL(link.href));
+    results.replaceChildren();
+  }
+
   function initConvert() {
     const drop    = document.getElementById('conv-drop-zone');
     if (!drop) return;
@@ -440,9 +452,19 @@ const ImageModule = (() => {
     input.addEventListener('change', () => handleFiles(Array.from(input.files)));
 
     function handleFiles(files) {
-      const valid = files.filter(f => f.type.startsWith('image/'));
+      if (btn.dataset.busy) return;
+      input.value = '';
+      const valid = files.filter(f => f.type.startsWith('image/') && (input.accept === 'image/*' || input.accept === f.type));
+      if (valid.length !== files.length) {
+        Utils.showToast('Choose files in the indicated image format.');
+        return;
+      }
       if (!valid.length) { Utils.showToast('⚠ Please select image files'); return; }
+      clearDownloads(results);
       selectedFiles = valid;
+      const selection = createStatusLine(valid.map(file => file.name).join(', '));
+      selection.style.overflowWrap = 'anywhere';
+      results.appendChild(selection);
       btn.disabled = false;
       Utils.showToast(`✓ ${valid.length} image(s) selected`);
     }
@@ -450,7 +472,8 @@ const ImageModule = (() => {
     btn.addEventListener('click', async () => {
       if (!selectedFiles.length) return;
       Utils.setLoading(btn, true);
-      results.innerHTML = '';
+      btn.dataset.busy = 'true';
+      clearDownloads(results);
       const batchSize = getBatchSize(selectedFiles);
       const statusLine = createStatusLine(
         `Converting ${selectedFiles.length} image(s), ${Utils.formatBytes(batchSize)} total. Keep this tab open until downloads appear.`,
@@ -458,6 +481,7 @@ const ImageModule = (() => {
       );
       results.appendChild(statusLine);
 
+      let converted = 0;
       for (let i = 0; i < selectedFiles.length; i++) {
         const file = selectedFiles[i];
         const finish = window.startConversionMetrics?.('image_convert', file.size);
@@ -478,9 +502,10 @@ const ImageModule = (() => {
               <div class="convert-result__name">${Utils.sanitize(outName)}</div>
               <div class="convert-result__meta">${result.width}×${result.height}px · ${Utils.formatBytes(result.blob.size)} · ${outFmt.toUpperCase()}</div>
             </div>
-            <a href="${url}" download="${outName}" class="btn btn--success btn--sm">⬇ Download</a>
+            <a href="${url}" download class="btn btn--success btn--sm">⬇ Download</a>
           `;
-          item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
+          item.querySelector('a').download = outName;
+          converted++;
           results.appendChild(item);
           finish?.(item);
         } catch (err) {
@@ -488,13 +513,14 @@ const ImageModule = (() => {
           const item = document.createElement('div');
           item.className = 'convert-result fade-in';
           item.style.cssText = 'border-color:var(--red-border);background:var(--red-dim);';
-          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${err.message}</div></div>`;
+          item.innerHTML = `<span>✗</span><div class="convert-result__info"><div style="color:var(--red)">${Utils.sanitize(file.name)}</div><div class="convert-result__meta">${Utils.sanitize(err.message)}</div></div>`;
           results.appendChild(item);
         }
         await yieldToBrowser();
       }
-      statusLine.className = 'alert alert--success';
-      statusLine.textContent = `Done. ${selectedFiles.length} image(s) converted locally.`;
+      statusLine.className = converted === selectedFiles.length ? 'alert alert--success' : 'alert alert--warning';
+      statusLine.textContent = `${converted} of ${selectedFiles.length} images converted locally.`;
+      delete btn.dataset.busy;
       Utils.setLoading(btn, false);
     });
   }
@@ -524,8 +550,15 @@ const ImageModule = (() => {
     input.addEventListener('change', () => handleFiles(Array.from(input.files)));
 
     function handleFiles(files) {
-      const valid = files.filter(f => f.type.startsWith('image/'));
+      if (btn.dataset.busy) return;
+      input.value = '';
+      const valid = files.filter(f => f.type.startsWith('image/') && (input.accept === 'image/*' || input.accept === f.type));
+      if (valid.length !== files.length) {
+        Utils.showToast('Choose files in the indicated image format.');
+        return;
+      }
       if (!valid.length) { Utils.showToast('⚠ Please select image files'); return; }
+      clearDownloads(results);
       selectedFiles = [...selectedFiles, ...valid];
       renderList();
       btn.disabled = false;
@@ -550,6 +583,8 @@ const ImageModule = (() => {
       fileList.querySelectorAll('.file-item__remove').forEach(b => {
         b.addEventListener('click', e => {
           e.stopPropagation();
+          if (btn.dataset.busy) return;
+          clearDownloads(results);
           selectedFiles.splice(parseInt(b.dataset.idx), 1);
           renderList();
           btn.disabled = selectedFiles.length === 0;
@@ -560,7 +595,8 @@ const ImageModule = (() => {
     btn.addEventListener('click', async () => {
       if (!selectedFiles.length) return;
       Utils.setLoading(btn, true);
-      results.innerHTML = '';
+      btn.dataset.busy = 'true';
+      clearDownloads(results);
       try {
         const blob = await imagesToPDF(selectedFiles, {
           pageSize:    pageSize?.value || 'a4',
@@ -579,11 +615,11 @@ const ImageModule = (() => {
           </div>
           <a href="${url}" download="${name}" class="btn btn--success btn--sm">⬇ Download PDF</a>
         `;
-        item.querySelector('a').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 10000));
         results.appendChild(item);
       } catch (err) {
         Utils.showToast(`✗ ${err.message}`);
       }
+      delete btn.dataset.busy;
       Utils.setLoading(btn, false);
     });
   }

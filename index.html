@@ -165,7 +165,7 @@
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
           <a href="pages/image">🗜️ Compress</a>
           <a href="pages/image#convert">⇄ Convert Format</a>
-          <a href="pages/image#pdf">📄 Image to PDF</a>
+          <a href="pages/image-to-pdf">📄 Image to PDF</a>
           <a href="pages/image-webp">🌐 Image to WebP</a>
         </div></div>
       </li>
@@ -176,7 +176,7 @@
           <a href="pages/pdf-merge">📎 PDF Merger</a>
           <a href="pages/pdf-split">✂️ PDF Splitter</a>
           <a href="pages/pdf-images">🖼️ PDF to Images</a>
-          <a href="pages/image#pdf">📄 Image to PDF</a>
+          <a href="pages/image-to-pdf">📄 Image to PDF</a>
         </div></div>
       </li>
       <li class="dropdown">
@@ -630,6 +630,33 @@
           <span class="tool-card__arrow">→</span>
         </div>
       </a>
+      <a href="pages/webp-to-png" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">WebP to PNG</div>
+        <p class="tool-card__desc">Convert WebP images to PNG for editors that need PNG files. Keep transparent backgrounds and the original pixel dimensions.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/png-to-jpg" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">PNG to JPG</div>
+        <p class="tool-card__desc">Convert PNG files to JPG with adjustable quality. Transparent areas become white, and each image keeps its original dimensions.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/jpg-to-png" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">JPG to PNG</div>
+        <p class="tool-card__desc">Convert JPG and JPEG photos to PNG in batches. Save a separate PNG for each photo without resizing or another lossy JPEG encoding.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
       <a href="pages/image-webp" class="tool-card">
         <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#image-webp"></use></svg></div>
         <div class="tool-card__name">Image to WebP</div>
@@ -667,6 +694,24 @@
           <span class="tool-card__arrow">→</span>
         </div>
       </a>
+      <a href="pages/pdf-to-jpg" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="tool-card__name">PDF to JPG</div>
+        <p class="tool-card__desc">Turn PDF pages into JPG photos for email or sharing. Choose a resolution, then download one page or a ZIP of all pages.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">ZIP download</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/pdf-to-png" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="tool-card__name">PDF to PNG</div>
+        <p class="tool-card__desc">Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">ZIP download</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
       <a href="pages/pdf-images" class="tool-card">
         <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-images"></use></svg></div>
         <div class="tool-card__name">PDF to Images</div>
@@ -677,7 +722,7 @@
           <span class="tool-card__arrow">&rarr;</span>
         </div>
       </a>
-      <a href="pages/image#pdf" class="tool-card">
+      <a href="pages/image-to-pdf" class="tool-card">
         <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf"></use></svg></div>
         <div class="tool-card__name">Image to PDF</div>
         <p class="tool-card__desc">Combine multiple images into a single PDF document. Choose page size, orientation, and margin. Each image becomes one page.</p>

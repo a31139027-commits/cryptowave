@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="../js/analytics-loader.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to PNG Converter Online | CryptoWave</title>
+  <meta name="description" content="Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cryptowaveapp.com/pages/pdf-to-png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://cryptowaveapp.com/pages/pdf-to-png" />
+  <meta property="og:title"       content="PDF to PNG Converter Online | CryptoWave" />
+  <meta property="og:description" content="Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive." />
+  <meta property="og:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <meta property="og:site_name"   content="CryptoWave" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="PDF to PNG Converter Online | CryptoWave" />
+  <meta name="twitter:description" content="Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive." />
+  <meta name="twitter:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <style>
+    .pi-info-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+    .pi-info-item__label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 2px; }
+    .pi-info-item__value { font-family: var(--font-head); font-weight: 700; font-size: 1rem; color: var(--accent); }
+    .pi-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 480px) { .pi-opts { grid-template-columns: 1fr; } }
+    .pi-btn-row { display: flex; gap: 12px; margin-top: 4px; }
+    .pi-btn-row .btn { flex: 1; }
+    .pi-status { margin-top: 14px; font-size: 0.875rem; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-muted); }
+    .pi-status--working { color: var(--accent); border-color: rgba(var(--accent-rgb),.4); background: rgba(var(--accent-rgb),.06); }
+    .pi-status--done    { color: #22c55e; border-color: rgba(34,197,94,.4); background: rgba(34,197,94,.06); }
+    .pi-status--error   { color: #ef4444; border-color: rgba(239,68,68,.4); background: rgba(239,68,68,.06); }
+    .progress-wrap { height: 4px; background: var(--border); border-radius: 2px; margin-top: 10px; overflow: hidden; display: none; }
+    .progress-bar  { height: 100%; background: var(--accent); border-radius: 2px; width: 0%; transition: width .3s; }
+    .pi-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 20px; }
+    .pi-card { background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .pi-thumb { width: 100%; border-radius: 6px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .pi-card__label { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-head); font-weight: 600; }
+    .pi-card .btn { width: 100%; font-size: 0.8rem; padding: 6px 10px; }
+  </style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to PNG",
+  "url": "https://cryptowaveapp.com/pages/pdf-to-png",
+  "description": "Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="../og-image2-removebg-preview.png" alt="" /></div>
+      CryptoWave
+    </a>
+    <ul class="navbar__nav">
+      <li><a href="../">🏠 Home</a></li>
+
+      <li class="dropdown">
+        <a href="aes">🔐 Crypto <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="aes">🔒 AES Encryption</a>
+          <a href="rsa">🗝️ RSA Encryption</a>
+          <div class="dropdown__divider"></div>
+          <a href="des">🔓 DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
+          <a href="tripledes">🔐 Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="sha256"># Hash <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="sha256">🔏 SHA / MD5</a>
+          <a href="hash#tab-hmac">🛡️ HMAC</a>
+          <a href="bcrypt">🔑 Bcrypt</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="encoding">⇄ Encoding <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="encoding">64 Base64</a>
+          <a href="encoding#tab-hex">0x Hex</a>
+          <a href="encoding#tab-url">% URL Encode</a>
+          <a href="encoding#tab-html-ent">&lt;&gt; HTML Entities</a>
+          <a href="encoding#tab-jwt">JWT Decoder</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="audio">🎵 Media <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
+          <div class="dropdown__col">
+            <div class="dropdown__col-head">🎵 Audio</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="audio">🎵 Audio Converter</a>
+            <a href="audio-cut">✂️ Audio Cutter</a>
+            <a href="audio-merge">🔗 Audio Merger</a>
+            <a href="audio-volume">🔊 Audio Volume</a>
+            <a href="audio-reverse">🔄 Audio Reverse</a>
+            <a href="audio-pitch">🎼 Audio Pitch</a>
+            <a href="mp4-to-mp3">🎵 MP4 to MP3</a>
+          </div>
+          <div class="dropdown__col">
+            <div class="dropdown__col-head">🎬 Video</div>
+            <div class="dropdown__col-divider"></div>
+            <a href="video">🎬 Video Converter</a>
+            <a href="video-trim">✂️ Video Trimmer</a>
+            <a href="video-merge">🔗 Video Merger</a>
+            <a href="video-rotate">🔄 Video Rotate/Flip</a>
+            <a href="video-speed">⏩ Video Speed</a>
+            <a href="video-loop">🔁 Video Loop</a>
+            <a href="video-volume">🔊 Video Volume</a>
+            <a href="video-crop">✂️ Video Crop</a>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="image">🖼️ Image <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="image">🗜️ Compress</a>
+          <a href="image#convert">⇄ Convert Format</a>
+          <a href="image-to-pdf">📄 Image to PDF</a>
+          <a href="image-webp">🌐 Image to WebP</a>
+        </div></div>
+      </li>
+
+      <li class="dropdown">
+        <a href="pdf-merge" class="active">📄 PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="pdf-merge">📎 PDF Merger</a>
+          <a href="pdf-split">✂️ PDF Splitter</a>
+          <a href="pdf-to-png" class="active"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf-images"></use></svg> PDF to PNG</a>
+          <a href="pdf-images">🖼️ PDF to Images</a>
+          <a href="image-to-pdf">📄 Image to PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
+        <a href="password">🔧 Tools <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="password">🔑 Password Generator</a>
+          <a href="qrcode">⬛ QR Code</a>
+          <div class="dropdown__divider"></div>
+          <a href="date-diff">📅 Date Difference</a>
+          <a href="age">🎂 Age Calculator</a>
+          <div class="dropdown__divider"></div>
+          <a href="tts">🔊 Text to Speech</a>
+          <a href="word-count">📝 Word Counter</a>
+          <a href="base-convert">🔢 Base Converter</a>
+          <a href="color-convert">🎨 Color Converter</a>
+        </div></div>
+      </li>
+    </ul>
+    <button class="theme-toggle" onclick="cwToggle()" aria-label="Toggle theme">
+      <span class="theme-toggle__icon">☀️</span>
+      <span class="theme-toggle__label">Light</span>
+    </button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <div class="container tool-layout">
+
+    <div class="tool-header">
+      <a href="../" class="tool-header__back">← Back to all tools</a>
+      <h1 class="tool-header__title"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf-images"></use></svg> <span>PDF to PNG</span></h1>
+      <p class="tool-header__sub">Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive.</p>
+    </div>
+    <div class="tool-controls">
+    <div class="panel">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#file"></use></svg></div>
+        <div class="panel__head-title">Choose PDF</div>
+      </div>
+      <div class="drop-zone" role="button" tabindex="0" id="pi-drop-zone">
+        <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="drop-zone__title">Drop PDF file here</div>
+        <div class="drop-zone__sub">or tap / click to browse</div>
+        <input type="file" id="pi-file-input" accept="application/pdf" style="display:none;" />
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="panel hidden" id="pi-controls" style="margin-top:16px;">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#settings"></use></svg></div>
+        <div class="panel__head-title">Conversion Settings</div>
+      </div>
+
+      <div class="pi-info-row">
+        <div class="pi-info-item">
+          <div class="pi-info-item__label">File</div>
+          <div class="pi-info-item__value" id="pi-filename">—</div>
+        </div>
+        <div class="pi-info-item">
+          <div class="pi-info-item__label">Pages</div>
+          <div class="pi-info-item__value" id="pi-page-count">—</div>
+        </div>
+      </div>
+
+      <div class="pi-opts">
+        <div>
+          <label class="form-label" for="pi-format">Image format</label>
+          <select id="pi-format" class="input" disabled><option value="image/png">PNG</option></select>
+        </div>
+        <div>
+          <label class="form-label" for="pi-scale">Resolution</label>
+          <select id="pi-scale" class="input">
+            <option value="1">1× — Screen (72 dpi)</option>
+            <option value="1.5" selected>1.5× — Medium</option>
+            <option value="2">2× — High (144 dpi)</option>
+            <option value="3">3× — Very High (216 dpi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pi-btn-row">
+        <button class="btn btn--primary btn--lg" id="pi-render-btn">Convert to PNG</button>
+        <button class="btn btn--ghost" id="pi-dl-all-btn" disabled>⬇ Download All ZIP</button>
+      </div>
+
+      <div class="progress-wrap" id="pi-progress">
+        <div class="progress-bar" id="pi-progress-bar"></div>
+      </div>
+      <div class="pi-status" id="pi-status">Ready.</div>
+
+      <div class="pi-gallery" id="pi-gallery"></div>
+    </div>
+    </div>
+    <section class="panel tool-reference">
+      <div class="panel__head">
+        <h2 class="panel__head-title">PDF to PNG questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-item__q">Does PNG keep the text selectable?</div>
+          <div class="faq-item__a">No. Each page becomes a bitmap. Keep the original PDF for searchable text, links and vector graphics.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-item__q">How large will the PNG be?</div>
+          <div class="faq-item__a">At 2x, a 612 by 792 point page becomes 1224 by 1584 pixels. Doubling the scale quadruples the pixel count.</div>
+        </div>
+      </div>
+      <div class="btn-group" style="margin-top:20px;">
+        <a class="btn btn--ghost" href="pdf-to-jpg">PDF to JPG</a>
+        <a class="btn btn--ghost" href="image-to-pdf">Image to PDF</a>
+        <a class="btn btn--ghost" href="pdf-images">PDF to Images</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Free, private developer tools</div>
+    </div>
+    <nav class="footer__links">
+      <a href="../">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/terms">Terms</a>
+      <a href="../privacy">Privacy</a>
+      <a href="aes">AES</a>
+      <a href="rsa">RSA</a>
+      <a href="sha256">Hash</a>
+      <a href="encoding">Encoding</a>
+      <a href="audio">Audio</a>
+      <a href="video">Video</a>
+      <a href="image">Image</a>
+      <a href="password">Password</a>
+      <a href="qrcode">QR Code</a>
+      <a href="date-diff">Date Diff</a>
+      <a href="age">Age Calc</a>
+      <a href="pdf-merge">PDF Merge</a>
+      <a href="word-count">Word Count</a>
+      <a href="color-convert">Color Conv</a>
+    </nav>
+    <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
+  </div>
+</footer>
+
+<script src="../js/utils.js?v=nav3"></script>
+<script src="../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+<script src="../js/modules/pdf-images.js?v=formats1"></script>
+</body>
+</html>
