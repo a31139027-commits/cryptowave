@@ -17,6 +17,7 @@ for (const line of fs.readFileSync('_redirects', 'utf8').trim().split(/\r?\n/)) 
 }
 const sprite = fs.readFileSync('css/fluent.svg', 'utf8');
 const errors = new Set();
+const trackedButtons = new Set();
 async function run(browser) {
   const page = await browser.newPage({ hasTouch: true, isMobile: true });
   page.setDefaultTimeout(4000);
@@ -64,6 +65,8 @@ async function run(browser) {
         }
       }
       const state = await page.evaluate(() => ({
+        buttons: [...document.querySelectorAll('button[id]:is(.btn--primary,.btn--ghost):not(.btn--sm,.btn--icon)')]
+          .map(button => button.dataset.countId || button.id),
         footer: [...document.querySelectorAll('footer a')].map(a => a.getAttribute('href')),
         canonical: document.querySelector('link[rel="canonical"]')?.href,
         metadata: Boolean(document.title && document.querySelector('meta[name="description"]')?.content),
@@ -77,6 +80,7 @@ async function run(browser) {
         styles: [...document.styleSheets].some(sheet => sheet.href?.includes('/css/styles.css')),
       }));
       const key = width + ' ' + route;
+      state.buttons.forEach(id => trackedButtons.add(id));
       const footer = ['/about', '/contact', '/privacy', '/terms'];
       if (route !== '/') footer.unshift('/');
       assert.deepEqual(state.footer, footer, key + ': footer links');
@@ -96,6 +100,8 @@ async function run(browser) {
     console.log(routes.size + ' pages at ' + width + 'px');
   }
   assert.deepEqual([...errors], []);
+  assert.deepEqual([...trackedButtons].sort(), require('../worker/src/button-ids.json'),
+    'Review the Worker allowlist when tracked buttons change');
   await page.setViewportSize({ width: 375, height: 750 });
   await page.goto(origin);
   await page.locator('.hamburger').tap();

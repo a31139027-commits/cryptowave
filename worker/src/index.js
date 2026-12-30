@@ -6,6 +6,9 @@
  *   POST /increment   → increment a button's count (total + daily)
  */
 
+import buttonIds from './button-ids.json' with { type: 'json' };
+
+const allowedButtons = new Set(buttonIds);
 const ALLOWED_ORIGIN = 'https://cryptowaveapp.com';
 
 const CORS = {
@@ -55,8 +58,8 @@ export default {
       let body;
       try { body = await request.json(); } catch { return new Response('Bad Request', { status: 400, headers: CORS }); }
 
-      const { button_id } = body;
-      if (!button_id || typeof button_id !== 'string' || button_id.length > 100) {
+      const button_id = body?.button_id;
+      if (!allowedButtons.has(button_id)) {
         return new Response('Bad Request', { status: 400, headers: CORS });
       }
 
