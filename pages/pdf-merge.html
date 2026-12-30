@@ -87,6 +87,11 @@
         },
         {
           "@type": "Question",
+          "name": "Can I merge encrypted PDFs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. If a PDF asks for a password to open, unlock it first and save an unencrypted copy. A PDF that opens without a password can still restrict editing or merging. This tool does not bypass those restrictions. If you have permission to merge it, ask the owner for an unrestricted copy." }
+        },
+        {
+          "@type": "Question",
           "name": "Is my PDF data safe when using this tool?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. All processing happens entirely inside your browser using the pdf-lib JavaScript library. Your files are never uploaded to any server, so your data remains completely private." }
         },
@@ -240,7 +245,7 @@
       <div class="drop-zone" id="pdf-drop-zone">
         <div class="drop-zone__icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf-merge"></use></svg></div>
         <div class="drop-zone__title">Drop PDF files here</div>
-        <div class="drop-zone__sub">or tap / click to browse — you can add multiple files</div>
+        <div class="drop-zone__sub">Choose two or more unencrypted PDFs with permission to merge.</div>
         <input type="file" id="pdf-file-input" accept="application/pdf" multiple style="display:none;" />
       </div>
     </div>
@@ -256,6 +261,7 @@
         <p class="placeholder-msg">No PDF files added yet. Drop files above or tap / click to browse.</p>
       </div>
 
+      <div id="pdf-merge-error" class="alert alert--warning hidden" role="alert" style="overflow-wrap:anywhere;"></div>
       <div class="merge-actions">
         <button class="btn btn--primary btn--lg" id="pdf-merge-btn" disabled>Merge & Download PDF</button>
         <button class="btn btn--ghost" id="pdf-clear-btn" style="max-width:120px;">🗑 Clear</button>
@@ -343,7 +349,7 @@
 
         <details class="faq-item">
           <summary class="faq-item__q">Can I merge encrypted PDFs?</summary>
-          <div class="faq-item__a">Yes. Encryption is handled during the merge process. If a PDF has owner-level restrictions, those are ignored so pages can be merged freely into a new document.</div>
+          <div class="faq-item__a">No. If a PDF asks for a password to open, unlock it first and save an unencrypted copy. A PDF that opens without a password can still restrict editing or merging. This tool does not bypass those restrictions. If you have permission to merge it, ask the owner for an unrestricted copy.</div>
         </details>
 
         <details class="faq-item">
@@ -405,6 +411,6 @@
 
 <script src="../js/utils.js?v=usage3"></script>
 <script src="../js/theme.js"></script>
-<script src="../js/modules/pdf-merge.js?v=pdf-lib-lazy-20260629"></script>
+<script src="../js/modules/pdf-merge.js?v=protected1"></script>
 </body>
 </html>

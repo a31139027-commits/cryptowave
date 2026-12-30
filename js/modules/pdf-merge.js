@@ -44,6 +44,7 @@
   }
 
   function renderList() {
+    document.getElementById('pdf-merge-error').classList.add('hidden');
     const listEl  = document.getElementById('pdf-file-list');
     const mergeBtn = document.getElementById('pdf-merge-btn');
     const counter  = document.getElementById('pdf-file-count');
@@ -80,6 +81,10 @@
     if (files.length < 2) return;
 
     const mergeBtn = document.getElementById('pdf-merge-btn');
+    const error = document.getElementById('pdf-merge-error');
+    const controls = mergeBtn.closest('.tool-controls');
+    error.classList.add('hidden');
+    controls.inert = true;
     mergeBtn.disabled = true;
     mergeBtn.textContent = '⏳ Merging…';
 
@@ -90,7 +95,16 @@
 
       for (const item of files) {
         const buf = await item.file.arrayBuffer();
-        const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
+        let doc;
+        try {
+          doc = await PDFDocument.load(buf);
+        } catch (err) {
+          // The bundled pdf-lib build can return a plain Error for encrypted input.
+          if (!/input document .* is encrypted/i.test(err.message)) throw err;
+          error.textContent = item.file.name + ' is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.';
+          error.classList.remove('hidden');
+          return;
+        }
         const pages = await merged.copyPages(doc, doc.getPageIndices());
         pages.forEach(p => merged.addPage(p));
       }
@@ -111,6 +125,7 @@
       Utils.showToast('❌ Error: ' + err.message);
       console.error(err);
     } finally {
+      controls.inert = false;
       mergeBtn.disabled = files.length < 2;
       mergeBtn.textContent = 'Merge & Download PDF';
     }
