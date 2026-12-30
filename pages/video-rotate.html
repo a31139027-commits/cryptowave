@@ -69,14 +69,35 @@
       "description": "Rotate video 90°, 180° or flip horizontally/vertically online for free. Powered by FFmpeg.wasm — no upload to server.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Rotate 90° clockwise / counter-clockwise", "Rotate 180°", "Flip horizontal / vertical", "Combine rotation and flip", "Download as MP4", "100% client-side FFmpeg.wasm"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Rotate 90° clockwise / counter-clockwise",
+        "Rotate 180°",
+        "Flip horizontal / vertical",
+        "Combine rotation and flip",
+        "Download as MP4",
+        "100% client-side FFmpeg.wasm"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Video Rotate & Flip", "item": "https://cryptowaveapp.com/pages/video-rotate" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video Rotate & Flip",
+          "item": "https://cryptowaveapp.com/pages/video-rotate"
+        }
       ]
     },
     {
@@ -84,18 +105,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can I rotate a video without re-encoding?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Rotation requires re-encoding the video frames, so this tool re-encodes to H.264 MP4. This ensures the rotation is physically applied to every frame and plays correctly in all players." }
+          "name": "Are my videos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All rotating is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server."
+          }
         },
         {
           "@type": "Question",
-          "name": "What video formats are supported?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can upload MP4, MKV, MOV, AVI, WebM and most common video formats. The output is always MP4." }
+          "name": "Will rotating reduce video quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The video is re-encoded using H.264, which preserves the visual quality of your content. The output will look virtually identical to the original at the rotated angle."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my video uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All processing is done inside your browser using FFmpeg.wasm. Your files never leave your device." }
+          "name": "Can I flip the video horizontally?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In addition to 90°, 180°, and 270° rotation options, you can apply a horizontal flip to mirror the video along its vertical axis."
+          }
         }
       ]
     },
@@ -104,10 +134,30 @@
       "name": "How to Rotate or Flip a Video Online",
       "description": "Rotate or flip a video in your browser, preview the result, and download an MP4 without uploading the file.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload a video", "text": "Choose an MP4, MKV, MOV, WebM, or other supported video file from your device." },
-        { "@type": "HowToStep", "position": 2, "name": "Pick a transform", "text": "Select rotate 90 degrees, rotate 180 degrees, flip horizontal, flip vertical, or a combined option." },
-        { "@type": "HowToStep", "position": 3, "name": "Apply the change", "text": "Start the conversion so FFmpeg.wasm applies the selected rotation or flip locally in your browser." },
-        { "@type": "HowToStep", "position": 4, "name": "Download the MP4", "text": "Save the rotated or flipped MP4 after browser-side processing completes." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Upload a video",
+          "text": "Choose an MP4, MKV, MOV, WebM, or other supported video file from your device."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick a transform",
+          "text": "Select rotate 90 degrees, rotate 180 degrees, flip horizontal, flip vertical, or a combined option."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Apply the change",
+          "text": "Start the conversion so FFmpeg.wasm applies the selected rotation or flip locally in your browser."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Download the MP4",
+          "text": "Save the rotated or flipped MP4 after browser-side processing completes."
+        }
       ]
     }
   ]
@@ -456,7 +506,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/video-editor.js?v=5db2c14bbfd7"></script>
 <script src="../js/modules/video-rotate.js?v=872663282411"></script>

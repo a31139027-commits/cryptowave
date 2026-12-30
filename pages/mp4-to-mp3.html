@@ -46,14 +46,37 @@
       "description": "Free online MP4 to MP3 converter. Extract audio from MP4, MKV, MOV, AVI, WebM. No file upload required — runs entirely in the browser with FFmpeg.wasm.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["MP4 to MP3", "MKV to MP3", "MOV to MP3", "AVI to MP3", "WebM to MP3", "No file upload", "Adjustable bitrate", "Browser-based"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "MP4 to MP3",
+        "MKV to MP3",
+        "MOV to MP3",
+        "AVI to MP3",
+        "WebM to MP3",
+        "No file upload",
+        "Adjustable bitrate",
+        "Browser-based"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "MP4 to MP3", "item": "https://cryptowaveapp.com/pages/mp4-to-mp3" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MP4 to MP3",
+          "item": "https://cryptowaveapp.com/pages/mp4-to-mp3"
+        }
       ]
     },
     {
@@ -61,35 +84,83 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is my MP4 file uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. This converter runs entirely inside your browser using FFmpeg.wasm. Your video files never leave your device — no upload, no server, complete privacy." }
+          "name": "Is my MP4 uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs inside your browser using FFmpeg.wasm. Your files never leave your device — no upload, complete privacy."
+          }
         },
         {
           "@type": "Question",
-          "name": "What video formats can be converted to MP3?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can convert MP4, MKV, MOV, AVI, WebM, FLV, 3GP, WMV, M4V, and TS files to MP3." }
+          "name": "What video formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MP4, MKV, MOV, AVI, WebM, FLV, 3GP, WMV, M4V, and TS files can all be converted to MP3."
+          }
         },
         {
           "@type": "Question",
-          "name": "What MP3 bitrate should I choose?",
-          "acceptedAnswer": { "@type": "Answer", "text": "128 kbps is good for speech and podcasts. 192 kbps is the standard for music. 320 kbps gives the highest quality but larger file size." }
+          "name": "What bitrate should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "192 kbps is the recommended standard for music. 128 kbps is good for speech/podcasts. 320 kbps gives the highest quality but larger file size."
+          }
         },
         {
           "@type": "Question",
           "name": "Is there a file size limit?",
-          "acceptedAnswer": { "@type": "Answer", "text": "There is no server-side limit because processing happens in your browser. Very large files (over 2 GB) may be limited by available RAM on your device." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No server-side limit. Processing happens locally in your browser. Very large files (2 GB+) may be limited by your device's available RAM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does conversion take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Processing time depends on your device's CPU speed and the file size. A typical 4-minute music video at 192 kbps takes 10–30 seconds on a modern laptop. The first load takes longer as FFmpeg.wasm needs to initialize."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert YouTube videos to MP3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool converts video files you already have on your device — it does not download from YouTube or other streaming services. For local MP4 files you own, the conversion is instant and private."
+          }
         }
       ]
-    }
-    ,{
+    },
+    {
       "@type": "HowTo",
       "name": "How to Convert MP4 to MP3 Online Free",
       "description": "Step-by-step guide to extract audio from MP4 video files in your browser without uploading.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Select your video", "text": "Click Choose File or drag and drop an MP4, MKV, MOV, or other video file onto the drop zone." },
-        { "@type": "HowToStep", "position": 2, "name": "Choose bitrate", "text": "Select an MP3 bitrate: 128 kbps for speech, 192 kbps for music, 320 kbps for highest quality." },
-        { "@type": "HowToStep", "position": 3, "name": "Convert", "text": "Click Convert to MP3. FFmpeg.wasm processes the file locally in your browser — no upload needed." },
-        { "@type": "HowToStep", "position": 4, "name": "Download MP3", "text": "When conversion is complete, click Download to save the MP3 file to your device." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select your video",
+          "text": "Click Choose File or drag and drop an MP4, MKV, MOV, or other video file onto the drop zone."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose bitrate",
+          "text": "Select an MP3 bitrate: 128 kbps for speech, 192 kbps for music, 320 kbps for highest quality."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Convert",
+          "text": "Click Convert to MP3. FFmpeg.wasm processes the file locally in your browser — no upload needed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Download MP3",
+          "text": "When conversion is complete, click Download to save the MP3 file to your device."
+        }
       ]
     }
   ]
@@ -377,7 +448,7 @@
     <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
   </div>
 </footer>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/mp4-to-mp3.js?v=3725ab29682e"></script>
 </body>

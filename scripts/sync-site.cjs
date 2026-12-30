@@ -56,6 +56,48 @@ function toolMenu(slug) {
 
 const directory = [];
 const redirects = [];
+const names = new Map();
+const origin = 'https://cryptowaveapp.com';
+const jsonLD = /<script type="application\/ld\+json">([^]*?)<\/script>/;
+const serialize = data => JSON.stringify(data, null, 2).replaceAll('<', '\\u003c');
+function plain(html) {
+  return html.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&').replaceAll('&#39;', "'")
+    .replaceAll('&quot;', '"').replace(/\s+/g, ' ').trim();
+}
+
+// Only expandable FAQ entries are questions. HowTo steps share the same text classes.
+function toolSchema(html, route) {
+  const schema = JSON.parse(block(route, html, jsonLD).match(jsonLD)[1]);
+  const graph = schema['@graph'] || [];
+  const app = graph.find(node => node['@type'] === 'WebApplication') || schema;
+  if (app['@type'] !== 'WebApplication') throw Error('Missing application: ' + route);
+  if (!schema['@graph']) {
+    const application = { ...app };
+    delete application['@context'];
+    graph.push(application);
+  }
+  const questions = [...html.matchAll(/<details class="faq-item">([^]*?)<\/details>/g)].map(([, item]) => ({
+    '@type': 'Question',
+    name: plain(block(route, item, /<summary class="faq-item__q">[^]*?<\/summary>/)),
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: plain(block(route, item, /<div class="faq-item__a">[^]*?<\/div>/)),
+    },
+  }));
+  if (!questions.length) throw Error('Missing visible FAQ: ' + route);
+  if (!graph.some(node => node['@type'] === 'BreadcrumbList')) {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+      { '@type': 'ListItem', position: 2, name: app.name, item: origin + route },
+    ] });
+  }
+  const faq = graph.find(node => node['@type'] === 'FAQPage');
+  if (faq) faq.mainEntity = questions;
+  else graph.push({ '@type': 'FAQPage', mainEntity: questions });
+  const data = schema['@graph'] ? schema : { '@context': schema['@context'], '@graph': graph };
+  return html.replace(jsonLD, () => '<script type="application/ld+json">\n' + serialize(data) + '\n</script>');
+}
+
 for (const file of [...files, '404.html']) {
   let html = read(file);
   const tool = file.startsWith('pages/');
@@ -70,6 +112,8 @@ for (const file of [...files, '404.html']) {
     const title = block(file, html, /<h1\b[^>]*>[^]*?<\/h1>/)
       .replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' ');
     directory.push('- [' + title + '](https://cryptowaveapp.com' + route + ')');
+    names.set(route, plain(title));
+    html = toolSchema(html, route);
   }
   const error = file === '404.html';
   const index = file === 'index.html';
@@ -89,6 +133,20 @@ for (const file of [...files, '404.html']) {
     .replace(/\b(src|href)="(\.\.\/|\/?)((?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[^"]*)?"/g, version);
   pending.set(file, html);
 }
+const indexPage = pending.get('index.html');
+const cards = new Set([...indexPage.matchAll(/href="(pages\/[\w-]+)(?:#[^"]*)?" class="tool-card"/g)]
+  .map(([, href]) => '/' + href));
+if (cards.size !== names.size || [...cards].some(route => !names.has(route))) {
+  throw Error('Homepage cards and tool routes differ');
+}
+pending.set('index.html', indexPage.replace(jsonLD, (_, source) => {
+  const schema = JSON.parse(source);
+  const list = schema['@graph'].find(entry => entry['@type'] === 'ItemList');
+  list.itemListElement = [...cards].map((route, i) => ({
+    '@type': 'ListItem', position: i + 1, name: names.get(route), url: origin + route,
+  }));
+  return '<script type="application/ld+json">\n' + serialize(schema) + '\n</script>';
+}));
 pending.set('_redirects', redirects.join('\n') + '\n');
 const docs = read('README.md');
 const list = block('README.md', docs, /<!-- tools:start -->[^]*?<!-- tools:end -->/);

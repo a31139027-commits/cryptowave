@@ -48,14 +48,36 @@
       "description": "Free DES encryption and decryption tool online. Supports CBC, ECB, CFB, OFB modes. Compatible with legacy systems. Base64 and HEX output. Client-side processing.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["DES-CBC", "DES-ECB", "DES-CFB", "DES-OFB", "Base64 output", "HEX output", "Legacy system compatibility"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "DES-CBC",
+        "DES-ECB",
+        "DES-CFB",
+        "DES-OFB",
+        "Base64 output",
+        "HEX output",
+        "Legacy system compatibility"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "DES Encryption / Decryption", "item": "https://cryptowaveapp.com/pages/des" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DES Encryption / Decryption",
+          "item": "https://cryptowaveapp.com/pages/des"
+        }
       ]
     },
     {
@@ -63,13 +85,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is DES encryption still secure?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. DES uses a 56-bit key and was publicly broken in under 24 hours in 1999 using specialized hardware. It was officially withdrawn as a standard in 2005 and replaced by AES. This tool provides DES only for compatibility with legacy systems." }
+          "name": "Is DES still secure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DES uses a 56-bit key which is far too short by modern standards and has been broken. It is officially deprecated and should not be used for any security-sensitive purpose. Use AES-256 instead."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is DES (Data Encryption Standard)?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Data Encryption Standard (DES) was published by NIST in 1977 and was widely used until the late 1990s. It uses a 56-bit key and operates on 64-bit data blocks. It has been replaced by AES for all secure applications." }
+          "name": "Why is DES included if it is broken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DES is provided for legacy compatibility only — for example, decrypting old data or working with legacy systems that still require DES. It should never be used for new encryption tasks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What modes are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supported modes include CBC (Cipher Block Chaining), ECB (Electronic Codebook), CFB (Cipher Feedback), and OFB (Output Feedback). CBC is the most commonly used mode for DES legacy systems."
+          }
         }
       ]
     }
@@ -374,7 +410,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/des.js?v=0dfe22cb6262"></script>
 </body>

@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>JPG to WebP Converter Online | CryptoWave</title>
+  <title>JPG to WebP Converter for Photos (No Upload) | CryptoWave</title>
   <meta name="description" content="Convert JPG and JPEG photos to WebP with adjustable quality. Compare file sizes before replacing the photos on your site." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/jpg-to-webp" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/jpg-to-webp" />
-  <meta property="og:title"       content="JPG to WebP Converter Online | CryptoWave" />
+  <meta property="og:title"       content="JPG to WebP Converter for Photos (No Upload) | CryptoWave" />
   <meta property="og:description" content="Convert JPG and JPEG photos to WebP with adjustable quality. Compare file sizes before replacing the photos on your site." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="JPG to WebP Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="JPG to WebP Converter for Photos (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Convert JPG and JPEG photos to WebP with adjustable quality. Compare file sizes before replacing the photos on your site." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,20 +61,72 @@
       min-width: 44px; text-align: center;
     }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "JPG to WebP",
-  "url": "https://cryptowaveapp.com/pages/jpg-to-webp",
-  "description": "Convert JPG and JPEG photos to WebP with adjustable quality. Compare file sizes before replacing the photos on your site.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "JPG to WebP",
+      "url": "https://cryptowaveapp.com/pages/jpg-to-webp",
+      "description": "Convert JPG and JPEG photos to WebP with adjustable quality. Compare file sizes before replacing the photos on your site.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JPG to WebP",
+          "item": "https://cryptowaveapp.com/pages/jpg-to-webp"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I pick the quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start near 85% and inspect edges and gradients at full size. Higher quality can increase the file size."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does WebP always save space?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A highly compressed JPG can be smaller. Compare the original with the downloaded file before publishing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I compare WebP exports for a product listing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Test one photo before converting the whole catalog. Compare stitching, hair and printed labels at the size shoppers will see. If the WebP is larger or the store rejects it, publish the original JPG instead."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -259,10 +311,16 @@
           <summary class="faq-item__q">Does WebP always save space?</summary>
           <div class="faq-item__a">No. A highly compressed JPG can be smaller. Compare the original with the downloaded file before publishing.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How do I compare WebP exports for a product listing?</summary>
+          <div class="faq-item__a">Test one photo before converting the whole catalog. Compare stitching, hair and printed labels at the size shoppers will see. If the WebP is larger or the store rejects it, publish the original JPG instead.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="image-webp">Image to WebP</a>
         <a class="btn btn--ghost" href="webp-to-jpg">WebP to JPG</a>
+        <a class="btn btn--ghost" href="webp-to-png">WebP to PNG</a>
+        <a class="btn btn--ghost" href="image">Image Tools</a>
       </div>
     </section>
   </div>
@@ -299,7 +357,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/modules/image.js?v=31d056728ee1"></script>

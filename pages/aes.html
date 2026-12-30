@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>AES CBC/GCM Encryption Online — HEX, Base64 & IV | CryptoWave</title>
+  <title>AES Encrypt and Decrypt Locally (No Upload) | CryptoWave</title>
   <meta name="description" content="Encrypt and decrypt text with AES-CBC, AES-GCM, CTR, and ECB. Supports 128/192/256-bit keys, custom IV, HEX or Base64 output, all in your browser." />
   <meta name="keywords" content="AES encryption online, AES decryption, AES-GCM, AES-CBC, AES-256, encrypt text online, free AES tool" />
   <meta name="robots" content="index, follow" />
@@ -23,14 +23,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/aes" />
-  <meta property="og:title"       content="AES Encryption Online — Free & Client-Side" />
+  <meta property="og:title"       content="AES Encrypt and Decrypt Locally (No Upload) | CryptoWave" />
   <meta property="og:description" content="Encrypt and decrypt text with AES-GCM, CBC, CTR modes. 128/192/256-bit keys. Custom IV support. All processing in your browser." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="AES Encryption Online — Free & Client-Side" />
+  <meta name="twitter:title"       content="AES Encrypt and Decrypt Locally (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Encrypt and decrypt text with AES-GCM, CBC, CTR modes. 128/192/256-bit keys. Custom IV support. All processing in your browser." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,14 +48,38 @@
       "description": "Free AES encryption and decryption tool online. Supports AES-GCM, CBC, ECB, CTR modes with 128, 192, 256-bit keys. Custom IV, Base64/HEX output. 100% client-side.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["AES-GCM", "AES-CBC", "AES-ECB", "AES-CTR", "128-bit key", "192-bit key", "256-bit key", "Base64 output", "HEX output"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "AES-GCM",
+        "AES-CBC",
+        "AES-ECB",
+        "AES-CTR",
+        "128-bit key",
+        "192-bit key",
+        "256-bit key",
+        "Base64 output",
+        "HEX output"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "AES Encryption / Decryption", "item": "https://cryptowaveapp.com/pages/aes" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AES Encryption / Decryption",
+          "item": "https://cryptowaveapp.com/pages/aes"
+        }
       ]
     },
     {
@@ -63,31 +87,89 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is an IV (Initialization Vector) in AES encryption?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The IV (Initialization Vector) is a random value used to ensure that the same plaintext encrypted twice produces different ciphertexts. It does not need to be secret but must be unique per encryption. CryptoWave auto-generates a secure random IV and prepends it to the output, so you only need one string to decrypt." }
+          "name": "Is AES encryption secure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AES-256 is military-grade encryption used by governments and security agencies worldwide. It has no known practical attacks and is considered secure for the foreseeable future."
+          }
         },
         {
           "@type": "Question",
-          "name": "Which AES mode should I use — GCM, CBC, or CTR?",
-          "acceptedAnswer": { "@type": "Answer", "text": "GCM is recommended: it uses a 12-byte IV and provides authenticated encryption, so tampering is detected automatically. CBC uses a 16-byte IV where each block is XORed with the previous ciphertext block. CTR uses a 16-byte counter/nonce and turns AES into a stream cipher — parallelizable with no padding needed." }
+          "name": "What mode should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GCM (Galois/Counter Mode) is recommended for most use cases because it provides authenticated encryption — it both encrypts your data and verifies its integrity, protecting against tampering."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is AES encryption processed on the server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All AES encryption and decryption runs entirely in your browser using the Web Crypto API. Your data is never sent to any server." }
+          "name": "Are my keys stored anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs entirely in your browser. Your encryption keys, plaintext, and ciphertext are never stored, logged, or transmitted anywhere. Closing the page clears everything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between AES-128, AES-192, and AES-256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The numbers refer to key length in bits. AES-256 uses a 256-bit key and is the most secure option. AES-128 is slightly faster and still considered secure for most applications. AES-192 is rarely used. For maximum security, choose AES-256."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use AES to encrypt files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool encrypts text strings. For file encryption, the same AES algorithm applies — the file's binary data is treated as the plaintext. Many file encryption tools (VeraCrypt, 7-Zip) use AES-256 under the hood."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What output format should I choose — Base64 or HEX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Base64 is more compact and safe to embed in URLs, JSON, or HTML. HEX is more readable and commonly used in programming and debugging. Both encode the same binary data — choose based on how you plan to use the output."
+          }
         }
       ]
-    }
-    ,{
+    },
+    {
       "@type": "HowTo",
       "name": "How to Encrypt Text with AES Online",
       "description": "Step-by-step guide to encrypt and decrypt text using AES in your browser.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Enter your text", "text": "Type or paste the text you want to encrypt into the Input Text field." },
-        { "@type": "HowToStep", "position": 2, "name": "Choose AES mode", "text": "Select AES-GCM for authenticated encryption (recommended), or AES-CBC/CTR for compatibility." },
-        { "@type": "HowToStep", "position": 3, "name": "Set your secret key", "text": "Enter a secret key or click Generate to create a cryptographically secure random key." },
-        { "@type": "HowToStep", "position": 4, "name": "Click Encrypt", "text": "Click the Encrypt button. The ciphertext will appear in the output box." },
-        { "@type": "HowToStep", "position": 5, "name": "Copy the result", "text": "Click Copy to copy the ciphertext, or Download to save it as a file." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter your text",
+          "text": "Type or paste the text you want to encrypt into the Input Text field."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose AES mode",
+          "text": "Select AES-GCM for authenticated encryption (recommended), or AES-CBC/CTR for compatibility."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Set your secret key",
+          "text": "Enter a secret key or click Generate to create a cryptographically secure random key."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Click Encrypt",
+          "text": "Click the Encrypt button. The ciphertext will appear in the output box."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Copy the result",
+          "text": "Click Copy to copy the ciphertext, or Download to save it as a file."
+        }
       ]
     }
   ]
@@ -487,7 +569,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/aes.js?v=526e694073f5"></script>
 <script>

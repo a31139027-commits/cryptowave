@@ -77,14 +77,34 @@
       "description": "Crop video online for free. Trim video edges, remove black bars, or change aspect ratio to 16:9, 4:3, square, or portrait. 100% browser-based.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Preset aspect ratios 16:9 4:3 square 9:16", "Custom pixel crop X Y W H", "Remove black bars", "Download as MP4", "100% client-side FFmpeg.wasm"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Preset aspect ratios 16:9 4:3 square 9:16",
+        "Custom pixel crop X Y W H",
+        "Remove black bars",
+        "Download as MP4",
+        "100% client-side FFmpeg.wasm"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Video Crop", "item": "https://cryptowaveapp.com/pages/video-crop" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video Crop",
+          "item": "https://cryptowaveapp.com/pages/video-crop"
+        }
       ]
     },
     {
@@ -92,18 +112,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I crop a video to 16:9 aspect ratio?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Upload your video, click the 16:9 preset button, then click Apply & Download. The tool will automatically crop from the center to the correct 16:9 dimensions." }
+          "name": "Are my videos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All cropping is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server."
+          }
         },
         {
           "@type": "Question",
-          "name": "Can I set a custom crop area?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the X (left offset), Y (top offset), Width, and Height fields to enter any pixel values. The crop area must fit within the original video dimensions." }
+          "name": "Can I set custom crop dimensions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can enter precise pixel values for width, height, and position (X/Y offset) to crop to any exact area of the video frame you need."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my video uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All processing is done inside your browser using FFmpeg.wasm. Your files never leave your device." }
+          "name": "What aspect ratios are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Preset aspect ratios include 16:9 (widescreen), 4:3 (standard), 1:1 (square), and 9:16 (vertical/portrait). You can also set a fully custom size using the pixel input fields."
+          }
         }
       ]
     }
@@ -421,7 +450,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/video-editor.js?v=5db2c14bbfd7"></script>
 <script src="../js/modules/video-crop.js?v=90a50a9f6065"></script>

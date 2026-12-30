@@ -46,15 +46,40 @@
       "description": "Free online Bcrypt password hash generator and verifier. Adjustable cost factor 4–12. All processing client-side.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Bcrypt hashing", "Bcrypt verification", "Adjustable cost factor", "No file upload", "Client-side processing"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Bcrypt hashing",
+        "Bcrypt verification",
+        "Adjustable cost factor",
+        "No file upload",
+        "Client-side processing"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Hash Generator", "item": "https://cryptowaveapp.com/pages/hash" },
-        { "@type": "ListItem", "position": 3, "name": "Bcrypt Generator", "item": "https://cryptowaveapp.com/pages/bcrypt" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hash Generator",
+          "item": "https://cryptowaveapp.com/pages/hash"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bcrypt Generator",
+          "item": "https://cryptowaveapp.com/pages/bcrypt"
+        }
       ]
     },
     {
@@ -63,32 +88,50 @@
         {
           "@type": "Question",
           "name": "What is Bcrypt and why use it for passwords?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Bcrypt is a password hashing function designed to be slow and computationally expensive, making brute-force attacks impractical. Unlike SHA-256 (which is fast), Bcrypt's adjustable cost factor lets you increase hashing time as hardware gets faster. Always use Bcrypt, Argon2, or PBKDF2 for storing passwords — never plain SHA-256 or MD5." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bcrypt is a password hashing function designed to be slow, making brute-force attacks impractical. Unlike SHA-256 (fast by design), Bcrypt's adjustable cost factor lets you increase hashing time as hardware improves. Always use Bcrypt, Argon2, or PBKDF2 for passwords — never plain MD5 or SHA."
+          }
         },
         {
           "@type": "Question",
-          "name": "What cost factor should I use for Bcrypt?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Cost factor 10 is the recommended default for most applications — it takes roughly 100ms to hash on modern hardware. Use 12 for high-security applications where you can afford ~400ms per hash. Use 4 only for testing. Increase the cost factor over time as hardware improves." }
+          "name": "What cost factor should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cost 10 is recommended for most applications (~100ms per hash). Use 12 for high-security scenarios (~400ms). Use 4 for testing only. Increase the cost factor as hardware gets faster — re-hashing passwords at login time is the standard approach."
+          }
         },
         {
           "@type": "Question",
-          "name": "Can two identical passwords produce different Bcrypt hashes?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bcrypt automatically generates a unique random salt for each hash, so the same password will produce a different hash every time. This is by design — it prevents rainbow table attacks. When verifying, Bcrypt extracts the salt from the stored hash automatically." }
+          "name": "Why does the same password produce different hashes each time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bcrypt automatically generates a unique random salt for every hash. The salt is embedded in the hash output, so verification works without storing the salt separately. This prevents rainbow table attacks."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my password sent to a server when I use this tool?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All Bcrypt hashing and verification runs entirely in your browser using the bcryptjs library. Your passwords are never transmitted to any server." }
+          "name": "Is my password sent to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All Bcrypt hashing runs entirely in your browser using the bcryptjs JavaScript library. Your passwords are never transmitted anywhere."
+          }
         },
         {
           "@type": "Question",
           "name": "What is the maximum password length for Bcrypt?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Bcrypt has a maximum input length of 72 bytes. Passwords longer than 72 characters are silently truncated. If you need to hash longer inputs, pre-hash the password with SHA-256 before passing it to Bcrypt." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bcrypt silently truncates input at 72 bytes. If you need to hash longer passwords, pre-hash with SHA-256 first. This limitation is a known quirk of the original Bcrypt specification."
+          }
         },
         {
           "@type": "Question",
-          "name": "How do I verify a Bcrypt hash?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Enter the original password in the password field, paste the stored Bcrypt hash in the verification field, and click Verify Hash. The tool will compare them and tell you if they match." }
+          "name": "Should I use Bcrypt or Argon2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both are excellent choices. Argon2 (winner of the Password Hashing Competition) is newer and more resistant to GPU attacks. Bcrypt is battle-tested with 25+ years of use. If your platform supports Argon2, prefer it. Bcrypt is a solid fallback with wide library support."
+          }
         }
       ]
     },
@@ -97,11 +140,36 @@
       "name": "How to Generate a Bcrypt Hash Online",
       "description": "Step-by-step guide to hash and verify passwords using Bcrypt in your browser.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Enter your password", "text": "Type the password you want to hash into the Password field." },
-        { "@type": "HowToStep", "position": 2, "name": "Choose cost factor", "text": "Select a work factor. Cost 10 is recommended. Higher = more secure but slower." },
-        { "@type": "HowToStep", "position": 3, "name": "Generate hash", "text": "Click Hash Password. The Bcrypt hash will appear in the output box." },
-        { "@type": "HowToStep", "position": 4, "name": "Copy the hash", "text": "Copy the output hash to store in your database." },
-        { "@type": "HowToStep", "position": 5, "name": "Verify (optional)", "text": "To verify, paste an existing hash into the verification field and click Verify Hash." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter your password",
+          "text": "Type the password you want to hash into the Password field."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose cost factor",
+          "text": "Select a work factor. Cost 10 is recommended. Higher = more secure but slower."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Generate hash",
+          "text": "Click Hash Password. The Bcrypt hash will appear in the output box."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Copy the hash",
+          "text": "Copy the output hash to store in your database."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Verify (optional)",
+          "text": "To verify, paste an existing hash into the verification field and click Verify Hash."
+        }
       ]
     }
   ]
@@ -389,7 +457,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js" integrity="sha384-qGFE4FIJLgCFuYs3nzg39XpCtvT5AZUhaBdjB3e1+vpKQa03AkyWOyBSFb9OcQ/g" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/hash.js?v=283b0017b7c7"></script>
 </body>

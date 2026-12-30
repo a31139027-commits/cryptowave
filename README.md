@@ -73,6 +73,9 @@ styles and tool content outside them. The 404 page skips analytics.
 `navbar.inc` is the main menu. Use `data-icon` IDs from `css/fluent.svg`,
 not emoji prefixes. Compact menus and footer variants have separate templates.
 Keep local CSS and JS references relative to each page.
+Edit visible FAQ entries in each tool's `details.faq-item` elements. Sync generates
+FAQ structured data from these entries and the homepage ItemList from unique
+tool card destinations. Keep each tool's WebApplication metadata in its JSON-LD graph.
 
 1. Run `node scripts/sync-site.cjs` to sync shared markup, asset versions, this directory and redirects.
 2. Stage the changed pages (including new tools), then run `node scripts/sitemap.cjs` and stage the sitemap if changed.

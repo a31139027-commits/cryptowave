@@ -63,14 +63,34 @@
       "description": "Free number base converter. Convert between binary, octal, decimal, and hexadecimal instantly.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Binary to decimal", "Decimal to hex", "Octal conversion", "Real-time conversion", "Negative number support"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Binary to decimal",
+        "Decimal to hex",
+        "Octal conversion",
+        "Real-time conversion",
+        "Negative number support"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Number Base Converter", "item": "https://cryptowaveapp.com/pages/base-convert" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Number Base Converter",
+          "item": "https://cryptowaveapp.com/pages/base-convert"
+        }
       ]
     },
     {
@@ -78,18 +98,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I convert binary to decimal?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Type your binary number (using only 0s and 1s) into the Binary field above. The decimal equivalent and all other bases will appear instantly." }
+          "name": "What bases are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The converter supports Binary (base 2), Octal (base 8), Decimal (base 10), and Hexadecimal (base 16) — the four most commonly used numeral systems in computing and programming."
+          }
         },
         {
           "@type": "Question",
-          "name": "How do I convert decimal to hexadecimal?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Type your decimal number into the Decimal field. The hexadecimal value (base 16, using digits 0–9 and letters A–F) will appear in the Hexadecimal field immediately." }
+          "name": "Is there a number size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Very large numbers are supported through JavaScript's BigInt, which handles integers of arbitrary precision. There is no practical size limit for the numbers you can convert."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is hexadecimal used for?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hexadecimal (base 16) is widely used in computing for memory addresses, color codes (e.g. #FF5733), byte values, and cryptographic hashes because it represents binary data more compactly than decimal." }
+          "name": "Can I convert negative numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Decimal to other base conversions support negative numbers. The negative sign is preserved in the output so you can convert any signed integer to its binary, octal, or hexadecimal representation."
+          }
         }
       ]
     }
@@ -384,7 +413,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/base-convert.js?v=8ef34bbb050d"></script>
 </body>

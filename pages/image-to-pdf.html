@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>Image to PDF Converter Online | CryptoWave</title>
+  <title>Combine Images into a PDF Locally (No Upload) | CryptoWave</title>
   <meta name="description" content="Combine JPG, PNG or WebP images into one PDF. Choose paper size, orientation and margins, with one image per page." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/image-to-pdf" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/image-to-pdf" />
-  <meta property="og:title"       content="Image to PDF Converter Online | CryptoWave" />
+  <meta property="og:title"       content="Combine Images into a PDF Locally (No Upload) | CryptoWave" />
   <meta property="og:description" content="Combine JPG, PNG or WebP images into one PDF. Choose paper size, orientation and margins, with one image per page." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Image to PDF Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="Combine Images into a PDF Locally (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Combine JPG, PNG or WebP images into one PDF. Choose paper size, orientation and margins, with one image per page." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,20 +61,72 @@
       min-width: 44px; text-align: center;
     }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Image to PDF",
-  "url": "https://cryptowaveapp.com/pages/image-to-pdf",
-  "description": "Combine JPG, PNG or WebP images into one PDF. Choose paper size, orientation and margins, with one image per page.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Image to PDF",
+      "url": "https://cryptowaveapp.com/pages/image-to-pdf",
+      "description": "Combine JPG, PNG or WebP images into one PDF. Choose paper size, orientation and margins, with one image per page.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image to PDF",
+          "item": "https://cryptowaveapp.com/pages/image-to-pdf"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are portrait and landscape photos handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto selects the orientation for each page independently. Images fit inside the margins without cropping."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the PDF contain the original files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Each image is placed on a page as a JPEG on white, with the longer side limited to 2200 pixels. Keep your originals for editing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I prepare photos of receipts for printing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Crop the table or desk out of each photo first so the receipt fills more of the page. Match A4 or Letter to the paper in your printer and start with a 10 mm margin. Check that the totals are readable before submitting."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -283,11 +335,16 @@
           <summary class="faq-item__q">Does the PDF contain the original files?</summary>
           <div class="faq-item__a">No. Each image is placed on a page as a JPEG on white, with the longer side limited to 2200 pixels. Keep your originals for editing.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How can I prepare photos of receipts for printing?</summary>
+          <div class="faq-item__a">Crop the table or desk out of each photo first so the receipt fills more of the page. Match A4 or Letter to the paper in your printer and start with a 10 mm margin. Check that the totals are readable before submitting.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="pdf-to-jpg">PDF to JPG</a>
         <a class="btn btn--ghost" href="pdf-to-png">PDF to PNG</a>
         <a class="btn btn--ghost" href="image">Image Tools</a>
+        <a class="btn btn--ghost" href="pdf-compress">PDF Compressor</a>
       </div>
     </section>
   </div>
@@ -324,7 +381,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/modules/image.js?v=31d056728ee1"></script>

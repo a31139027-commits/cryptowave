@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>GIF to MP4 Converter Online | CryptoWave</title>
+  <title>Convert GIF to MP4 in Your Browser (No Upload) | CryptoWave</title>
   <meta name="description" content="Convert animated GIFs to silent H.264 videos. Choose a quality level and save each animation as an MP4." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/gif-to-mp4" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/gif-to-mp4" />
-  <meta property="og:title"       content="GIF to MP4 Converter Online | CryptoWave" />
+  <meta property="og:title"       content="Convert GIF to MP4 in Your Browser (No Upload) | CryptoWave" />
   <meta property="og:description" content="Convert animated GIFs to silent H.264 videos. Choose a quality level and save each animation as an MP4." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="GIF to MP4 Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="Convert GIF to MP4 in Your Browser (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Convert animated GIFs to silent H.264 videos. Choose a quality level and save each animation as an MP4." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,20 +45,72 @@
     .studio-settings .progress-bar { margin-top:14px; }
     #pair-note { font-size:0.875rem; color:var(--text-secondary); margin-bottom:14px; }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "GIF to MP4",
-  "url": "https://cryptowaveapp.com/pages/gif-to-mp4",
-  "description": "Convert animated GIFs to silent H.264 videos. Choose a quality level and save each animation as an MP4.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "GIF to MP4",
+      "url": "https://cryptowaveapp.com/pages/gif-to-mp4",
+      "description": "Convert animated GIFs to silent H.264 videos. Choose a quality level and save each animation as an MP4.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GIF to MP4",
+          "item": "https://cryptowaveapp.com/pages/gif-to-mp4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will the MP4 loop like my GIF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The video contains one playback of the animation. Use the loop setting in your video player to repeat it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did a dimension change by one pixel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For playback compatibility, odd frame dimensions are padded to the next even number instead of cropping the picture."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is MP4 a better choice for a screen recording?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a long software demo, try Balanced and compare the text in a paused frame. If small labels blur, try High quality. Keep the GIF for destinations that accept images but cannot embed a video."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -238,10 +290,15 @@
           <summary class="faq-item__q">Why did a dimension change by one pixel?</summary>
           <div class="faq-item__a">For playback compatibility, odd frame dimensions are padded to the next even number instead of cropping the picture.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">When is MP4 a better choice for a screen recording?</summary>
+          <div class="faq-item__a">For a long software demo, try Balanced and compare the text in a paused frame. If small labels blur, try High quality. Keep the GIF for destinations that accept images but cannot embed a video.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="mp4-to-gif">MP4 to GIF</a>
         <a class="btn btn--ghost" href="video">Video Converter</a>
+        <a class="btn btn--ghost" href="video-trim">Video Trimmer</a>
       </div>
     </section>
   </div>
@@ -278,7 +335,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/media-batch.js?v=d59ef54b60db"></script>

@@ -63,14 +63,34 @@
       "description": "Free age calculator. Enter your birthday to find your exact age in years, months, and days. See your next birthday countdown and total days lived.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Age in years months days", "Total days lived", "Next birthday countdown", "Age on specific date", "Leap year handling"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Age in years months days",
+        "Total days lived",
+        "Next birthday countdown",
+        "Age on specific date",
+        "Leap year handling"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Age Calculator", "item": "https://cryptowaveapp.com/pages/age" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Age Calculator",
+          "item": "https://cryptowaveapp.com/pages/age"
+        }
       ]
     },
     {
@@ -78,18 +98,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I calculate my exact age?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Enter your date of birth in the calculator above and click Calculate Age. The tool will show your exact age in years, months, and days, along with your total days lived and a countdown to your next birthday." }
+          "name": "How is age calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Age is calculated from your birth date to today's date, or to a target date you specify. The result reflects the exact completed years, accounting for whether your birthday has occurred in the current year."
+          }
         },
         {
           "@type": "Question",
-          "name": "How are leap years handled in the age calculation?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Leap years are handled automatically. If you were born on February 29, the calculator uses March 1 as your birthday in non-leap years when counting age milestones." }
+          "name": "Is time zone factored into the age calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculation is date-only and does not factor in time zones. Both the birth date and target date are treated as calendar dates, giving a consistent result regardless of your location."
+          }
         },
         {
           "@type": "Question",
-          "name": "Can I calculate how old I will be on a future date?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the 'Age on a specific date' section to enter any future or past date and see how old you were or will be on that day." }
+          "name": "Can I see my age in months and days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In addition to years, the calculator shows the precise breakdown of your age in years, months, and remaining days, giving you an exact measure of how old you are to the day."
+          }
         }
       ]
     }
@@ -349,7 +378,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/age.js?v=51e156de0dcb"></script>
 </body>

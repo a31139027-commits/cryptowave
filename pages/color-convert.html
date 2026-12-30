@@ -77,14 +77,35 @@
       "description": "Free color converter. Convert between HEX, RGB, HSL, HSV, and CMYK color formats instantly.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["HEX to RGB", "RGB to HSL", "HSL to CMYK", "Color picker", "Preset swatches", "Real-time conversion"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "HEX to RGB",
+        "RGB to HSL",
+        "HSL to CMYK",
+        "Color picker",
+        "Preset swatches",
+        "Real-time conversion"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Color Converter", "item": "https://cryptowaveapp.com/pages/color-convert" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Color Converter",
+          "item": "https://cryptowaveapp.com/pages/color-convert"
+        }
       ]
     },
     {
@@ -92,18 +113,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I convert HEX to RGB?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Type your HEX color code (e.g. #FF5733) into the HEX field above. The RGB, HSL, HSV and CMYK equivalents will appear instantly." }
+          "name": "What color formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The converter supports HEX (#RRGGBB), RGB (Red Green Blue), HSL (Hue Saturation Lightness), and HSV (Hue Saturation Value) color formats. You can convert freely between any of these formats."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between RGB and HSL?",
-          "acceptedAnswer": { "@type": "Answer", "text": "RGB (Red, Green, Blue) describes colors by mixing three light channels. HSL (Hue, Saturation, Lightness) describes colors more intuitively — hue is the color angle (0-360°), saturation is vividness, and lightness is brightness." }
+          "name": "What does HSL stand for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HSL stands for Hue, Saturation, and Lightness. Hue is the color angle on the color wheel (0–360°), Saturation controls color intensity (0–100%), and Lightness controls how light or dark the color appears (0–100%)."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is CMYK used for?",
-          "acceptedAnswer": { "@type": "Answer", "text": "CMYK (Cyan, Magenta, Yellow, Key/Black) is the color model used in color printing. Unlike RGB which adds light, CMYK subtracts light using ink pigments." }
+          "name": "Is there a color picker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click the color swatch to open your browser's native color picker, which lets you visually select any color. The corresponding HEX, RGB, HSL, and HSV values will update automatically."
+          }
         }
       ]
     }
@@ -413,7 +443,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/color-convert.js?v=9a2398ca7c28"></script>
 </body>

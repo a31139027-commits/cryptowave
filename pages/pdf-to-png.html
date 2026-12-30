@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>PDF to PNG Converter Online | CryptoWave</title>
+  <title>Convert PDF Pages to PNG Locally (No Upload) | CryptoWave</title>
   <meta name="description" content="Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/pdf-to-png" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/pdf-to-png" />
-  <meta property="og:title"       content="PDF to PNG Converter Online | CryptoWave" />
+  <meta property="og:title"       content="Convert PDF Pages to PNG Locally (No Upload) | CryptoWave" />
   <meta property="og:description" content="Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="PDF to PNG Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="Convert PDF Pages to PNG Locally (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,20 +56,72 @@
     .pi-card__label { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-head); font-weight: 600; }
     .pi-card .btn { width: 100%; font-size: 0.8rem; padding: 6px 10px; }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "PDF to PNG",
-  "url": "https://cryptowaveapp.com/pages/pdf-to-png",
-  "description": "Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF to PNG",
+      "url": "https://cryptowaveapp.com/pages/pdf-to-png",
+      "description": "Render each PDF page as a lossless PNG. Keep text and diagrams crisp and save individual pages or a ZIP archive.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF to PNG",
+          "item": "https://cryptowaveapp.com/pages/pdf-to-png"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does PNG keep the text selectable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Each page becomes a bitmap. Keep the original PDF for searchable text, links and vector graphics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How large will the PNG be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 2x, a 612 by 792 point page becomes 1224 by 1584 pixels. Doubling the scale quadruples the pixel count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I keep a chart sharp on a presentation slide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a chart that fills a 1200-pixel-wide slide, a 612-point-wide page at 2x gives 1224 pixels before cropping. If the chart occupies only part of the page, use 3x and crop the margins in an editor."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -282,11 +334,16 @@
           <summary class="faq-item__q">How large will the PNG be?</summary>
           <div class="faq-item__a">At 2x, a 612 by 792 point page becomes 1224 by 1584 pixels. Doubling the scale quadruples the pixel count.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How can I keep a chart sharp on a presentation slide?</summary>
+          <div class="faq-item__a">For a chart that fills a 1200-pixel-wide slide, a 612-point-wide page at 2x gives 1224 pixels before cropping. If the chart occupies only part of the page, use 3x and crop the margins in an editor.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="pdf-to-jpg">PDF to JPG</a>
         <a class="btn btn--ghost" href="image-to-pdf">Image to PDF</a>
         <a class="btn btn--ghost" href="pdf-images">PDF to Images</a>
+        <a class="btn btn--ghost" href="png-to-webp">PNG to WebP</a>
       </div>
     </section>
   </div>
@@ -323,7 +380,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>

@@ -73,14 +73,35 @@
       "description": "Change video playback speed online. Slow down to 0.25× or speed up to 4×. Powered by FFmpeg.wasm — no upload to server.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Slow motion 0.25× 0.5× 0.75×", "Speed up 1.5× 2× 3× 4×", "Custom speed slider", "Audio pitch preserved with atempo filter", "Download as MP4", "100% client-side FFmpeg.wasm"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Slow motion 0.25× 0.5× 0.75×",
+        "Speed up 1.5× 2× 3× 4×",
+        "Custom speed slider",
+        "Audio pitch preserved with atempo filter",
+        "Download as MP4",
+        "100% client-side FFmpeg.wasm"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Video Speed Changer", "item": "https://cryptowaveapp.com/pages/video-speed" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video Speed Changer",
+          "item": "https://cryptowaveapp.com/pages/video-speed"
+        }
       ]
     },
     {
@@ -88,18 +109,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Does changing video speed affect the audio?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, this tool adjusts both video and audio speed together using FFmpeg's setpts filter for video and atempo filter for audio, so audio pitch is preserved while staying in sync with the video." }
+          "name": "Are my videos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All speed adjustment is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the audio speed change too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both video and audio are adjusted together to stay in sync. When you change the playback speed, the audio pitch is also adjusted to prevent chipmunk or slowed-down voice effects."
+          }
         },
         {
           "@type": "Question",
           "name": "What speed range is supported?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can choose preset speeds from 0.25× (slow motion) to 4× (fast forward), or use the custom slider for any value between 0.25× and 4×." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is my video uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All processing is done inside your browser using FFmpeg.wasm. Your files never leave your device." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can adjust video speed from 0.25x (quarter speed slow motion) to 4x (four times speed). Values outside this range may cause audio/video sync issues or encoding errors."
+          }
         }
       ]
     }
@@ -427,7 +457,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/video-editor.js?v=5db2c14bbfd7"></script>
 <script src="../js/modules/video-speed.js?v=d0a6de21300d"></script>

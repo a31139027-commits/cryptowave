@@ -477,8 +477,6 @@ const Utils = (() => {
   /** Inject related tools section before footer */
   function initRelatedTools() {
     var RELATED = {
-      'mp4-to-gif': [['Video Converter','video'],['Video Crop','video-crop'],['Video Trim','video-trim']],
-      'mov-to-mp4': [['Video Converter','video'],['Video Trim','video-trim'],['MP4 to GIF','mp4-to-gif']],
       'aes':           [['DES Encryption','des'],['3DES Encryption','tripledes'],['RSA Encryption','rsa'],['Hash Generator','hash']],
       'des':           [['AES Encryption','aes'],['3DES Encryption','tripledes'],['RSA Encryption','rsa'],['Hash Generator','hash']],
       'tripledes':     [['AES Encryption','aes'],['DES Encryption','des'],['RSA Encryption','rsa'],['Hash Generator','hash']],
@@ -494,9 +492,9 @@ const Utils = (() => {
       'base-convert':  [['Encoding','encoding'],['Hash Generator','hash'],['AES Encryption','aes']],
       'color-convert': [['Image Compress','image'],['QR Code','qrcode'],['Encoding','encoding']],
       'word-count':    [['Encoding','encoding'],['Date Diff','date-diff'],['TTS','tts']],
-      'image':         [['Image to WebP','image-webp'],['PDF Merge','pdf-merge'],['QR Code','qrcode']],
+      'image':         [['Image to WebP','image-webp'],['JPG to WebP','jpg-to-webp'],['WebP to PNG','webp-to-png'],['PDF Merge','pdf-merge'],['QR Code','qrcode']],
       'image-webp':    [['Image Compress','image'],['PDF Merge','pdf-merge'],['QR Code','qrcode']],
-      'audio':         [['Audio Cutter','audio-cut'],['Audio Merge','audio-merge'],['MP4 to MP3','mp4-to-mp3'],['Volume Adjust','audio-volume']],
+      'audio':         [['Audio Cutter','audio-cut'],['Audio Merge','audio-merge'],['MP4 to MP3','mp4-to-mp3'],['Volume Adjust','audio-volume'],['WAV to MP3','wav-to-mp3'],['MP4 to WAV','mp4-to-wav']],
       'audio-cut':     [['Audio Merge','audio-merge'],['Volume Adjust','audio-volume'],['Audio Reverse','audio-reverse'],['MP4 to MP3','mp4-to-mp3']],
       'audio-merge':   [['Audio Cutter','audio-cut'],['Volume Adjust','audio-volume'],['MP4 to MP3','mp4-to-mp3']],
       'audio-pitch':   [['Audio Cutter','audio-cut'],['Audio Reverse','audio-reverse'],['Volume Adjust','audio-volume']],
@@ -504,7 +502,7 @@ const Utils = (() => {
       'audio-volume':  [['Audio Cutter','audio-cut'],['Audio Merge','audio-merge'],['MP4 to MP3','mp4-to-mp3']],
       'mp4-to-mp3':    [['Audio Cutter','audio-cut'],['Volume Adjust','audio-volume'],['Video Converter','video']],
       'tts':           [['Audio Cutter','audio-cut'],['MP4 to MP3','mp4-to-mp3'],['Word Count','word-count']],
-      'video':         [['Video Trim','video-trim'],['Video Rotate','video-rotate'],['Video Speed','video-speed'],['MP4 to MP3','mp4-to-mp3']],
+      'video':         [['Video Trim','video-trim'],['Video Rotate','video-rotate'],['Video Speed','video-speed'],['MP4 to MP3','mp4-to-mp3'],['MOV to MP4','mov-to-mp4'],['GIF to MP4','gif-to-mp4']],
       'video-trim':    [['Video Rotate','video-rotate'],['Video Speed','video-speed'],['Video Merge','video-merge'],['MP4 to MP3','mp4-to-mp3']],
       'video-rotate':  [['Video Trim','video-trim'],['Video Speed','video-speed'],['Video Crop','video-crop']],
       'video-merge':   [['Video Trim','video-trim'],['Video Speed','video-speed'],['Video Loop','video-loop']],
@@ -512,14 +510,19 @@ const Utils = (() => {
       'video-loop':    [['Video Trim','video-trim'],['Video Merge','video-merge'],['Video Speed','video-speed']],
       'video-crop':    [['Video Rotate','video-rotate'],['Video Trim','video-trim'],['Image Compress','image']],
       'video-volume':  [['Video Trim','video-trim'],['Audio Volume','audio-volume'],['MP4 to MP3','mp4-to-mp3']],
-      'pdf-merge':     [['PDF Split','pdf-split'],['PDF to Images','pdf-images'],['Image Compress','image']],
+      'pdf-merge':     [['PDF Split','pdf-split'],['PDF to Images','pdf-images'],['Image Compress','image'],['Compress PDF','pdf-compress']],
       'pdf-split':     [['PDF Merge','pdf-merge'],['PDF to Images','pdf-images'],['Image Compress','image']],
       'pdf-images':    [['PDF Merge','pdf-merge'],['PDF Split','pdf-split'],['Image Compress','image']],
     };
     var page = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    // Conversion pages ship their links in HTML, including when scripts are disabled.
+    const staticLinks = document.querySelectorAll('.tool-faq .btn-group a[href]');
+    if (staticLinks.length) {
+      RELATED[page] = Array.from(staticLinks, a => [a.textContent.trim(), a.getAttribute('href')]);
+    }
     var tools = RELATED[page];
     if (!tools || !tools.length) return;
-    const related = document.querySelector('.tool-related .btn-group');
+    const related = document.querySelector('.tool-related .btn-group, .tool-faq .btn-group');
     if (related) {
       const links = new Set(Array.from(related.querySelectorAll('a'), a => a.getAttribute('href')));
       for (const [label, href] of tools) {

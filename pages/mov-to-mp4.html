@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>MOV to MP4 Converter Online | CryptoWave</title>
+  <title>Convert iPhone MOV to MP4 in Browser (No Upload) | CryptoWave</title>
   <meta name="description" content="Convert iPhone or QuickTime MOV files to MP4 in your browser. Try fast remuxing or encode to H.264 with AAC audio. No upload or account required." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/mov-to-mp4" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/mov-to-mp4" />
-  <meta property="og:title"       content="MOV to MP4 Converter Online | CryptoWave" />
+  <meta property="og:title"       content="Convert iPhone MOV to MP4 in Browser (No Upload) | CryptoWave" />
   <meta property="og:description" content="Convert iPhone or QuickTime MOV files to MP4 in your browser. Try fast remuxing or encode to H.264 with AAC audio. No upload or account required." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="MOV to MP4 Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="Convert iPhone MOV to MP4 in Browser (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Convert iPhone or QuickTime MOV files to MP4 in your browser. Try fast remuxing or encode to H.264 with AAC audio. No upload or account required." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,19 +39,69 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "MOV to MP4 Converter",
-  "description": "Convert iPhone or QuickTime MOV files to MP4 in your browser. Try fast remuxing or encode to H.264 with AAC audio. No upload or account required.",
-  "url": "https://cryptowaveapp.com/pages/mov-to-mp4",
-  "operatingSystem": "Any",
-  "applicationCategory": "MultimediaApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": 0,
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MOV to MP4 Converter",
+      "description": "Convert iPhone or QuickTime MOV files to MP4 in your browser. Try fast remuxing or encode to H.264 with AAC audio. No upload or account required.",
+      "url": "https://cryptowaveapp.com/pages/mov-to-mp4",
+      "operatingSystem": "Any",
+      "applicationCategory": "MultimediaApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MOV to MP4 Converter",
+          "item": "https://cryptowaveapp.com/pages/mov-to-mp4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the MP4 include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The first video track and, if present, the first audio track. Extra tracks and subtitles are not included. Keep your original, especially for HDR footage: re-encoding can change color and detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did conversion stop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Large files can exceed browser memory. Try a shorter clip or a desktop browser. For other input formats, use the video converter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the MP4 still fail on an older TV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fast mode can keep the HEVC video from an iPhone inside the new MP4. A player that cannot decode HEVC may still show a blank screen. Choose Compatibility to encode H.264, then test the result on the target device."
+          }
+        }
+      ]
+    }
+  ]
 }
-  </script>
+</script>
   <style>
     #mov-drop { display:block; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; }
     #mov-drop:focus-within { outline:2px solid var(--accent); }
@@ -250,6 +300,15 @@
           <summary class="faq-item__q">Why did conversion stop?</summary>
           <div class="faq-item__a">Large files can exceed browser memory. Try a shorter clip or a desktop browser. For other input formats, use the <a href="video">video converter</a>.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why does the MP4 still fail on an older TV?</summary>
+          <div class="faq-item__a">Fast mode can keep the HEVC video from an iPhone inside the new MP4. A player that cannot decode HEVC may still show a blank screen. Choose Compatibility to encode H.264, then test the result on the target device.</div>
+        </details>
+      </div>
+      <div class="btn-group" style="margin-top:20px;">
+        <a class="btn btn--ghost" href="video">Video Converter</a>
+        <a class="btn btn--ghost" href="mp4-to-gif">MP4 to GIF</a>
+        <a class="btn btn--ghost" href="video-trim">Video Trimmer</a>
       </div>
     </section>
   </div>
@@ -284,7 +343,7 @@
     <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
   </div>
 </footer>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/modules/video.js?v=cf4ee068ea01"></script>

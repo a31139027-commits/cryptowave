@@ -74,14 +74,34 @@
       "description": "Loop or repeat a video online. Choose 2–10 repetitions and download as a single MP4. Powered by FFmpeg.wasm — no upload to server.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Repeat video 2 to 10 times", "Custom loop count", "Stream copy — fast and lossless", "Download as MP4", "100% client-side FFmpeg.wasm"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Repeat video 2 to 10 times",
+        "Custom loop count",
+        "Stream copy — fast and lossless",
+        "Download as MP4",
+        "100% client-side FFmpeg.wasm"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Video Loop Maker", "item": "https://cryptowaveapp.com/pages/video-loop" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video Loop Maker",
+          "item": "https://cryptowaveapp.com/pages/video-loop"
+        }
       ]
     },
     {
@@ -89,18 +109,35 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does video looping work?",
-          "acceptedAnswer": { "@type": "Answer", "text": "This tool uses FFmpeg.wasm's concat demuxer to join the same video file N times using stream copy — no re-encoding, so it's fast and lossless. The output is a single MP4 file." }
+          "name": "Are my videos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All looping is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is the maximum number of loops?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can choose between 2 and 20 repetitions. Keep in mind the output file will be roughly N times the size of your original video." }
+          "name": "How many times can I loop a video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can loop a video from 2 up to 20 times. The output will be a single continuous video file with the content repeated the specified number of times."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my video uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All processing is done inside your browser using FFmpeg.wasm. Your files never leave your device." }
+          "name": "Can I loop an MP4 online without uploading it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose an MP4 file, set the repeat count, and export a single looped video directly in your browser. Your video stays on your device and is not uploaded to a server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will quality be lost when looping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Stream copy mode is used to concatenate the loops without re-encoding, so the original video and audio quality is fully preserved throughout all repetitions."
+          }
         }
       ]
     }
@@ -426,7 +463,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/video-editor.js?v=5db2c14bbfd7"></script>
 <script src="../js/modules/video-loop.js?v=4f4860f9d33e"></script>

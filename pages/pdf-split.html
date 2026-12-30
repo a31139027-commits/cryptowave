@@ -57,14 +57,33 @@
       "description": "Split a PDF into individual pages or extract specific page ranges online for free. No upload required.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Split PDF into pages", "Extract page ranges", "No file upload", "100% client-side"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Split PDF into pages",
+        "Extract page ranges",
+        "No file upload",
+        "100% client-side"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "PDF Splitter", "item": "https://cryptowaveapp.com/pages/pdf-split" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Splitter",
+          "item": "https://cryptowaveapp.com/pages/pdf-split"
+        }
       ]
     },
     {
@@ -72,13 +91,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I split a PDF into individual pages?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Upload your PDF using the drop zone above, then click 'Split Into Individual Pages'. Each page will be downloaded as a separate PDF file." }
+          "name": "Are my PDFs uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All splitting is done using pdf-lib which runs entirely in your browser. Your documents are never transmitted to any server and remain completely private on your device."
+          }
         },
         {
           "@type": "Question",
-          "name": "Can I extract specific pages from a PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After uploading your PDF, enter the page numbers or ranges you want (e.g. '1-3, 5, 7') in the range field and click Extract Selected Pages. The selected pages will be saved as a new PDF." }
+          "name": "Can I split specific pages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can enter custom page ranges to extract exactly the pages you need. For example, enter \"1-3, 5, 7-9\" to extract those specific pages into a new PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I split encrypted PDFs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Encryption restrictions are handled during the splitting process, allowing you to extract pages from protected PDF documents into new unencrypted files."
+          }
         }
       ]
     },
@@ -87,10 +120,30 @@
       "name": "How to Split a PDF Online",
       "description": "Split a PDF into individual pages or extract selected page ranges entirely in your browser.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload a PDF", "text": "Choose a PDF file from your device using the upload area." },
-        { "@type": "HowToStep", "position": 2, "name": "Choose split mode", "text": "Split every page into separate PDFs, or enter a custom range such as 1-3, 5, 8-10." },
-        { "@type": "HowToStep", "position": 3, "name": "Extract pages", "text": "Start the split or extraction process. The PDF is processed locally in your browser." },
-        { "@type": "HowToStep", "position": 4, "name": "Download the result", "text": "Save the individual page files or the extracted page-range PDF to your device." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Upload a PDF",
+          "text": "Choose a PDF file from your device using the upload area."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose split mode",
+          "text": "Split every page into separate PDFs, or enter a custom range such as 1-3, 5, 8-10."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Extract pages",
+          "text": "Start the split or extraction process. The PDF is processed locally in your browser."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Download the result",
+          "text": "Save the individual page files or the extracted page-range PDF to your device."
+        }
       ]
     }
   ]
@@ -386,7 +439,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/pdf-split.js?v=9b9bd3125836"></script>
 </body>

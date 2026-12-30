@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>PDF to JPG Converter Online | CryptoWave</title>
+  <title>PDF to JPG Converter for Page Previews (No Upload) | CryptoWave</title>
   <meta name="description" content="Turn PDF pages into JPG photos for email or sharing. Choose a resolution, then download one page or a ZIP of all pages." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/pdf-to-jpg" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/pdf-to-jpg" />
-  <meta property="og:title"       content="PDF to JPG Converter Online | CryptoWave" />
+  <meta property="og:title"       content="PDF to JPG Converter for Page Previews (No Upload) | CryptoWave" />
   <meta property="og:description" content="Turn PDF pages into JPG photos for email or sharing. Choose a resolution, then download one page or a ZIP of all pages." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="PDF to JPG Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="PDF to JPG Converter for Page Previews (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Turn PDF pages into JPG photos for email or sharing. Choose a resolution, then download one page or a ZIP of all pages." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,20 +56,72 @@
     .pi-card__label { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-head); font-weight: 600; }
     .pi-card .btn { width: 100%; font-size: 0.8rem; padding: 6px 10px; }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "PDF to JPG",
-  "url": "https://cryptowaveapp.com/pages/pdf-to-jpg",
-  "description": "Turn PDF pages into JPG photos for email or sharing. Choose a resolution, then download one page or a ZIP of all pages.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF to JPG",
+      "url": "https://cryptowaveapp.com/pages/pdf-to-jpg",
+      "description": "Turn PDF pages into JPG photos for email or sharing. Choose a resolution, then download one page or a ZIP of all pages.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF to JPG",
+          "item": "https://cryptowaveapp.com/pages/pdf-to-jpg"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which resolution should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with 1.5x for a screen preview. Choose 2x or 3x for fine print, at the cost of a larger file and more memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will small text stay sharp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG can soften edges. For diagrams or screenshots with tiny labels, use PDF to PNG instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I send a page preview instead of the full PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the JPG of the page you need and check the entire image for private details. The recipient can view it like a photo, but cannot follow the original links or select the text."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -282,11 +334,16 @@
           <summary class="faq-item__q">Will small text stay sharp?</summary>
           <div class="faq-item__a">JPG can soften edges. For diagrams or screenshots with tiny labels, use PDF to PNG instead.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I send a page preview instead of the full PDF?</summary>
+          <div class="faq-item__a">Download the JPG of the page you need and check the entire image for private details. The recipient can view it like a photo, but cannot follow the original links or select the text.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="pdf-to-png">PDF to PNG</a>
         <a class="btn btn--ghost" href="image-to-pdf">Image to PDF</a>
         <a class="btn btn--ghost" href="pdf-images">PDF to Images</a>
+        <a class="btn btn--ghost" href="jpg-to-webp">JPG to WebP</a>
       </div>
     </section>
   </div>
@@ -323,7 +380,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>

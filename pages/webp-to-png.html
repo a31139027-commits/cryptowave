@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>WebP to PNG Converter Online | CryptoWave</title>
+  <title>WebP to PNG for Transparent Images (No Upload) | CryptoWave</title>
   <meta name="description" content="Convert WebP images to PNG for editors that need PNG files. Keep transparent backgrounds and the original pixel dimensions." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/webp-to-png" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/webp-to-png" />
-  <meta property="og:title"       content="WebP to PNG Converter Online | CryptoWave" />
+  <meta property="og:title"       content="WebP to PNG for Transparent Images (No Upload) | CryptoWave" />
   <meta property="og:description" content="Convert WebP images to PNG for editors that need PNG files. Keep transparent backgrounds and the original pixel dimensions." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="WebP to PNG Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="WebP to PNG for Transparent Images (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Convert WebP images to PNG for editors that need PNG files. Keep transparent backgrounds and the original pixel dimensions." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,20 +61,72 @@
       min-width: 44px; text-align: center;
     }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "WebP to PNG",
-  "url": "https://cryptowaveapp.com/pages/webp-to-png",
-  "description": "Convert WebP images to PNG for editors that need PNG files. Keep transparent backgrounds and the original pixel dimensions.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "WebP to PNG",
+      "url": "https://cryptowaveapp.com/pages/webp-to-png",
+      "description": "Convert WebP images to PNG for editors that need PNG files. Keep transparent backgrounds and the original pixel dimensions.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WebP to PNG",
+          "item": "https://cryptowaveapp.com/pages/webp-to-png"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is the PNG larger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PNG saves decoded pixels without lossy compression. A small lossy WebP may produce a much larger PNG without recovering lost detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about animated WebP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The output is a single still image, not an animation. Keep the original WebP if you need motion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use PNG or JPG for a downloaded WebP sticker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use PNG to place a cutout over a colored slide without a white rectangle. Check the preview over a dark background: if a white box was already part of the WebP, changing formats cannot remove it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -244,11 +296,17 @@
           <summary class="faq-item__q">What about animated WebP?</summary>
           <div class="faq-item__a">The output is a single still image, not an animation. Keep the original WebP if you need motion.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Should I use PNG or JPG for a downloaded WebP sticker?</summary>
+          <div class="faq-item__a">Use PNG to place a cutout over a colored slide without a white rectangle. Check the preview over a dark background: if a white box was already part of the WebP, changing formats cannot remove it.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="png-to-jpg">PNG to JPG</a>
         <a class="btn btn--ghost" href="jpg-to-png">JPG to PNG</a>
         <a class="btn btn--ghost" href="image">Image Tools</a>
+        <a class="btn btn--ghost" href="jpg-to-webp">JPG to WebP</a>
+        <a class="btn btn--ghost" href="image-to-pdf">Image to PDF</a>
       </div>
     </section>
   </div>
@@ -285,7 +343,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/modules/image.js?v=31d056728ee1"></script>

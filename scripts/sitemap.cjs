@@ -15,7 +15,11 @@ for (const [entry, url] of previous.matchAll(/  <url>\s*<loc>([^<]+)<\/loc>[^]*?
   existing.set(url, entry);
 }
 
-// Keep the dates of existing pages when only the shared header/footer changed.
+// Include page-specific metadata but ignore shared assets and navigation.
+function pageContent(html) {
+  return html.match(/<title>[^]*?<\/title>|<meta name="description"[^>]*>|<main\b[^]*?<\/main>/g)?.join('\n');
+}
+
 const pages = new Map();
 for (const file of files) {
   if (!/^(pages\/)?[\w-]+\.html$/.test(file) || /^(404|google[a-f0-9]+)\.html$/.test(file)) continue;
@@ -26,8 +30,8 @@ for (const file of files) {
   let entry = existing.get(url);
   if (!entry || staged.has(file)) {
     const date = staged.has(file) ? today : git('log', '-1', '--format=%cs', '--', file);
-    const main = html.match(/<main\b[^]*?<\/main>/)?.[0];
-    const oldMain = modified.has(file) && git('show', 'HEAD:' + file).replace(/\r\n/g, '\n').match(/<main\b[^]*?<\/main>/)?.[0];
+    const main = pageContent(html);
+    const oldMain = modified.has(file) && pageContent(git('show', 'HEAD:' + file).replace(/\r\n/g, '\n'));
     if (!entry) entry = '  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + date + '</lastmod>\n  </url>';
     else if (main !== oldMain) entry = entry.replace(/<lastmod>[^<]*<\/lastmod>/, '<lastmod>' + date + '</lastmod>');
   }

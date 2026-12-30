@@ -48,14 +48,39 @@
       "description": "Free online hash generator. Generate SHA-256, SHA-512, SHA-384, MD5, HMAC, and Bcrypt hashes. Verify passwords. All processing client-side — no data sent to servers.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["SHA-256", "SHA-512", "SHA-384", "SHA-1", "MD5", "HMAC-SHA256", "HMAC-SHA512", "Bcrypt hashing", "Password verification", "File hashing"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "SHA-256",
+        "SHA-512",
+        "SHA-384",
+        "SHA-1",
+        "MD5",
+        "HMAC-SHA256",
+        "HMAC-SHA512",
+        "Bcrypt hashing",
+        "Password verification",
+        "File hashing"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Hash Generator", "item": "https://cryptowaveapp.com/pages/hash" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hash Generator",
+          "item": "https://cryptowaveapp.com/pages/hash"
+        }
       ]
     },
     {
@@ -64,29 +89,82 @@
         {
           "@type": "Question",
           "name": "What is the difference between SHA-256 and MD5?",
-          "acceptedAnswer": { "@type": "Answer", "text": "SHA-256 produces a 256-bit hash and is cryptographically secure, suitable for security-sensitive applications. MD5 produces a 128-bit hash and is considered broken for cryptographic purposes — it is vulnerable to collision attacks. Use SHA-256 or SHA-512 for security applications and file integrity checks." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SHA-256 produces a 256-bit hash and is cryptographically secure for modern use. MD5 produces a 128-bit hash and is deprecated for security purposes due to known collision vulnerabilities — use SHA-256 or SHA-3 instead."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is HMAC and when should I use it?",
-          "acceptedAnswer": { "@type": "Answer", "text": "HMAC (Hash-based Message Authentication Code) combines a cryptographic hash function with a secret key to verify both data integrity and authenticity. Use HMAC when you need to verify that a message was not tampered with and came from someone who knows the shared secret key." }
+          "name": "Can I reverse a hash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Hash functions are one-way by design. It is computationally infeasible to recover the original input from a hash output. This is what makes hashing suitable for password storage and data integrity checks."
+          }
         },
         {
           "@type": "Question",
-          "name": "Why use Bcrypt for password hashing instead of SHA-256?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Bcrypt is specifically designed for password hashing. Unlike SHA-256 which is designed to be fast, Bcrypt is intentionally slow and includes an adjustable cost factor. This makes brute-force and rainbow table attacks much harder. Always use Bcrypt, Argon2, or PBKDF2 for storing passwords — never plain SHA-256 or MD5." }
+          "name": "What is HMAC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HMAC (Hash-based Message Authentication Code) combines a hash function with a secret key to produce an authentication code. It verifies both the integrity and authenticity of a message, ensuring it was not altered and came from the expected sender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SHA-1 still safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SHA-1 is no longer considered cryptographically secure — collision attacks have been demonstrated. It should not be used for security-sensitive applications like digital signatures or certificate signing. Use SHA-256 or SHA-3 instead. SHA-1 is still acceptable for non-security uses like checksums."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I verify a file's integrity using a hash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hash the file and compare the output to the expected hash provided by the file source. If the hashes match, the file is intact and unmodified. This is commonly used to verify downloaded software and backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Bcrypt cost factor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The cost factor (also called work factor or rounds) controls how slow the hashing operation is. A higher cost factor means more computational work, making brute-force attacks harder. Cost 10 is the recommended default. Increase it as hardware gets faster."
+          }
         }
       ]
-    }
-    ,{
+    },
+    {
       "@type": "HowTo",
       "name": "How to Generate a SHA-256 Hash Online",
       "description": "Step-by-step guide to generate cryptographic hashes using SHA-256, MD5, HMAC, or Bcrypt.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Select algorithm", "text": "Choose SHA-256 (recommended), SHA-512, MD5, or another algorithm from the dropdown." },
-        { "@type": "HowToStep", "position": 2, "name": "Enter your text", "text": "Type or paste the text you want to hash into the Input Text field." },
-        { "@type": "HowToStep", "position": 3, "name": "Generate hash", "text": "Click Generate Hash. The hash output will appear instantly." },
-        { "@type": "HowToStep", "position": 4, "name": "Copy the hash", "text": "Click Copy to copy the hash to your clipboard." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select algorithm",
+          "text": "Choose SHA-256 (recommended), SHA-512, MD5, or another algorithm from the dropdown."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter your text",
+          "text": "Type or paste the text you want to hash into the Input Text field."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Generate hash",
+          "text": "Click Generate Hash. The hash output will appear instantly."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Copy the hash",
+          "text": "Click Copy to copy the hash to your clipboard."
+        }
       ]
     }
   ]
@@ -443,7 +521,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
 <!-- bcryptjs -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js" integrity="sha384-qGFE4FIJLgCFuYs3nzg39XpCtvT5AZUhaBdjB3e1+vpKQa03AkyWOyBSFb9OcQ/g" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/hash.js?v=283b0017b7c7"></script>
 </body>

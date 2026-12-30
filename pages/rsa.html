@@ -48,14 +48,36 @@
       "description": "Free RSA encryption and decryption tool. Generate RSA key pairs up to 4096-bit. Supports OAEP and PKCS#1 v1.5 padding. All processing is client-side.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["RSA key generation", "2048-bit key", "4096-bit key", "RSA-OAEP padding", "PKCS#1 v1.5 padding", "Public key encryption", "Private key decryption"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "RSA key generation",
+        "2048-bit key",
+        "4096-bit key",
+        "RSA-OAEP padding",
+        "PKCS#1 v1.5 padding",
+        "Public key encryption",
+        "Private key decryption"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "RSA Encryption / Decryption", "item": "https://cryptowaveapp.com/pages/rsa" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "RSA Encryption / Decryption",
+          "item": "https://cryptowaveapp.com/pages/rsa"
+        }
       ]
     },
     {
@@ -63,30 +85,83 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What key size should I use for RSA encryption?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2048-bit RSA keys are the current minimum recommended size and suitable for most uses. 4096-bit keys provide additional security margin but are significantly slower. For new applications requiring long-term security, 4096-bit is preferred." }
+          "name": "What key size should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2048-bit is the minimum recommended key size for RSA. Use 4096-bit for high-security scenarios where long-term data protection is required. Larger keys are more secure but slower to generate and use."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between RSA-OAEP and PKCS#1 v1.5?",
-          "acceptedAnswer": { "@type": "Answer", "text": "RSA-OAEP (Optimal Asymmetric Encryption Padding) is the modern secure standard and is recommended for all new applications. PKCS#1 v1.5 is an older padding scheme with known vulnerabilities (Bleichenbacher attack) and should only be used for legacy compatibility." }
+          "name": "Is RSA safe for large files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RSA is designed for small data — typically only used to encrypt a symmetric key. For bulk data encryption, use AES. A common hybrid approach is to encrypt your data with AES, then encrypt the AES key with RSA."
+          }
         },
         {
           "@type": "Question",
-          "name": "Are RSA keys generated on the server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All RSA key generation and encryption/decryption runs entirely in your browser using the Web Crypto API. Your keys and data are never sent to any server." }
+          "name": "Are my keys saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Keys are generated entirely in your browser and are never stored or transmitted. You must save your private key manually — losing it means losing access to anything encrypted with the corresponding public key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a public key and a private key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The public key can be shared with anyone and is used to encrypt data. Only the matching private key can decrypt what was encrypted with the public key. This asymmetric design means you can receive encrypted messages from anyone without ever sharing a secret."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't RSA encrypt large files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RSA can only encrypt data smaller than its key size (e.g. ~245 bytes for a 2048-bit key with OAEP). For large data, use a hybrid approach: encrypt the data with AES, then use RSA to encrypt only the AES key. This is how TLS/HTTPS works."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What padding scheme should I use with RSA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use RSA-OAEP for all new applications — it is the modern secure standard. Avoid PKCS#1 v1.5 padding which is vulnerable to padding oracle attacks (Bleichenbacher attack). Most browsers support RSA-OAEP natively via the Web Crypto API."
+          }
         }
       ]
-    }
-    ,{
+    },
+    {
       "@type": "HowTo",
       "name": "How to Generate RSA Keys and Encrypt Data Online",
       "description": "Step-by-step guide to generate RSA key pairs and encrypt or decrypt data in your browser.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Generate a key pair", "text": "Select key size (2048 or 4096-bit) and click Generate Keys to create a public/private key pair." },
-        { "@type": "HowToStep", "position": 2, "name": "Save your private key", "text": "Copy or download your private key and store it securely. Never share your private key." },
-        { "@type": "HowToStep", "position": 3, "name": "Encrypt with public key", "text": "Paste the recipient's public key, enter the plaintext, and click Encrypt." },
-        { "@type": "HowToStep", "position": 4, "name": "Decrypt with private key", "text": "Paste your private key and the ciphertext, then click Decrypt to recover the original message." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Generate a key pair",
+          "text": "Select key size (2048 or 4096-bit) and click Generate Keys to create a public/private key pair."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Save your private key",
+          "text": "Copy or download your private key and store it securely. Never share your private key."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Encrypt with public key",
+          "text": "Paste the recipient's public key, enter the plaintext, and click Encrypt."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Decrypt with private key",
+          "text": "Paste your private key and the ciphertext, then click Decrypt to recover the original message."
+        }
       ]
     }
   ]
@@ -437,7 +512,7 @@
 
 <!-- JSEncrypt for PKCS#1 mode -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js" integrity="sha384-FwzUI3CDdHbj2MEKbnjj0eCvB+gYurE3x3pW/udNFOVUbrCrl3REWMQ1FBTolvoj" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/rsa.js?v=6350c4802fd1"></script>
 </body>

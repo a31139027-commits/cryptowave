@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>MP4 to GIF Converter Online | CryptoWave</title>
+  <title>Trim MP4 to a Looping GIF in Browser (No Upload) | CryptoWave</title>
   <meta name="description" content="Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/mp4-to-gif" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/mp4-to-gif" />
-  <meta property="og:title"       content="MP4 to GIF Converter Online | CryptoWave" />
+  <meta property="og:title"       content="Trim MP4 to a Looping GIF in Browser (No Upload) | CryptoWave" />
   <meta property="og:description" content="Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="MP4 to GIF Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="Trim MP4 to a Looping GIF in Browser (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,19 +39,69 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "MP4 to GIF Converter",
-  "description": "Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video.",
-  "url": "https://cryptowaveapp.com/pages/mp4-to-gif",
-  "operatingSystem": "Any",
-  "applicationCategory": "MultimediaApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": 0,
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MP4 to GIF Converter",
+      "description": "Trim an MP4 to a short looping GIF. Preview the clip, set the width and frame rate, and download the animation without uploading your video.",
+      "url": "https://cryptowaveapp.com/pages/mp4-to-gif",
+      "operatingSystem": "Any",
+      "applicationCategory": "MultimediaApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MP4 to GIF Converter",
+          "item": "https://cryptowaveapp.com/pages/mp4-to-gif"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is there no sound?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GIF stores images, not audio. To keep the soundtrack or export a longer clip, use the MP4 trimmer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert a MOV or WebM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the video converter for other formats. This editor needs an MP4 your browser can preview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which settings work for a short reaction GIF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Try a two-second clip at 320 px and 10 fps. That gives you about 20 frames. Trim the pause at the end to smooth the loop before increasing the frame rate."
+          }
+        }
+      ]
+    }
+  ]
 }
-  </script>
+</script>
   <style>
     .gif-preview { width:100%; max-height:340px; object-fit:contain; background:var(--bg-input); border-radius:6px; }
     #gif-form .form-group { min-width:0; }
@@ -263,6 +313,16 @@
           <summary class="faq-item__q">Can I convert a MOV or WebM?</summary>
           <div class="faq-item__a">Use the <a href="video#gif">video converter</a> for other formats. This editor needs an MP4 your browser can preview.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Which settings work for a short reaction GIF?</summary>
+          <div class="faq-item__a">Try a two-second clip at 320 px and 10 fps. That gives you about 20 frames. Trim the pause at the end to smooth the loop before increasing the frame rate.</div>
+        </details>
+      </div>
+      <div class="btn-group" style="margin-top:20px;">
+        <a class="btn btn--ghost" href="video">Video Converter</a>
+        <a class="btn btn--ghost" href="mov-to-mp4">MOV to MP4</a>
+        <a class="btn btn--ghost" href="gif-to-mp4">GIF to MP4</a>
+        <a class="btn btn--ghost" href="video-crop">Video Crop</a>
       </div>
     </section>
   </div>
@@ -297,7 +357,7 @@
     <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
   </div>
 </footer>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/modules/video.js?v=cf4ee068ea01"></script>

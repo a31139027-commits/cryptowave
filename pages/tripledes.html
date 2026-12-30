@@ -48,14 +48,36 @@
       "description": "Free Triple DES (3DES) encryption and decryption tool. Supports CBC and ECB modes with 112-bit or 168-bit keys. Compatible with legacy systems. Client-side only.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["3DES-CBC", "3DES-ECB", "112-bit key", "168-bit key", "Base64 output", "HEX output", "Legacy system compatibility"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "3DES-CBC",
+        "3DES-ECB",
+        "112-bit key",
+        "168-bit key",
+        "Base64 output",
+        "HEX output",
+        "Legacy system compatibility"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Triple DES Encryption / Decryption", "item": "https://cryptowaveapp.com/pages/tripledes" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Triple DES Encryption / Decryption",
+          "item": "https://cryptowaveapp.com/pages/tripledes"
+        }
       ]
     },
     {
@@ -63,13 +85,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is Triple DES (3DES)?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Triple DES applies the DES cipher three times to each data block using two or three different keys, providing 112-bit or 168-bit effective security. It was developed as a stopgap when DES became insecure. 3DES has been deprecated by NIST since 2017 and is being phased out in favor of AES." }
+          "name": "Is 3DES more secure than DES?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Triple DES is significantly more secure than standard DES by applying the cipher three times. However, it is still deprecated by NIST and major standards bodies — use AES-256 for any new encryption needs."
+          }
         },
         {
           "@type": "Question",
-          "name": "Should I use 3DES or AES?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use AES for all new applications. 3DES is significantly slower than AES and has known vulnerabilities including the SWEET32 attack. Use 3DES only when you need compatibility with legacy systems that do not support AES." }
+          "name": "What key size does 3DES use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3DES uses a 168-bit key (three 56-bit DES keys), though due to a meet-in-the-middle attack the effective security is approximately 112 bits. This is much weaker than AES-256's 256-bit security."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use 3DES for new projects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. 3DES is deprecated and should only be used for legacy compatibility purposes. For all new projects, AES-256 is the industry standard and provides superior security and performance."
+          }
         }
       ]
     }
@@ -424,7 +460,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/des.js?v=0dfe22cb6262"></script>
 </body>

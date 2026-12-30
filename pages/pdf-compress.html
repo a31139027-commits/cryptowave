@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>PDF Compressor Online | CryptoWave</title>
+  <title>Compress PDF in Your Browser (No Upload) | CryptoWave</title>
   <meta name="description" content="Reduce PDF size locally. Keep selectable text, adjust photo quality and compare file sizes before downloading." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/pdf-compress" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/pdf-compress" />
-  <meta property="og:title"       content="PDF Compressor Online | CryptoWave" />
+  <meta property="og:title"       content="Compress PDF in Your Browser (No Upload) | CryptoWave" />
   <meta property="og:description" content="Reduce PDF size locally. Keep selectable text, adjust photo quality and compare file sizes before downloading." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="PDF Compressor Online | CryptoWave" />
+  <meta name="twitter:title"       content="Compress PDF in Your Browser (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Reduce PDF size locally. Keep selectable text, adjust photo quality and compare file sizes before downloading." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,20 +48,80 @@
     #compress-progress { width:100%; accent-color:var(--accent); }
     #compress-result[hidden] { display:none; }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "PDF Compressor",
-  "url": "https://cryptowaveapp.com/pages/pdf-compress",
-  "description": "Reduce PDF size locally. Keep selectable text, adjust photo quality and compare file sizes before downloading.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF Compressor",
+      "url": "https://cryptowaveapp.com/pages/pdf-compress",
+      "description": "Reduce PDF size locally. Keep selectable text, adjust photo quality and compare file sizes before downloading.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Compressor",
+          "item": "https://cryptowaveapp.com/pages/pdf-compress"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which setting should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep original images repacks the document without changing image quality. Balanced and Smaller file also re-encode compatible RGB JPEG photos. The pixel limit applies to the longer side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will text still be searchable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool leaves text as text. It does not add searchable text to scanned pages. Check small print in scans before sharing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my file not smaller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Text-only files and optimized PDFs may already be compact. A download is only offered when the new file is smaller. Avoid signed and password-protected PDFs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I reduce a scanned PDF for an email limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with Balanced (2000 px) and compare the result with the attachment limit. If it is still too large, try Smaller file (1200 px) on the original. Zoom in on table entries and handwritten numbers before sending."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -242,11 +302,16 @@
           <summary class="faq-item__q">Why is my file not smaller?</summary>
           <div class="faq-item__a">Text-only files and optimized PDFs may already be compact. A download is only offered when the new file is smaller. Avoid signed and password-protected PDFs.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How do I reduce a scanned PDF for an email limit?</summary>
+          <div class="faq-item__a">Start with Balanced (2000 px) and compare the result with the attachment limit. If it is still too large, try Smaller file (1200 px) on the original. Zoom in on table entries and handwritten numbers before sending.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="pdf-merge">PDF Merger</a>
         <a class="btn btn--ghost" href="pdf-split">PDF Splitter</a>
         <a class="btn btn--ghost" href="image-to-pdf">Image to PDF</a>
+        <a class="btn btn--ghost" href="pdf-to-jpg">PDF to JPG</a>
       </div>
     </section>
   </div>
@@ -283,7 +348,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/pdf-compress.js?v=99915ddfb9d5"></script>
 </body>

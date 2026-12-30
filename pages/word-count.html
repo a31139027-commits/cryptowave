@@ -66,14 +66,36 @@
       "description": "Free online word counter. Count words, characters, sentences, paragraphs, and lines instantly as you type. Includes reading time and speaking time estimates.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Word count", "Character count", "Sentence count", "Paragraph count", "Reading time estimate", "Speaking time estimate", "Top word frequency"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Word count",
+        "Character count",
+        "Sentence count",
+        "Paragraph count",
+        "Reading time estimate",
+        "Speaking time estimate",
+        "Top word frequency"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Word Counter", "item": "https://cryptowaveapp.com/pages/word-count" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Word Counter",
+          "item": "https://cryptowaveapp.com/pages/word-count"
+        }
       ]
     },
     {
@@ -81,18 +103,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I count words online?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Paste or type your text into the box above. The word count, character count, sentence count, and more update instantly as you type — no button needed." }
+          "name": "Is my text uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All word counting and analysis runs entirely in your browser. Your text is never transmitted to any server and remains completely private on your device."
+          }
         },
         {
           "@type": "Question",
-          "name": "How is reading time calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Reading time is estimated at an average adult reading speed of 238 words per minute. Speaking time uses an average speaking pace of 130 words per minute." }
+          "name": "What statistics are counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool counts words, characters (with and without spaces), sentences, and paragraphs. Additional metrics such as estimated reading time may also be shown."
+          }
         },
         {
           "@type": "Question",
-          "name": "Does the word counter include spaces in the character count?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, the tool shows two character counts: one including spaces and one excluding spaces, so you can choose whichever you need." }
+          "name": "Is there a text length limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no imposed limit on text length. You can paste documents of any size, limited only by your browser's available memory."
+          }
         }
       ]
     }
@@ -401,7 +432,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/word-count.js?v=744079cec4b9"></script>
 </body>

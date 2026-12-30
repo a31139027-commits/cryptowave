@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>MP4 to WAV Converter Online | CryptoWave</title>
+  <title>Extract WAV Audio from MP4 Locally (No Upload) | CryptoWave</title>
   <meta name="description" content="Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/mp4-to-wav" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/mp4-to-wav" />
-  <meta property="og:title"       content="MP4 to WAV Converter Online | CryptoWave" />
+  <meta property="og:title"       content="Extract WAV Audio from MP4 Locally (No Upload) | CryptoWave" />
   <meta property="og:description" content="Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="MP4 to WAV Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="Extract WAV Audio from MP4 Locally (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,20 +45,72 @@
     .studio-settings .progress-bar { margin-top:14px; }
     #pair-note { font-size:0.875rem; color:var(--text-secondary); margin-bottom:14px; }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "MP4 to WAV",
-  "url": "https://cryptowaveapp.com/pages/mp4-to-wav",
-  "description": "Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MP4 to WAV",
+      "url": "https://cryptowaveapp.com/pages/mp4-to-wav",
+      "description": "Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MP4 to WAV",
+          "item": "https://cryptowaveapp.com/pages/mp4-to-wav"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is the WAV file so large?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PCM is uncompressed. One minute of 48 kHz stereo audio at 16 bits uses about 11.5 MB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I extract sound from a silent video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An MP4 needs an audio track. If it contains video only, there is no soundtrack to export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which sample rate should I use for editing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Original when extracting a soundtrack for cleanup. If your video project requires 48 kHz, select that rate to match the timeline. A higher rate will not restore detail lost during recording."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -238,10 +290,15 @@
           <summary class="faq-item__q">Can I extract sound from a silent video?</summary>
           <div class="faq-item__a">An MP4 needs an audio track. If it contains video only, there is no soundtrack to export.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Which sample rate should I use for editing?</summary>
+          <div class="faq-item__a">Choose Original when extracting a soundtrack for cleanup. If your video project requires 48 kHz, select that rate to match the timeline. A higher rate will not restore detail lost during recording.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="mp4-to-mp3">MP4 to MP3</a>
         <a class="btn btn--ghost" href="wav-to-mp3">WAV to MP3</a>
+        <a class="btn btn--ghost" href="audio-cut">Audio Cutter</a>
       </div>
     </section>
   </div>
@@ -278,7 +335,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/media-batch.js?v=d59ef54b60db"></script>

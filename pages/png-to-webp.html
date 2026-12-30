@@ -14,7 +14,7 @@
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- end:head -->
-  <title>PNG to WebP Converter Online | CryptoWave</title>
+  <title>PNG to WebP with Transparency (No Upload) | CryptoWave</title>
   <meta name="description" content="Convert PNG artwork to WebP in batches. Adjust quality and keep transparent backgrounds at the original image dimensions." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cryptowaveapp.com/pages/png-to-webp" />
@@ -22,14 +22,14 @@
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/png-to-webp" />
-  <meta property="og:title"       content="PNG to WebP Converter Online | CryptoWave" />
+  <meta property="og:title"       content="PNG to WebP with Transparency (No Upload) | CryptoWave" />
   <meta property="og:description" content="Convert PNG artwork to WebP in batches. Adjust quality and keep transparent backgrounds at the original image dimensions." />
   <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="PNG to WebP Converter Online | CryptoWave" />
+  <meta name="twitter:title"       content="PNG to WebP with Transparency (No Upload) | CryptoWave" />
   <meta name="twitter:description" content="Convert PNG artwork to WebP in batches. Adjust quality and keep transparent backgrounds at the original image dimensions." />
   <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,20 +61,72 @@
       min-width: 44px; text-align: center;
     }
   </style>
-  <script type="application/ld+json">{
+  <script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "PNG to WebP",
-  "url": "https://cryptowaveapp.com/pages/png-to-webp",
-  "description": "Convert PNG artwork to WebP in batches. Adjust quality and keep transparent backgrounds at the original image dimensions.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PNG to WebP",
+      "url": "https://cryptowaveapp.com/pages/png-to-webp",
+      "description": "Convert PNG artwork to WebP in batches. Adjust quality and keep transparent backgrounds at the original image dimensions.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PNG to WebP",
+          "item": "https://cryptowaveapp.com/pages/png-to-webp"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will transparency survive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebP supports an alpha channel. Transparent areas stay transparent, unlike a JPG export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the output lossless?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The browser uses a quality setting. Even at the highest setting, keep the PNG master if you need identical pixels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check a transparent icon before publishing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Preview the WebP on both light and dark backgrounds. Look for a fringe around curved edges and check thin strokes at the final display size. Keep the PNG if the publishing tool flattens the transparency."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="navbar">
@@ -259,10 +311,15 @@
           <summary class="faq-item__q">Is the output lossless?</summary>
           <div class="faq-item__a">The browser uses a quality setting. Even at the highest setting, keep the PNG master if you need identical pixels.</div>
         </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How do I check a transparent icon before publishing?</summary>
+          <div class="faq-item__a">Preview the WebP on both light and dark backgrounds. Look for a fringe around curved edges and check thin strokes at the final display size. Keep the PNG if the publishing tool flattens the transparency.</div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="image-webp">Image to WebP</a>
         <a class="btn btn--ghost" href="webp-to-png">WebP to PNG</a>
+        <a class="btn btn--ghost" href="png-to-jpg">PNG to JPG</a>
       </div>
     </section>
   </div>
@@ -299,7 +356,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/modules/image.js?v=31d056728ee1"></script>

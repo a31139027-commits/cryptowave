@@ -76,14 +76,34 @@
       "description": "Merge multiple video files into one online for free. Upload MP4, MKV, MOV or WebM, reorder clips, and download the combined video. Powered by FFmpeg.wasm.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Merge MP4 MKV MOV WebM", "Reorder video clips", "Stream copy or re-encode mode", "Download as MP4", "100% client-side FFmpeg.wasm"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Merge MP4 MKV MOV WebM",
+        "Reorder video clips",
+        "Stream copy or re-encode mode",
+        "Download as MP4",
+        "100% client-side FFmpeg.wasm"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Video Merger", "item": "https://cryptowaveapp.com/pages/video-merge" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video Merger",
+          "item": "https://cryptowaveapp.com/pages/video-merge"
+        }
       ]
     },
     {
@@ -91,18 +111,27 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What video formats can I merge?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can merge MP4, MKV, MOV, AVI, WebM and most common formats. For best results with stream copy mode, use files with the same codec. Use re-encode mode for mixed formats." }
+          "name": "Are my videos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All merging is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server."
+          }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between stream copy and re-encode?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Stream copy is fast and lossless — it joins clips without re-encoding, but requires all files to share the same codec. Re-encode mode works with any mix of formats and codecs, but is slower as it re-encodes everything to H.264 MP4." }
+          "name": "Do videos need to be the same format?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For stream copy mode (fastest, no quality loss), videos should share the same codec and format. If they differ, the tool can re-encode them to a common format, which allows merging any combination of input formats."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my video uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All merging is done inside your browser using FFmpeg.wasm. Your files never leave your device." }
+          "name": "What is the output format?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The merged output is saved as an MP4 file, which offers the best compatibility across devices, media players, and platforms."
+          }
         }
       ]
     },
@@ -111,10 +140,30 @@
       "name": "How to Merge Videos Online",
       "description": "Combine multiple video clips in your browser, arrange their order, choose a merge mode, and download one MP4 file.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload video clips", "text": "Choose two or more MP4, MKV, MOV, WebM, or other supported video files." },
-        { "@type": "HowToStep", "position": 2, "name": "Arrange the clip order", "text": "Move clips up or down so they appear in the order you want in the final video." },
-        { "@type": "HowToStep", "position": 3, "name": "Choose a merge mode", "text": "Use stream copy for matching codecs, or re-encode mode when the clips use mixed formats." },
-        { "@type": "HowToStep", "position": 4, "name": "Merge and download", "text": "Click Merge Videos and download the combined MP4 after processing finishes in your browser." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Upload video clips",
+          "text": "Choose two or more MP4, MKV, MOV, WebM, or other supported video files."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Arrange the clip order",
+          "text": "Move clips up or down so they appear in the order you want in the final video."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Choose a merge mode",
+          "text": "Use stream copy for matching codecs, or re-encode mode when the clips use mixed formats."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Merge and download",
+          "text": "Click Merge Videos and download the combined MP4 after processing finishes in your browser."
+        }
       ]
     }
   ]
@@ -410,7 +459,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/video-editor.js?v=5db2c14bbfd7"></script>
 <script src="../js/modules/video-merge.js?v=3d2bebaac880"></script>

@@ -61,14 +61,34 @@
       "description": "Cut and trim audio files online for free. Upload MP3, WAV, OGG or FLAC, set start and end times, preview the clip, and download. 100% client-side.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Trim MP3 WAV OGG FLAC", "Waveform preview", "Set start and end times", "Preview before download", "100% client-side processing"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Trim MP3 WAV OGG FLAC",
+        "Waveform preview",
+        "Set start and end times",
+        "Preview before download",
+        "100% client-side processing"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Audio Cutter", "item": "https://cryptowaveapp.com/pages/audio-cut" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Audio Cutter",
+          "item": "https://cryptowaveapp.com/pages/audio-cut"
+        }
       ]
     },
     {
@@ -76,18 +96,43 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What audio formats can I cut?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can cut MP3, WAV, OGG, FLAC, AAC, M4A and most other audio formats that your browser supports. The output is always saved as WAV, which is lossless." }
+          "name": "Is my audio uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All audio cutting is done using the Web Audio API which runs entirely in your browser. Your files never leave your device and are never transmitted to any server."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my audio file uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All processing is done entirely inside your browser using the Web Audio API. Your file never leaves your device." }
+          "name": "What formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The audio cutter supports MP3, WAV, OGG, FLAC, AAC, M4A, and other common audio formats that your browser can decode."
+          }
         },
         {
           "@type": "Question",
-          "name": "Why is the output a WAV file?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Web Audio API decodes audio into raw PCM data which is re-encoded as WAV — a lossless format. WAV files are universally compatible and require no additional encoding libraries." }
+          "name": "Will cutting reduce audio quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The selected range is exported as lossless WAV audio. This avoids extra lossy compression, though the downloaded file may be larger than the original MP3 or AAC file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cut MP3 files on mobile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The tool works in modern mobile browsers, but very large files may be limited by your phone's available memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the download a WAV file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The browser decodes audio into raw PCM samples and exports the selected range as WAV. WAV is lossless and widely compatible, but it can be larger than compressed formats like MP3."
+          }
         }
       ]
     },
@@ -96,10 +141,30 @@
       "name": "How to Cut Audio Online",
       "description": "Trim an audio file in your browser by selecting a start and end time, previewing the clip, and downloading the result.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload an audio file", "text": "Choose an MP3, WAV, OGG, FLAC, AAC, M4A, or other supported audio file." },
-        { "@type": "HowToStep", "position": 2, "name": "Set start and end times", "text": "Use the waveform and time inputs to choose the part of the audio you want to keep." },
-        { "@type": "HowToStep", "position": 3, "name": "Preview the clip", "text": "Play the selected range to confirm the cut before creating the output file." },
-        { "@type": "HowToStep", "position": 4, "name": "Cut and download", "text": "Click Cut Audio and download the trimmed WAV file after local processing finishes." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Upload an audio file",
+          "text": "Choose an MP3, WAV, OGG, FLAC, AAC, M4A, or other supported audio file."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set start and end times",
+          "text": "Use the waveform and time inputs to choose the part of the audio you want to keep."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Preview the clip",
+          "text": "Play the selected range to confirm the cut before creating the output file."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Cut and download",
+          "text": "Click Cut Audio and download the trimmed WAV file after local processing finishes."
+        }
       ]
     }
   ]
@@ -456,7 +521,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/audio-cut.js?v=7c2601cbfe7d"></script>
 </body>

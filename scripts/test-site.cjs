@@ -33,6 +33,36 @@ async function run(browser) {
     await page.setViewportSize({ width, height: 768 });
     for (const route of routes.keys()) {
       await page.goto(origin + route);
+      if (width === 375 && (route === '/' || route.startsWith('/pages/'))) {
+        const { graph, visible, groups } = await page.evaluate(() => {
+          const clean = el => el.textContent.replace(/\s+/g, ' ').trim();
+          return {
+            graph: [...document.querySelectorAll('script[type="application/ld+json"]')]
+              .flatMap(el => JSON.parse(el.textContent)['@graph']),
+            visible: [...document.querySelectorAll('details.faq-item')].map(el => [
+              clean(el.querySelector('summary')), clean(el.querySelector('.faq-item__a')),
+            ]),
+            groups: document.querySelectorAll('.tool-faq .btn-group, .related-tools, .tool-related').length,
+          };
+        });
+        const get = type => {
+          const matches = graph.filter(node => node['@type'] === type);
+          assert.equal(matches.length, 1, route + ': ' + type);
+          return matches[0];
+        };
+        if (route === '/') {
+          const list = get('ItemList').itemListElement;
+          assert.deepEqual(list.map(item => item.position), list.map((_, i) => i + 1));
+          const tools = [...routes.keys()].filter(url => url.startsWith('/pages/'));
+          assert.deepEqual(list.map(item => item.url).sort(), tools.map(url => origin + url).sort());
+        } else {
+          get('WebApplication');
+          get('BreadcrumbList');
+          const faq = get('FAQPage').mainEntity;
+          assert.deepEqual(faq.map(q => [q.name, q.acceptedAnswer.text]), visible, route);
+          assert.ok(groups <= 1, route + ': duplicated related tools');
+        }
+      }
       const state = await page.evaluate(() => ({
         canonical: document.querySelector('link[rel="canonical"]')?.href,
         metadata: Boolean(document.title && document.querySelector('meta[name="description"]')?.content),

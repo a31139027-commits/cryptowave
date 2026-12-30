@@ -67,14 +67,38 @@
       "description": "Convert JPG, PNG, GIF, AVIF, BMP, TIFF images to WebP format online. Free, client-side, no upload required.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["JPG to WebP", "PNG to WebP", "GIF to WebP", "AVIF to WebP", "BMP to WebP", "Batch conversion", "Quality control", "No file upload", "Canvas API"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "JPG to WebP",
+        "PNG to WebP",
+        "GIF to WebP",
+        "AVIF to WebP",
+        "BMP to WebP",
+        "Batch conversion",
+        "Quality control",
+        "No file upload",
+        "Canvas API"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Image to WebP", "item": "https://cryptowaveapp.com/pages/image-webp" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image to WebP",
+          "item": "https://cryptowaveapp.com/pages/image-webp"
+        }
       ]
     },
     {
@@ -83,17 +107,42 @@
         {
           "@type": "Question",
           "name": "Does converting to WebP reduce image quality?",
-          "acceptedAnswer": { "@type": "Answer", "text": "WebP uses lossy compression similar to JPEG but more efficiently. At 85% quality (the default), images look virtually identical to the original but are 25–35% smaller. You can increase quality to 95–100% for lossless-like results." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebP uses lossy compression similar to JPEG but more efficiently. At 85% quality (the default), images look virtually identical to the original but are 25–35% smaller. You can increase quality to 95–100% for lossless-like results."
+          }
         },
         {
           "@type": "Question",
           "name": "Is WebP supported in all browsers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. WebP is supported in all modern browsers including Chrome, Firefox, Safari (since v14), Edge, and Opera. It is the recommended format for web images." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. WebP is supported in all modern browsers including Chrome, Firefox, Safari (since v14), Edge, and Opera. It is the recommended format for web images."
+          }
         },
         {
           "@type": "Question",
           "name": "Are my images uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All conversion happens entirely in your browser using the Canvas API. Your images never leave your device." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All conversion happens entirely in your browser using the Canvas API. Your images never leave your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert multiple images at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add multiple files and convert them in one batch. Very large batches may be limited by browser memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What quality setting should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "85% is a good default for most website images. Use 90% to 100% when visual quality matters more than file size."
+          }
         }
       ]
     }
@@ -435,7 +484,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/modules/image-webp.js?v=90d6882e7c3a"></script>
 </body>

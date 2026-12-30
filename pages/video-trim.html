@@ -66,14 +66,34 @@
       "description": "Trim and cut video files online for free. Upload MP4, MKV, MOV or WebM, set start and end times with a live preview player, and download the trimmed clip. Powered by FFmpeg.wasm.",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Trim MP4 MKV MOV WebM", "Live video preview", "Set start/end from playback position", "Download in original format", "Powered by FFmpeg.wasm — 100% client-side"]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Trim MP4 MKV MOV WebM",
+        "Live video preview",
+        "Set start/end from playback position",
+        "Download in original format",
+        "Powered by FFmpeg.wasm — 100% client-side"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cryptowaveapp.com" },
-        { "@type": "ListItem", "position": 2, "name": "Video Trimmer", "item": "https://cryptowaveapp.com/pages/video-trim" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cryptowaveapp.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video Trimmer",
+          "item": "https://cryptowaveapp.com/pages/video-trim"
+        }
       ]
     },
     {
@@ -81,18 +101,43 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What video formats can I trim?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You can trim MP4, MKV, MOV, AVI, WebM, and most other common video formats. The output is saved in the same format as the input." }
+          "name": "Are my videos uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All trimming is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server."
+          }
         },
         {
           "@type": "Question",
-          "name": "How do I set the start and end times?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Play the video preview to find the exact moment you want, then click 'Set Start' or 'Set End' to capture the current playback position. You can also type times manually in seconds." }
+          "name": "What formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The trimmer supports MP4, MKV, MOV, AVI, WebM, and many more common video formats. FFmpeg.wasm handles a wide range of codecs and containers."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is my video uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. All trimming is done inside your browser using FFmpeg.wasm. Your video file never leaves your device." }
+          "name": "Will trimming reduce quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Stream copy mode is used when possible, which cuts the video without re-encoding. This preserves the original video and audio quality exactly, while also being much faster than re-encoding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I trim large video files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Large files can work, but processing depends on your device memory and browser limits. For very large videos, a desktop browser usually works better than a phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work without installing software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The trimmer runs in your browser with FFmpeg.wasm, so you do not need to install a desktop video editor for simple cuts."
+          }
         }
       ]
     },
@@ -101,10 +146,30 @@
       "name": "How to Trim a Video Online",
       "description": "Trim a video file in your browser by selecting start and end times, then download the cut clip without uploading the file.",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Upload a video", "text": "Choose an MP4, MKV, MOV, WebM, or other supported video file from your device." },
-        { "@type": "HowToStep", "position": 2, "name": "Set the start time", "text": "Use the preview player to find the beginning of the clip, then click Set Start or enter the time manually." },
-        { "@type": "HowToStep", "position": 3, "name": "Set the end time", "text": "Move to the end of the clip and click Set End, or type the exact end time in seconds." },
-        { "@type": "HowToStep", "position": 4, "name": "Trim and download", "text": "Click Trim Video and download the finished clip after browser-side processing completes." }
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Upload a video",
+          "text": "Choose an MP4, MKV, MOV, WebM, or other supported video file from your device."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set the start time",
+          "text": "Use the preview player to find the beginning of the clip, then click Set Start or enter the time manually."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Set the end time",
+          "text": "Move to the end of the clip and click Set End, or type the exact end time in seconds."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Trim and download",
+          "text": "Click Trim Video and download the finished clip after browser-side processing completes."
+        }
       ]
     }
   ]
@@ -470,7 +535,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=63bf8d91eb71"></script>
+<script src="../js/utils.js?v=a608fab24c4a"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/video-editor.js?v=5db2c14bbfd7"></script>
 <script src="../js/modules/video-trim.js?v=bb9ae0745ece"></script>
