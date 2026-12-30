@@ -394,7 +394,7 @@ const Utils = (() => {
       });
 
       // Global counter
-      incrementCount(btn.id);
+      incrementCount(btn.dataset.countId || btn.id);
     });
   }
 
