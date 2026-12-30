@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <!-- shared:head -->
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -12,6 +13,7 @@
   </script>
   <script src="js/analytics-loader.js?v=85f4896e3202" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- end:head -->
   <title>Privacy Policy | CryptoWave</title>
   <meta name="description" content="CryptoWave privacy policy. Learn how browser-based tools process files locally and how analytics and usage counters are used." />
   <meta name="robots" content="index, follow" />
@@ -54,12 +56,12 @@
     </a>
     <button class="hamburger" aria-label="Menu">&#9776;</button>
     <ul class="navbar__nav">
-      <li><a href="/">Home</a></li>
-      <li><a href="pages/aes">Crypto</a></li>
-      <li><a href="pages/audio">Audio</a></li>
-      <li><a href="pages/video">Video</a></li>
-      <li><a href="pages/pdf-merge">PDF</a></li>
-      <li><a href="privacy" class="active">Privacy</a></li>
+      <li><a href="/" data-icon="home">Home</a></li>
+      <li><a href="pages/aes" data-icon="aes">Crypto</a></li>
+      <li><a href="pages/audio" data-icon="audio">Audio</a></li>
+      <li><a href="pages/video" data-icon="video">Video</a></li>
+      <li><a href="pages/pdf-merge" data-icon="pdf">PDF</a></li>
+      <li><a href="privacy" class="active" data-icon="hash">Privacy</a></li>
     </ul>
   </div>
 </nav>
@@ -167,7 +169,7 @@
   </div>
 </footer>
 
-<script src="js/utils.js?v=b0fa64f9032c"></script>
+<script src="js/utils.js?v=63bf8d91eb71"></script>
 <script src="js/theme.js?v=a2ebdbaacb26"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {

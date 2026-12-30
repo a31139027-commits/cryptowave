@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <!-- shared:head -->
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../favicon.png" />
@@ -11,7 +12,8 @@
     })();
   </script>
   <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- end:head -->
   <title>MP4 to WAV Converter Online | CryptoWave</title>
   <meta name="description" content="Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one." />
   <meta name="robots" content="index, follow" />
@@ -66,114 +68,114 @@
       CryptoWave
     </a>
     <ul class="navbar__nav">
-      <li><a href="../">🏠 Home</a></li>
+      <li><a href="../" data-icon="home">Home</a></li>
 
       <li class="dropdown">
-        <a href="aes">🔐 Crypto <span class="dropdown__arrow">▾</span></a>
+        <a href="aes" data-icon="aes">Crypto <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
-          <a href="aes">🔒 AES Encryption</a>
-          <a href="rsa">🗝️ RSA Encryption</a>
+          <a href="aes" data-icon="aes">AES Encryption</a>
+          <a href="rsa" data-icon="rsa">RSA Encryption</a>
           <div class="dropdown__divider"></div>
-          <a href="des">🔓 DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
-          <a href="tripledes">🔐 Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
+          <a href="des" data-icon="des">DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
+          <a href="tripledes" data-icon="tripledes">Triple DES <span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;">Legacy</span></a>
         </div></div>
       </li>
 
       <li class="dropdown">
-        <a href="sha256"># Hash <span class="dropdown__arrow">▾</span></a>
+        <a href="sha256" data-icon="sha256">Hash <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
-          <a href="sha256">🔏 SHA / MD5</a>
-          <a href="hash#tab-hmac">🛡️ HMAC</a>
-          <a href="bcrypt">🔑 Bcrypt</a>
+          <a href="sha256" data-icon="sha256">SHA / MD5</a>
+          <a href="hash#tab-hmac" data-icon="hash">HMAC</a>
+          <a href="bcrypt" data-icon="bcrypt">Bcrypt</a>
         </div></div>
       </li>
 
       <li class="dropdown">
-        <a href="encoding">⇄ Encoding <span class="dropdown__arrow">▾</span></a>
+        <a href="encoding" data-icon="encoding">Encoding <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
-          <a href="encoding">64 Base64</a>
-          <a href="encoding#tab-hex">0x Hex</a>
-          <a href="encoding#tab-url">% URL Encode</a>
-          <a href="encoding#tab-html-ent">&lt;&gt; HTML Entities</a>
-          <a href="encoding#tab-jwt">JWT Decoder</a>
+          <a href="encoding" data-icon="encoding">Base64</a>
+          <a href="encoding#tab-hex" data-icon="hex">Hex</a>
+          <a href="encoding#tab-url" data-icon="url">URL Encode</a>
+          <a href="encoding#tab-html-ent" data-icon="html-ent">HTML Entities</a>
+          <a href="encoding#tab-jwt" data-icon="jwt">JWT Decoder</a>
         </div></div>
       </li>
 
       <li class="dropdown">
-        <a href="audio" class="active">🎵 Media <span class="dropdown__arrow">▾</span></a>
+        <a href="audio" class="active" data-icon="media">Media <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner dropdown__menu-inner--cols">
           <div class="dropdown__col">
-            <div class="dropdown__col-head">🎵 Audio</div>
+            <div class="dropdown__col-head" data-icon="audio">Audio</div>
             <div class="dropdown__col-divider"></div>
-            <a href="audio">🎵 Audio Converter</a>
-            <a href="audio-cut">✂️ Audio Cutter</a>
-            <a href="audio-merge">🔗 Audio Merger</a>
-            <a href="audio-volume">🔊 Audio Volume</a>
-            <a href="audio-reverse">🔄 Audio Reverse</a>
-            <a href="audio-pitch">🎼 Audio Pitch</a>
-            <a href="mp4-to-mp3"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MP4 to MP3</a>
-            <a href="mp4-to-wav" class="active"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MP4 to WAV</a>
-            <a href="wav-to-mp3"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> WAV to MP3</a>
+            <a href="audio" data-icon="audio">Audio Converter</a>
+            <a href="audio-cut" data-icon="audio-cut">Audio Cutter</a>
+            <a href="audio-merge" data-icon="audio-merge">Audio Merger</a>
+            <a href="audio-volume" data-icon="audio-volume">Audio Volume</a>
+            <a href="audio-reverse" data-icon="audio-reverse">Audio Reverse</a>
+            <a href="audio-pitch" data-icon="audio-pitch">Audio Pitch</a>
+            <a href="mp4-to-mp3" data-icon="convert">MP4 to MP3</a>
+            <a href="mp4-to-wav" class="active" data-icon="convert">MP4 to WAV</a>
+            <a href="wav-to-mp3" data-icon="convert">WAV to MP3</a>
           </div>
           <div class="dropdown__col">
-            <div class="dropdown__col-head">🎬 Video</div>
+            <div class="dropdown__col-head" data-icon="video">Video</div>
             <div class="dropdown__col-divider"></div>
-            <a href="video">🎬 Video Converter</a>
-            <a href="video-trim">✂️ Video Trimmer</a>
-            <a href="video-merge">🔗 Video Merger</a>
-            <a href="video-rotate">🔄 Video Rotate/Flip</a>
-            <a href="video-speed">⏩ Video Speed</a>
-            <a href="video-loop">🔁 Video Loop</a>
-            <a href="video-volume">🔊 Video Volume</a>
-            <a href="video-crop">✂️ Video Crop</a>
-            <a href="mov-to-mp4"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MOV to MP4</a>
-            <a href="gif-to-mp4"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> GIF to MP4</a>
-            <a href="mp4-to-gif"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MP4 to GIF</a>
+            <a href="video" data-icon="video">Video Converter</a>
+            <a href="video-trim" data-icon="video-trim">Video Trimmer</a>
+            <a href="video-merge" data-icon="video-merge">Video Merger</a>
+            <a href="video-rotate" data-icon="video-rotate">Video Rotate/Flip</a>
+            <a href="video-speed" data-icon="video-speed">Video Speed</a>
+            <a href="video-loop" data-icon="video-loop">Video Loop</a>
+            <a href="video-volume" data-icon="video-volume">Video Volume</a>
+            <a href="video-crop" data-icon="video-crop">Video Crop</a>
+            <a href="mov-to-mp4" data-icon="convert">MOV to MP4</a>
+            <a href="gif-to-mp4" data-icon="convert">GIF to MP4</a>
+            <a href="mp4-to-gif" data-icon="convert">MP4 to GIF</a>
           </div>
         </div></div>
       </li>
 
       <li class="dropdown">
-        <a href="image">🖼️ Image <span class="dropdown__arrow">▾</span></a>
+        <a href="image" data-icon="image">Image <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
-          <a href="image">🗜️ Compress</a>
-          <a href="image#convert">⇄ Convert Format</a>
-          <a href="image-to-pdf">📄 Image to PDF</a>
-          <a href="image-webp">🌐 Image to WebP</a>
-          <a href="jpg-to-png"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> JPG to PNG</a>
-          <a href="png-to-jpg"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PNG to JPG</a>
-          <a href="webp-to-jpg"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> WEBP to JPG</a>
-          <a href="webp-to-png"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> WEBP to PNG</a>
-          <a href="jpg-to-webp"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> JPG to WEBP</a>
-          <a href="png-to-webp"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PNG to WEBP</a>
+          <a href="image" data-icon="image">Compress</a>
+          <a href="image#convert" data-icon="convert">Convert Format</a>
+          <a href="image-to-pdf" data-icon="pdf">Image to PDF</a>
+          <a href="image-webp" data-icon="image-webp">Image to WebP</a>
+          <a href="jpg-to-png" data-icon="convert">JPG to PNG</a>
+          <a href="png-to-jpg" data-icon="convert">PNG to JPG</a>
+          <a href="webp-to-jpg" data-icon="convert">WEBP to JPG</a>
+          <a href="webp-to-png" data-icon="convert">WEBP to PNG</a>
+          <a href="jpg-to-webp" data-icon="convert">JPG to WEBP</a>
+          <a href="png-to-webp" data-icon="convert">PNG to WEBP</a>
         </div></div>
       </li>
 
       <li class="dropdown">
-        <a href="pdf-merge">📄 PDF <span class="dropdown__arrow">▾</span></a>
+        <a href="pdf-merge" data-icon="pdf">PDF <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
-          <a href="pdf-merge">📎 PDF Merger</a>
-          <a href="pdf-compress"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf"></use></svg> PDF Compressor</a>
-          <a href="pdf-split">✂️ PDF Splitter</a>
-          <a href="pdf-images">🖼️ PDF to Images</a>
-          <a href="pdf-to-jpg"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PDF to JPG</a>
-          <a href="pdf-to-png"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PDF to PNG</a>
-          <a href="image-to-pdf">📄 Image to PDF</a>
+          <a href="pdf-merge" data-icon="pdf-merge">PDF Merger</a>
+          <a href="pdf-compress" data-icon="pdf">PDF Compressor</a>
+          <a href="pdf-split" data-icon="pdf-split">PDF Splitter</a>
+          <a href="pdf-images" data-icon="pdf-images">PDF to Images</a>
+          <a href="pdf-to-jpg" data-icon="convert">PDF to JPG</a>
+          <a href="pdf-to-png" data-icon="convert">PDF to PNG</a>
+          <a href="image-to-pdf" data-icon="pdf">Image to PDF</a>
         </div></div>
       </li>
       <li class="dropdown">
-        <a href="password">🔧 Tools <span class="dropdown__arrow">▾</span></a>
+        <a href="password" data-icon="tools">Tools <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
-          <a href="password">🔑 Password Generator</a>
-          <a href="qrcode">⬛ QR Code</a>
+          <a href="password" data-icon="password">Password Generator</a>
+          <a href="qrcode" data-icon="qrcode">QR Code</a>
           <div class="dropdown__divider"></div>
-          <a href="date-diff">📅 Date Difference</a>
-          <a href="age">🎂 Age Calculator</a>
+          <a href="date-diff" data-icon="date-diff">Date Difference</a>
+          <a href="age" data-icon="age">Age Calculator</a>
           <div class="dropdown__divider"></div>
-          <a href="tts">🔊 Text to Speech</a>
-          <a href="word-count">📝 Word Counter</a>
-          <a href="base-convert">🔢 Base Converter</a>
-          <a href="color-convert">🎨 Color Converter</a>
+          <a href="tts" data-icon="tts">Text to Speech</a>
+          <a href="word-count" data-icon="word-count">Word Counter</a>
+          <a href="base-convert" data-icon="base-convert">Base Converter</a>
+          <a href="color-convert" data-icon="color-convert">Color Converter</a>
         </div></div>
       </li>
     </ul>
@@ -276,7 +278,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=b0fa64f9032c"></script>
+<script src="../js/utils.js?v=63bf8d91eb71"></script>
 <script src="../js/theme.js?v=a2ebdbaacb26"></script>
 <script src="../js/conversion-metrics.js?v=f2333aefc843"></script>
 <script src="../js/media-batch.js?v=d59ef54b60db"></script>

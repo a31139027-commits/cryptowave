@@ -479,42 +479,42 @@ const Utils = (() => {
     var RELATED = {
       'mp4-to-gif': [['Video Converter','video'],['Video Crop','video-crop'],['Video Trim','video-trim']],
       'mov-to-mp4': [['Video Converter','video'],['Video Trim','video-trim'],['MP4 to GIF','mp4-to-gif']],
-      'aes':           [['🔑 DES Encryption','des'],['🔐 3DES Encryption','tripledes'],['🔒 RSA Encryption','rsa'],['# Hash Generator','hash']],
-      'des':           [['🔐 AES Encryption','aes'],['🔐 3DES Encryption','tripledes'],['🔒 RSA Encryption','rsa'],['# Hash Generator','hash']],
-      'tripledes':     [['🔐 AES Encryption','aes'],['🔑 DES Encryption','des'],['🔒 RSA Encryption','rsa'],['# Hash Generator','hash']],
-      'rsa':           [['🔐 AES Encryption','aes'],['🔑 DES Encryption','des'],['# Hash Generator','hash'],['🔑 Password Gen','password']],
-      'hash':          [['🔐 AES Encryption','aes'],['🔒 RSA Encryption','rsa'],['⇌ Encoding','encoding'],['🔑 Password Gen','password']],
-      'sha256':        [['🔐 AES Encryption','aes'],['🔒 RSA Encryption','rsa'],['🔑 Bcrypt Hash','bcrypt'],['🔑 Password Gen','password']],
-      'bcrypt':        [['# SHA/MD5 Hash','sha256'],['🔐 AES Encryption','aes'],['🔑 Password Gen','password'],['⇌ Encoding','encoding']],
-      'encoding':      [['# Hash Generator','hash'],['🔐 AES Encryption','aes'],['⬡ Base Convert','base-convert'],['🔑 Password Gen','password']],
-      'password':      [['🔐 AES Encryption','aes'],['# Hash Generator','hash'],['⊞ QR Code','qrcode'],['🔒 RSA Encryption','rsa']],
-      'qrcode':        [['🔑 Password Gen','password'],['🖼 Image Compress','image'],['⇌ Encoding','encoding']],
-      'age':           [['📅 Date Diff','date-diff'],['📝 Word Count','word-count']],
-      'date-diff':     [['🎂 Age Calc','age'],['📝 Word Count','word-count']],
-      'base-convert':  [['⇌ Encoding','encoding'],['# Hash Generator','hash'],['🔐 AES Encryption','aes']],
-      'color-convert': [['🖼 Image Compress','image'],['⊞ QR Code','qrcode'],['⇌ Encoding','encoding']],
-      'word-count':    [['⇌ Encoding','encoding'],['📅 Date Diff','date-diff'],['🗣 TTS','tts']],
-      'image':         [['🌐 Image to WebP','image-webp'],['📄 PDF Merge','pdf-merge'],['⊞ QR Code','qrcode']],
-      'image-webp':    [['🖼 Image Compress','image'],['📄 PDF Merge','pdf-merge'],['⊞ QR Code','qrcode']],
-      'audio':         [['✂ Audio Cutter','audio-cut'],['🔀 Audio Merge','audio-merge'],['🎵 MP4 to MP3','mp4-to-mp3'],['🔊 Volume Adjust','audio-volume']],
-      'audio-cut':     [['🔀 Audio Merge','audio-merge'],['🔊 Volume Adjust','audio-volume'],['⏪ Audio Reverse','audio-reverse'],['🎵 MP4 to MP3','mp4-to-mp3']],
-      'audio-merge':   [['✂ Audio Cutter','audio-cut'],['🔊 Volume Adjust','audio-volume'],['🎵 MP4 to MP3','mp4-to-mp3']],
-      'audio-pitch':   [['✂ Audio Cutter','audio-cut'],['⏪ Audio Reverse','audio-reverse'],['🔊 Volume Adjust','audio-volume']],
-      'audio-reverse': [['✂ Audio Cutter','audio-cut'],['🎚 Pitch Shift','audio-pitch'],['🔊 Volume Adjust','audio-volume']],
-      'audio-volume':  [['✂ Audio Cutter','audio-cut'],['🔀 Audio Merge','audio-merge'],['🎵 MP4 to MP3','mp4-to-mp3']],
-      'mp4-to-mp3':    [['✂ Audio Cutter','audio-cut'],['🔊 Volume Adjust','audio-volume'],['🎬 Video Converter','video']],
-      'tts':           [['✂ Audio Cutter','audio-cut'],['🎵 MP4 to MP3','mp4-to-mp3'],['📝 Word Count','word-count']],
-      'video':         [['✂ Video Trim','video-trim'],['🔄 Video Rotate','video-rotate'],['⚡ Video Speed','video-speed'],['🎵 MP4 to MP3','mp4-to-mp3']],
-      'video-trim':    [['🔄 Video Rotate','video-rotate'],['⚡ Video Speed','video-speed'],['🔀 Video Merge','video-merge'],['🎵 MP4 to MP3','mp4-to-mp3']],
-      'video-rotate':  [['✂ Video Trim','video-trim'],['⚡ Video Speed','video-speed'],['✂ Video Crop','video-crop']],
-      'video-merge':   [['✂ Video Trim','video-trim'],['⚡ Video Speed','video-speed'],['🔁 Video Loop','video-loop']],
-      'video-speed':   [['✂ Video Trim','video-trim'],['🔄 Video Rotate','video-rotate'],['🔁 Video Loop','video-loop']],
-      'video-loop':    [['✂ Video Trim','video-trim'],['🔀 Video Merge','video-merge'],['⚡ Video Speed','video-speed']],
-      'video-crop':    [['🔄 Video Rotate','video-rotate'],['✂ Video Trim','video-trim'],['🖼 Image Compress','image']],
-      'video-volume':  [['✂ Video Trim','video-trim'],['🔊 Audio Volume','audio-volume'],['🎵 MP4 to MP3','mp4-to-mp3']],
-      'pdf-merge':     [['✂ PDF Split','pdf-split'],['🖼 PDF to Images','pdf-images'],['🖼 Image Compress','image']],
-      'pdf-split':     [['📄 PDF Merge','pdf-merge'],['🖼 PDF to Images','pdf-images'],['🖼 Image Compress','image']],
-      'pdf-images':    [['📄 PDF Merge','pdf-merge'],['✂ PDF Split','pdf-split'],['🖼 Image Compress','image']],
+      'aes':           [['DES Encryption','des'],['3DES Encryption','tripledes'],['RSA Encryption','rsa'],['Hash Generator','hash']],
+      'des':           [['AES Encryption','aes'],['3DES Encryption','tripledes'],['RSA Encryption','rsa'],['Hash Generator','hash']],
+      'tripledes':     [['AES Encryption','aes'],['DES Encryption','des'],['RSA Encryption','rsa'],['Hash Generator','hash']],
+      'rsa':           [['AES Encryption','aes'],['DES Encryption','des'],['Hash Generator','hash'],['Password Gen','password']],
+      'hash':          [['AES Encryption','aes'],['RSA Encryption','rsa'],['Encoding','encoding'],['Password Gen','password']],
+      'sha256':        [['AES Encryption','aes'],['RSA Encryption','rsa'],['Bcrypt Hash','bcrypt'],['Password Gen','password']],
+      'bcrypt':        [['SHA/MD5 Hash','sha256'],['AES Encryption','aes'],['Password Gen','password'],['Encoding','encoding']],
+      'encoding':      [['Hash Generator','hash'],['AES Encryption','aes'],['Base Convert','base-convert'],['Password Gen','password']],
+      'password':      [['AES Encryption','aes'],['Hash Generator','hash'],['QR Code','qrcode'],['RSA Encryption','rsa']],
+      'qrcode':        [['Password Gen','password'],['Image Compress','image'],['Encoding','encoding']],
+      'age':           [['Date Diff','date-diff'],['Word Count','word-count']],
+      'date-diff':     [['Age Calc','age'],['Word Count','word-count']],
+      'base-convert':  [['Encoding','encoding'],['Hash Generator','hash'],['AES Encryption','aes']],
+      'color-convert': [['Image Compress','image'],['QR Code','qrcode'],['Encoding','encoding']],
+      'word-count':    [['Encoding','encoding'],['Date Diff','date-diff'],['TTS','tts']],
+      'image':         [['Image to WebP','image-webp'],['PDF Merge','pdf-merge'],['QR Code','qrcode']],
+      'image-webp':    [['Image Compress','image'],['PDF Merge','pdf-merge'],['QR Code','qrcode']],
+      'audio':         [['Audio Cutter','audio-cut'],['Audio Merge','audio-merge'],['MP4 to MP3','mp4-to-mp3'],['Volume Adjust','audio-volume']],
+      'audio-cut':     [['Audio Merge','audio-merge'],['Volume Adjust','audio-volume'],['Audio Reverse','audio-reverse'],['MP4 to MP3','mp4-to-mp3']],
+      'audio-merge':   [['Audio Cutter','audio-cut'],['Volume Adjust','audio-volume'],['MP4 to MP3','mp4-to-mp3']],
+      'audio-pitch':   [['Audio Cutter','audio-cut'],['Audio Reverse','audio-reverse'],['Volume Adjust','audio-volume']],
+      'audio-reverse': [['Audio Cutter','audio-cut'],['Pitch Shift','audio-pitch'],['Volume Adjust','audio-volume']],
+      'audio-volume':  [['Audio Cutter','audio-cut'],['Audio Merge','audio-merge'],['MP4 to MP3','mp4-to-mp3']],
+      'mp4-to-mp3':    [['Audio Cutter','audio-cut'],['Volume Adjust','audio-volume'],['Video Converter','video']],
+      'tts':           [['Audio Cutter','audio-cut'],['MP4 to MP3','mp4-to-mp3'],['Word Count','word-count']],
+      'video':         [['Video Trim','video-trim'],['Video Rotate','video-rotate'],['Video Speed','video-speed'],['MP4 to MP3','mp4-to-mp3']],
+      'video-trim':    [['Video Rotate','video-rotate'],['Video Speed','video-speed'],['Video Merge','video-merge'],['MP4 to MP3','mp4-to-mp3']],
+      'video-rotate':  [['Video Trim','video-trim'],['Video Speed','video-speed'],['Video Crop','video-crop']],
+      'video-merge':   [['Video Trim','video-trim'],['Video Speed','video-speed'],['Video Loop','video-loop']],
+      'video-speed':   [['Video Trim','video-trim'],['Video Rotate','video-rotate'],['Video Loop','video-loop']],
+      'video-loop':    [['Video Trim','video-trim'],['Video Merge','video-merge'],['Video Speed','video-speed']],
+      'video-crop':    [['Video Rotate','video-rotate'],['Video Trim','video-trim'],['Image Compress','image']],
+      'video-volume':  [['Video Trim','video-trim'],['Audio Volume','audio-volume'],['MP4 to MP3','mp4-to-mp3']],
+      'pdf-merge':     [['PDF Split','pdf-split'],['PDF to Images','pdf-images'],['Image Compress','image']],
+      'pdf-split':     [['PDF Merge','pdf-merge'],['PDF to Images','pdf-images'],['Image Compress','image']],
+      'pdf-images':    [['PDF Merge','pdf-merge'],['PDF Split','pdf-split'],['Image Compress','image']],
     };
     var page = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     var tools = RELATED[page];
@@ -527,7 +527,7 @@ const Utils = (() => {
         const link = document.createElement('a');
         link.className = 'btn btn--ghost';
         link.href = href;
-        link.textContent = label.replace(/^[^a-zA-Z0-9]+/, '');
+        link.textContent = label;
         related.append(link);
       }
       return;
@@ -548,24 +548,23 @@ const Utils = (() => {
   // Shared menus and related links use the same symbols as the tool pages.
   function initToolIcons() {
     const sprite = new URL('../css/fluent.svg', document.querySelector('script[src*="js/utils.js"]').src);
-    const categories = { 'MOV to MP4': 'video', 'MP4 to GIF': 'gif', Home: 'home', Crypto: 'aes', Hash: 'sha256', Encoding: 'encoding',
-      Media: 'media', Image: 'image', Tools: 'tools', Audio: 'audio', Video: 'video' };
-    document.querySelectorAll('.navbar__nav a, .dropdown__col-head, .related-tools__item').forEach(link => {
-      const node = link.firstChild;
-      if (!node || node.nodeType !== Node.TEXT_NODE) return;
-      const label = node.data.trim().replace(/^(?:[^a-zA-Z\s]+|0x|&lt;&gt;)\s+/, '');
-      const page = link.pathname?.split('/').pop().replace(/\.html$/, '');
-      const tab = link.hash?.replace(/^#(tab-)?/, '');
-      const id = categories[label] || (tab === 'hmac' ? 'hash' : tab) || (page === 'privacy' ? 'hash' : page);
-      if (!id) return;
+    const icons = new Map();
+    document.querySelectorAll('.dropdown__menu a[data-icon]').forEach(link => {
+      if (!icons.has(link.pathname)) icons.set(link.pathname, link.dataset.icon);
+    });
+    document.querySelectorAll('.related-tools__item').forEach(link => {
+      const id = icons.get(link.pathname);
+      if (id) link.dataset.icon = id;
+    });
+    document.querySelectorAll('[data-icon]').forEach(link => {
+      const id = link.dataset.icon;
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'cw-icon');
       svg.setAttribute('aria-hidden', 'true');
       const use = document.createElementNS(svg.namespaceURI, 'use');
       use.setAttribute('href', sprite.href + '#' + id);
       svg.append(use);
-      node.data = ' ' + label + ' ';
-      link.prepend(svg);
+      link.prepend(svg, ' ');
     });
   }
 

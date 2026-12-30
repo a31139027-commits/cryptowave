@@ -19,21 +19,22 @@ function version(match, attr, prefix, file) {
 
 const nav = /<nav class="navbar">[^]*?<\/nav>/;
 const footer = /<footer class="footer"[^>]*>[^]*?<\/footer>/;
-const theme = /<script>\s*\(function\(\)\{\s*var t = localStorage\.getItem\('cw-theme'\);[^]*?<\/script>/;
+const head = /<!-- shared:head -->[^]*?<!-- end:head -->/;
 function block(file, html, pattern) {
   const matches = html.match(new RegExp(pattern.source, 'g'));
   if (matches?.length !== 1) throw Error(file + ': expected one ' + pattern);
   return matches[0];
 }
 
-const home = read('index.html');
-const bootstrap = block('index.html', home, theme);
-const compact = block('about.html', read('about.html'), nav);
-const menu = block('index.html', home, nav)
+const template = name => read('templates/' + name + '.inc').trimEnd();
+const commonHead = template('head');
+const compact = template('navbar-info');
+const home = template('navbar');
+const menu = home
   .replace('src="favicon.png"', 'src="../favicon.png"')
   .replace(' class="active"', '').replaceAll('href="pages/', 'href="')
-  .replaceAll('href="/"', 'href="../"').replaceAll('href="css/', 'href="../css/');
-const toolFooter = block('pages/aes.html', read('pages/aes.html'), footer);
+  .replaceAll('href="/"', 'href="../"');
+const toolFooter = template('footer');
 const rootFooter = toolFooter.replaceAll('href="../', 'href="/')
   .replace(/href="(?!\/)/g, 'href="pages/');
 
@@ -70,18 +71,21 @@ for (const file of [...files, '404.html']) {
       .replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' ');
     directory.push('- [' + title + '](https://cryptowaveapp.com' + route + ')');
   }
-  html = html.replace(block(file, html, theme), () => bootstrap);
-  if (file !== 'index.html' && file !== '404.html') {
-    const navbar = tool ? toolMenu(file.slice(6, -5)) : file === 'privacy.html'
-      ? compact.replace('href="privacy"', 'href="privacy" class="active"') : compact;
-    html = html.replace(block(file, html, nav), () => navbar)
-      .replace(block(file, html, footer), () => tool ? toolFooter : rootFooter);
-  }
-  if (file === '404.html') {
-    html = html.replace(/(src|href)="(?=favicon|pages\/|css\/|js\/|og-image)/g, '$1="/');
-  }
-  html = html.replaceAll('https://cryptowaveapp.com/og-image2-removebg-preview.png', 'https://cryptowaveapp.com/social-card.jpg')
-    .replaceAll('og-image2-removebg-preview.png', 'favicon.png')
+  const error = file === '404.html';
+  const index = file === 'index.html';
+  let navbar = compact;
+  if (tool) navbar = toolMenu(file.slice(6, -5));
+  if (index) navbar = home;
+  if (error) navbar = template('navbar-error');
+  if (file === 'privacy.html') navbar = compact.replace('href="privacy"', 'href="privacy" class="active"');
+  const bottom = index ? template('footer-home') : error ? template('footer-error') : tool ? toolFooter : rootFooter;
+  const prefix = tool ? '../' : error ? '/' : '';
+  const sharedHead = commonHead.split('\n')
+    .filter(line => !error || !line.includes('analytics-loader.js'))
+    .join('\n').replaceAll('{{root}}', prefix);
+  html = html.replace(block(file, html, head), () => '<!-- shared:head -->\n' + sharedHead + '\n  <!-- end:head -->')
+    .replace(block(file, html, nav), () => navbar)
+    .replace(block(file, html, footer), () => bottom)
     .replace(/\b(src|href)="(\.\.\/|\/?)((?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[^"]*)?"/g, version);
   pending.set(file, html);
 }

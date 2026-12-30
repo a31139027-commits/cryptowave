@@ -10,6 +10,7 @@ worker/.wrangler/
 Thumbs.db
 
 # Editor
+/node_modules/
 *.swp
 *.swo
 .vscode/*

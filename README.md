@@ -66,14 +66,32 @@ PDF Merger accepts only unencrypted PDFs. Use an unencrypted copy you have permi
 
 ## Maintaining the static site
 
-No build step or runtime includes. Edit the full navbar and inline theme bootstrap in
-`index.html`, the compact navbar in `about.html`, and the shared tool footer in
-`pages/aes.html`. The homepage and error page keep their compact footers.
-Keep local CSS and JS references relative to the page.
+No runtime includes or deployment build. Edit shared markup in `templates/*.inc`:
+`head.inc` contains the theme bootstrap, icons, analytics and viewport.
+Leave the shared head markers in each page; keep titles, descriptions, schema,
+styles and tool content outside them. The 404 page skips analytics.
+`navbar.inc` is the main menu. Use `data-icon` IDs from `css/fluent.svg`,
+not emoji prefixes. Compact menus and footer variants have separate templates.
+Keep local CSS and JS references relative to each page.
 
 1. Run `node scripts/sync-site.cjs` to sync shared markup, asset versions, this directory and redirects.
 2. Stage the changed pages (including new tools), then run `node scripts/sitemap.cjs` and stage the sitemap if changed.
 3. Before pushing, run `node scripts/sync-site.cjs --check` and `node scripts/sitemap.cjs --check`.
+
+### Browser regression checks
+
+Install test dependencies locally once (not needed for deployment):
+
+```sh
+npm install --no-save --package-lock=false playwright@1.66.1
+npx playwright install chromium
+node scripts/test-site.cjs
+```
+
+Set `BROWSER_CHANNEL=msedge` to use installed Edge instead of downloading Chromium.
+The test checks synchronization, internal links, menu selection, icons and layout
+at mobile and desktop widths, then exercises mobile navigation and word counting.
+External requests are blocked, so CDN-dependent conversions require separate testing.
 
 ## Dependencies (CDN, no npm/build step)
 
