@@ -210,6 +210,9 @@ const ImageModule = (() => {
       const height = canvas.height;
       canvas.width = 0;
       canvas.height = 0;
+      if (outputFormat === 'webp' && blob.type !== mime) {
+        throw new Error('This browser cannot export WebP. Try another browser.');
+      }
       return { blob, width, height, mime };
     } finally {
       closeImage(img);

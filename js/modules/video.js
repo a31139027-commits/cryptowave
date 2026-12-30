@@ -174,7 +174,10 @@ const VideoModule = (() => {
 
       // Resolution scaling
       const res = RESOLUTION_PRESETS[resolution];
-      if (res?.scale) {
+      if (inputExt === 'gif' && outputFormat === 'mp4') {
+        // H.264 with 4:2:0 chroma requires even frame dimensions.
+        args.push('-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-pix_fmt', 'yuv420p');
+      } else if (res?.scale) {
         args.push('-vf', `scale=${res.scale}`);
       }
 

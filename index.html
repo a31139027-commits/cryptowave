@@ -394,6 +394,16 @@
           <span class="tool-card__arrow">→</span>
         </div>
       </a>
+      <a href="pages/gif-to-mp4" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video"></use></svg></div>
+        <div class="tool-card__name">GIF to MP4</div>
+        <p class="tool-card__desc">Convert animated GIFs to silent H.264 videos. Choose a quality level and save each animation as an MP4.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">H.264</span>
+          <span class="tool-card__tag">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
       <a href="pages/mov-to-mp4" class="tool-card">
         <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#video"></use></svg></div>
         <div class="tool-card__name">MOV to MP4</div>
@@ -493,6 +503,26 @@
       <div class="section-head__line"></div>
     </div>
     <div class="tools-grid">
+      <a href="pages/mp4-to-wav" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio"></use></svg></div>
+        <div class="tool-card__name">MP4 to WAV</div>
+        <p class="tool-card__desc">Extract the soundtrack from an MP4 video as 16-bit PCM audio for editing. Keep the source sample rate or select a new one.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">PCM</span>
+          <span class="tool-card__tag">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/wav-to-mp3" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#audio"></use></svg></div>
+        <div class="tool-card__name">WAV to MP3</div>
+        <p class="tool-card__desc">Convert WAV recordings to MP3 files. Choose a bitrate for voice, music or sharing while keeping the original WAV on your device.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">MP3</span>
+          <span class="tool-card__tag">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
       <a href="pages/mp4-to-mp3" class="tool-card">
         <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#mp4-to-mp3"></use></svg></div>
         <div class="tool-card__name">MP4 to MP3</div>
@@ -627,6 +657,36 @@
         <div class="tool-card__meta">
           <span class="tool-card__tag tool-card__tag--green">PNG → WebP</span>
           <span class="tool-card__tag">JPG → PNG</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/png-to-webp" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">PNG to WebP</div>
+        <p class="tool-card__desc">Convert PNG artwork to WebP in batches. Adjust quality and keep transparent backgrounds at the original image dimensions.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">WebP</span>
+          <span class="tool-card__tag">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/jpg-to-webp" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">JPG to WebP</div>
+        <p class="tool-card__desc">Convert JPG and JPEG photos to WebP with adjustable quality. Compare file sizes before replacing the photos on your site.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">WebP</span>
+          <span class="tool-card__tag">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/webp-to-jpg" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#convert"></use></svg></div>
+        <div class="tool-card__name">WebP to JPG</div>
+        <p class="tool-card__desc">Convert WebP images to JPEG photos with a white background for apps and services that require JPG files.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">JPG</span>
+          <span class="tool-card__tag">Batch</span>
           <span class="tool-card__arrow">→</span>
         </div>
       </a>
@@ -862,49 +922,33 @@
 </section>
 
 <!-- ══ Privacy Banner ═════════════════════════════════════ -->
-<section style="padding: 0 0 80px;">
+<section>
   <div class="container">
     <div class="panel" style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;">
       <div>
-        <h3 style="font-family:var(--font-head);font-size:1.125rem;font-weight:700;margin-bottom:6px;">100% Client-Side Processing</h3>
-        <p style="font-size:0.875rem;color:var(--text-secondary);max-width:520px;">Every tool operation runs in your browser using the Web Crypto API and WebAssembly. Files and secrets are not uploaded to our server. Basic analytics are disclosed in the Privacy Policy.</p>
+        <h3 style="font-family:var(--font-head);font-size:1.125rem;font-weight:700;margin-bottom:6px;">Local file processing</h3>
+        <p style="font-size:0.875rem;color:var(--text-secondary);max-width:520px;">Your files are processed in your browser. See our privacy policy for details about analytics, browser storage and speech services.</p>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;flex-shrink:0;max-width:100%;">
-        <div class="security-note">🔒 Web Crypto API</div>
-        <div class="security-note">🛡️ No data stored</div>
-        <a class="security-note" href="https://github.com/a31139027-commits/cryptowave">🔓 Source on GitHub</a>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;max-width:100%;">
+        <a class="security-note" href="/privacy">🛡️ Privacy Policy</a>
+        <a class="security-note" href="/terms">Terms of Use</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ══ Footer ══════════════════════════════════════════════ -->
-<footer class="footer">
+<footer class="footer" style="padding-bottom:72px;">
     <div class="footer__inner">
     <div>
       <div class="footer__brand">Crypto<span>Wave</span></div>
       <div class="footer__tagline">Free, private developer tools</div>
     </div>
-    <nav class="footer__links">
-      <a href="/">Home</a>
+    <nav class="footer__links" aria-label="Site information">
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
-      <a href="/terms">Terms</a>
-      <a href="privacy">Privacy</a>
-      <a href="pages/aes">AES</a>
-      <a href="pages/rsa">RSA</a>
-      <a href="pages/sha256">Hash</a>
-      <a href="pages/encoding">Encoding</a>
-      <a href="pages/audio">Audio</a>
-      <a href="pages/video">Video</a>
-      <a href="pages/image">Image</a>
-      <a href="pages/password">Password</a>
-      <a href="pages/qrcode">QR Code</a>
-      <a href="pages/date-diff">Date Diff</a>
-      <a href="pages/age">Age Calc</a>
-      <a href="pages/pdf-merge">PDF Merge</a>
-      <a href="pages/word-count">Word Count</a>
-      <a href="pages/color-convert">Color Conv</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
     </nav>
     <div class="footer__copy">© 2026 CryptoWave · Browser-based tools · No file uploads</div>
   </div>

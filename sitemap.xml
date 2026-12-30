@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://cryptowaveapp.com/pages/audio</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -270,6 +270,30 @@
   </url>
   <url>
     <loc>https://cryptowaveapp.com/pages/webp-to-png</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://cryptowaveapp.com/pages/png-to-webp</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://cryptowaveapp.com/pages/jpg-to-webp</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://cryptowaveapp.com/pages/webp-to-jpg</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://cryptowaveapp.com/pages/gif-to-mp4</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://cryptowaveapp.com/pages/mp4-to-wav</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://cryptowaveapp.com/pages/wav-to-mp3</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>
