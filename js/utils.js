@@ -367,9 +367,81 @@ const Utils = (() => {
     }
   }
 
+  function usageLabel(count) {
+    if (count < 1000) return String(count);
+    return Number((count / 1000).toFixed(count < 10000 ? 1 : 0)) + 'K';
+  }
+
+  function initUsageLabels() {
+    const buttons = document.querySelectorAll('main button[id]:is(.btn--primary,.btn--ghost):not(.btn--sm,.btn--icon,#tts-stop-btn,#tts-pause-btn,#tts-resume-btn)');
+    const entries = new Map();
+    const groups = new Map();
+    for (const button of buttons) {
+      const id = button.dataset.countId || button.id;
+      const anchor = button.closest('.btn-group,.pi-btn-row,.tts-btn-row') || button;
+      if (!groups.has(anchor)) groups.set(anchor, []);
+      const entry = { name: button.textContent.trim().replace(/^[^a-zA-Z0-9]+/, ''), anchor, count: 0 };
+      groups.get(anchor).push(entry);
+      entries.set(id, entry);
+    }
+    if (!entries.size) return;
+
+    function render(anchor) {
+      const group = groups.get(anchor);
+      const visible = group.filter(entry => entry.count >= 100 && entry.name);
+      if (!visible.length) return;
+      let label = anchor.nextElementSibling;
+      if (!label?.classList.contains('tool-usage')) {
+        label = document.createElement('div');
+        label.className = 'tool-usage';
+        label.style.cssText = 'margin-top:8px;font-size:0.8125rem;color:var(--text-secondary);line-height:1.6';
+        anchor.after(label);
+      }
+      label.textContent = visible.map(entry =>
+        (group.length > 1 ? entry.name + ': ' : '') + usageLabel(entry.count) + ' uses'
+      ).join(' · ');
+    }
+
+    let loading = false;
+    let refresh = false;
+    async function loadCounts() {
+      loading = true;
+      try {
+        const response = await fetch(COUNTS_API + '/counts');
+        if (!response.ok) return;
+        for (const { button_id, count } of await response.json()) {
+          const entry = entries.get(button_id);
+          if (entry && Number.isSafeInteger(count) && count >= 0) entry.count = count;
+        }
+        groups.forEach((_, anchor) => render(anchor));
+      } catch (_) {
+        // Counts are optional; a failed request should not interrupt the tool.
+      } finally {
+        loading = false;
+        if (refresh) {
+          refresh = false;
+          loadCounts();
+        }
+      }
+    }
+    loadCounts();
+
+    return id => {
+      const entry = entries.get(id);
+      if (!entry) return;
+      // An in-flight snapshot may already include this click.
+      if (loading) {
+        refresh = true;
+        return;
+      }
+      entry.count++;
+      render(entry.anchor);
+    };
+  }
+
   /** Increment button count on Worker */
   function incrementCount(button_id) {
-    fetch(`${COUNTS_API}/increment`, {
+    return fetch(`${COUNTS_API}/increment`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ button_id }),
@@ -378,6 +450,7 @@ const Utils = (() => {
 
   /** Auto-track primary action button clicks across all tool pages */
   function initAnalytics() {
+    const updateLabel = initUsageLabels();
     const page = window.location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
     document.addEventListener('click', function (e) {
       const btn = e.target.closest('button[id]');
@@ -394,7 +467,10 @@ const Utils = (() => {
       });
 
       // Global counter
-      incrementCount(btn.dataset.countId || btn.id);
+      const id = btn.dataset.countId || btn.id;
+      incrementCount(id).then(response => {
+        if (response?.ok) updateLabel?.(id);
+      });
     });
   }
 
