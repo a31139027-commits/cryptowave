@@ -35,9 +35,13 @@ const menu = home
   .replace(' class="active"', '').replaceAll('href="pages/', 'href="')
   .replaceAll('href="/"', 'href="../"');
 const footerLinks = template('footer-links');
-const siteFooter = template('footer').replace('{{links}}', footerLinks);
-const errorFooter = template('footer-error').replace('{{links}}', footerLinks);
-const homeFooter = template('footer-home').replace('{{links}}', footerLinks.replace(/\n +<a href="\/">Home<\/a>/, ''));
+const footerCopy = template('footer-copy');
+function renderFooter(name, links = footerLinks) {
+  return template(name).replace('{{links}}', links).replace('{{copy}}', footerCopy);
+}
+const siteFooter = renderFooter('footer');
+const errorFooter = renderFooter('footer-error');
+const homeFooter = renderFooter('footer-home', footerLinks.replace(/\n +<a href="\/">Home<\/a>/, ''));
 
 function toolMenu(slug) {
   let selected = false;
