@@ -407,11 +407,6 @@ select {
   transition: all var(--transition); white-space: nowrap;
   letter-spacing: -0.01em; line-height: 1;
 }
-.btn-use-count {
-  display: block; margin-top: 6px;
-  font-size: 0.72rem; font-family: var(--font-mono);
-  color: var(--text-muted);
-}
 .btn--primary {
   background: var(--accent); color: var(--text-inverse); border-color: var(--accent); font-weight: 700;
   box-shadow: 0 1px 3px rgba(245,158,11,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
@@ -667,9 +662,12 @@ select {
 
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1080px) {
-  .navbar__nav { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg-overlay); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); padding: 10px; z-index: 99; max-height: calc(100vh - 64px); overflow-y: auto; }
-  .navbar__nav.open { display: flex; }
-  .hamburger { display: flex; }
+  .navbar__nav { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 10px; z-index: 99; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .navbar__nav.open { display: flex; align-items: stretch; overscroll-behavior: contain; }
+  .navbar__nav.open > li { flex: none; }
+  .navbar__nav.open a { display: flex; align-items: center; min-height: 44px; }
+  .navbar__nav.open .dropdown__arrow { margin-left: auto; }
+  .hamburger { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
   /* Mobile accordion dropdowns */
   .navbar__nav .dropdown__menu { display: none; position: static; transform: none; padding-top: 0; z-index: auto; white-space: normal; min-width: 0; }
   .navbar__nav .dropdown__menu-inner { background: none; border: none; border-radius: 0; box-shadow: none; padding: 0 0 0 12px; }
@@ -1172,7 +1170,6 @@ input, textarea, select, .key-box, .drop-zone,
   font-size: 9px; opacity: 0.6;
   transition: transform var(--transition);
 }
-.dropdown:hover .dropdown__arrow { transform: rotate(180deg); }
 
 .dropdown__menu {
   display: none;
@@ -1191,7 +1188,10 @@ input, textarea, select, .key-box, .drop-zone,
   box-shadow: var(--shadow-lg);
   padding: 6px;
 }
-.dropdown:hover .dropdown__menu { display: block; animation: fadeIn 0.15s ease; }
+@media (min-width: 1081px) {
+  .dropdown:hover .dropdown__arrow { transform: rotate(180deg); }
+  .dropdown:hover .dropdown__menu { display: block; animation: fadeIn 0.15s ease; }
+}
 
 /* Invisible bridge — fills the gap so mouse doesn't "leave" the dropdown */
 .dropdown__menu::before {

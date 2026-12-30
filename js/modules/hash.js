@@ -52,6 +52,20 @@ const HashModule = (() => {
 
   /* ── UI Init ──────────────────────────────────────────── */
 
+  // Incremental reads keep memory bounded and let the browser handle cancellation.
+  async function hashFile(file, algorithm, progress, cancelled) {
+    if (!window.CryptoJS) throw new Error('Hash library unavailable. Reload the page and try again.');
+    const digest = CryptoJS.algo[algorithm.replace('-', '')].create();
+    const chunkSize = 256 * 1024;
+    for (let offset = 0; offset < file.size; offset += chunkSize) {
+      const bytes = await file.slice(offset, offset + chunkSize).arrayBuffer();
+      if (cancelled()) return;
+      digest.update(CryptoJS.lib.WordArray.create(new Uint8Array(bytes)));
+      progress.value = (offset + bytes.byteLength) / file.size;
+    }
+    return digest.finalize().toString();
+  }
+
   function init() {
     const hashBtn = document.getElementById('hash-btn');
 
@@ -78,31 +92,69 @@ const HashModule = (() => {
 
     Utils.initTabs(document.querySelector('.tabs-container') || document.body);
 
+    const source = document.getElementById('hash-source');
+    const fileInput = document.getElementById('hash-file');
+    const progress = document.getElementById('hash-progress');
+    const expected = document.getElementById('hash-expected');
+    const verification = document.getElementById('hash-verification');
     let revision = 0;
-    const placeholder = outBox?.firstElementChild?.cloneNode(true);
+    const placeholder = outBox?.firstElementChild;
     function resetHash() {
       revision++;
       copyBtn.disabled = true;
+      progress.hidden = true;
+      verification.textContent = '';
       Utils.setOutput(outBox, '');
-      if (placeholder) outBox.append(placeholder.cloneNode(true));
+      outBox.append(placeholder);
     }
+    function compare() {
+      const value = expected.value.trim().toLowerCase();
+      verification.textContent = '';
+      if (!value || copyBtn.disabled) return;
+      const result = outBox.textContent;
+      if (!/^[a-f0-9]+$/.test(value) || value.length !== result.length) {
+        verification.textContent = 'Expected ' + result.length + ' hexadecimal characters for ' + algoEl.value + '.';
+      } else {
+        verification.textContent = value === result ? 'Checksums match.' : 'Checksums do not match.';
+      }
+    }
+    source?.addEventListener('change', () => {
+      const useFile = source.value === 'file';
+      inputEl.closest('.form-group').classList.toggle('hidden', useFile);
+      fileInput.closest('.form-group').classList.toggle('hidden', !useFile);
+      resetHash();
+    });
+    expected?.addEventListener('input', compare);
+    fileInput?.addEventListener('change', resetHash);
     inputEl?.addEventListener('input', resetHash);
     algoEl?.addEventListener('change', resetHash);
 
     hashBtn?.addEventListener('click', async () => {
       resetHash();
-      if (!Utils.requireField(inputEl, 'Input text')) return;
+      const useFile = source.value === 'file';
+      const file = fileInput.files[0];
+      if (useFile && !file) return Utils.showToast('Choose a file first.');
+      if (!useFile && !Utils.requireField(inputEl, 'Input text')) return;
       const request = revision;
       Utils.setLoading(hashBtn, true);
       try {
         const algo = algoEl.value;
-        const result = algo === 'MD5' ? md5(inputEl.value) : await sha(inputEl.value, algo);
+        let result;
+        if (useFile) {
+          progress.value = 0;
+          progress.hidden = false;
+          result = await hashFile(file, algo, progress, () => revision !== request);
+        } else {
+          result = algo === 'MD5' ? md5(inputEl.value) : await sha(inputEl.value, algo);
+        }
         if (request !== revision) return;
         Utils.setOutput(outBox, result, 'success');
         copyBtn.disabled = false;
+        compare();
       } catch (err) {
         if (request === revision) Utils.setOutput(outBox, `Error: ${err.message}`, 'error');
       } finally {
+        progress.hidden = true;
         Utils.setLoading(hashBtn, false);
       }
     });
@@ -156,6 +208,8 @@ const HashModule = (() => {
     if (copyBtn) copyBtn.addEventListener('click', () => Utils.copyToClipboard(outBox.textContent, 'Hash copied'));
     if (clearBtn) clearBtn.addEventListener('click', () => {
       inputEl.value = '';
+      fileInput.value = '';
+      expected.value = '';
       resetHash();
     });
   }

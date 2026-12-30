@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=layout2" />
+  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["SHA-256", "SHA-512", "SHA-384", "SHA-1", "MD5", "File hashing", "Real-time hashing", "No file upload"]
+      "featureList": ["SHA-256", "SHA-512", "SHA-384", "SHA-1", "MD5", "File hashing", "Checksum comparison", "No file upload"]
     },
     {
       "@type": "BreadcrumbList",
@@ -240,6 +240,17 @@
         </div>
       </div>
       <div class="form-group">
+        <label for="hash-source">Input type</label>
+        <select id="hash-source">
+          <option value="text">Text</option>
+          <option value="file">File</option>
+        </select>
+      </div>
+      <div class="form-group hidden">
+        <label for="hash-file">Local file</label>
+        <input type="file" id="hash-file" style="max-width:100%;">
+      </div>
+      <div class="form-group">
         <label for="hash-input">Input Text <span class="required">*</span></label>
         <textarea id="hash-input" placeholder="Enter text to hash…" rows="5" spellcheck="false"></textarea>
       </div>
@@ -254,6 +265,12 @@
         <button class="btn btn--sm btn--icon" id="hash-copy" disabled>⎘ Copy</button>
       </div>
       <div class="output-box" id="hash-output" aria-live="polite"><span class="placeholder">Your hash will appear here.</span></div>
+      <progress id="hash-progress" aria-label="File hashing progress" hidden style="width:100%;"></progress>
+      <div class="form-group" style="margin-top:16px;">
+        <label for="hash-expected">Expected checksum (optional)</label>
+        <input type="text" id="hash-expected" autocomplete="off" spellcheck="false" placeholder="Paste a hexadecimal checksum">
+        <output id="hash-verification" aria-live="polite"></output>
+      </div>
     </div>
 
 
@@ -330,6 +347,7 @@
       <a href="../">Home</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+      <a href="/terms">Terms</a>
       <a href="../privacy">Privacy</a>
       <a href="aes">AES</a>
       <a href="rsa">RSA</a>
@@ -351,8 +369,8 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=fluent1"></script>
+<script src="../js/utils.js?v=nav3"></script>
 <script src="../js/theme.js"></script>
-<script src="../js/modules/hash.js?v=manual1"></script>
+<script src="../js/modules/hash.js?v=file1"></script>
 </body>
 </html>

@@ -227,24 +227,47 @@ const Utils = (() => {
     const nav       = document.querySelector('.navbar__nav');
     if (!nav || nav.dataset.initialized) return;
     nav.dataset.initialized = 'true';
-    if (hamburger && nav) {
-      hamburger.setAttribute('aria-expanded', 'false');
+    if (hamburger) {
+      const mobile = matchMedia('(max-width: 1080px)');
+      const triggers = nav.querySelectorAll('.dropdown > a');
+      function expand(active) {
+        triggers.forEach(link => {
+          link.parentElement.classList.toggle('mobile-open', link === active);
+          if (mobile.matches) link.setAttribute('aria-expanded', String(link === active));
+          else link.removeAttribute('aria-expanded');
+        });
+      }
+      function closeMenu() {
+        nav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        expand(null);
+      }
+      closeMenu();
+      mobile.addEventListener('change', closeMenu);
       hamburger.addEventListener('click', () => {
-        hamburger.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+        if (nav.classList.contains('open')) return closeMenu();
+        nav.classList.add('open');
+        nav.scrollTop = 0;
+        hamburger.setAttribute('aria-expanded', 'true');
       });
-    }
-    // Mobile accordion: tap dropdown parent to expand/collapse
-    document.querySelectorAll('.navbar__nav .dropdown > a').forEach(a => {
-      a.addEventListener('click', e => {
-        if (hamburger && getComputedStyle(hamburger).display !== 'none') {
-          e.preventDefault();
-          const li = a.closest('.dropdown');
-          const isOpen = li.classList.contains('mobile-open');
-          document.querySelectorAll('.navbar__nav .dropdown').forEach(d => d.classList.remove('mobile-open'));
-          if (!isOpen) li.classList.add('mobile-open');
+      nav.addEventListener('click', e => {
+        const link = e.target.closest('a');
+        if (!link || !mobile.matches) return;
+        if (!link.matches('.dropdown > a')) return closeMenu();
+        e.preventDefault();
+        expand(link.parentElement.classList.contains('mobile-open') ? null : link);
+        link.scrollIntoView({ block: 'nearest' });
+      });
+      document.addEventListener('click', e => {
+        if (nav.classList.contains('open') && !nav.contains(e.target) && !hamburger.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          closeMenu();
+          hamburger.focus();
         }
       });
-    });
+    }
     // Active link — normalize both sides (strip .html and #fragment)
     const current = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
     document.querySelectorAll('.navbar__nav a').forEach(a => {
@@ -344,39 +367,6 @@ const Utils = (() => {
     }
   }
 
-  /** 找到放置計數的容器（btn-group 下方，不干擾排版） */
-  function getCountContainer(btn) {
-    const group = btn.closest('.btn-group');
-    const anchor = group || btn;
-    const containerId = `cw-count-container-${btn.id}`;
-    let container = document.getElementById(containerId);
-    if (!container) {
-      container = document.createElement('div');
-      container.id = containerId;
-      container.className = 'btn-use-count';
-      anchor.insertAdjacentElement('afterend', container);
-    }
-    return container;
-  }
-
-  /** Fetch all button counts from Worker and show badges */
-  async function fetchAndDisplayCounts() {
-    if (document.getElementById('video-convert-btn')) return;
-    try {
-      const res = await fetch(`${COUNTS_API}/counts`);
-      if (!res.ok) return;
-      const data = await res.json();
-      data.forEach(({ button_id, count }) => {
-        if (!count) return;
-        const btn = document.getElementById(button_id);
-        if (!btn) return;
-        if (btn.classList.contains('btn--sm') || btn.classList.contains('btn--icon')) return;
-        const container = getCountContainer(btn);
-        container.textContent = `${btn.textContent.trim().replace(/^[^\w]+/, '')} used ${count >= 1000 ? (count / 1000).toFixed(1) + 'k' : count} times`;
-      });
-    } catch (_) {}
-  }
-
   /** Increment button count on Worker */
   function incrementCount(button_id) {
     fetch(`${COUNTS_API}/increment`, {
@@ -405,13 +395,6 @@ const Utils = (() => {
 
       // Global counter
       incrementCount(btn.id);
-      if (btn.id === 'video-convert-btn') return;
-
-      // Update label immediately (optimistic)
-      const container = getCountContainer(btn);
-      const current = parseInt(container.textContent.replace(/[^0-9]/g, '')) || 0;
-      const newCount = current + 1;
-      container.textContent = `${btn.textContent.trim().replace(/^[^\w]+/, '')} used ${newCount >= 1000 ? (newCount / 1000).toFixed(1) + 'k' : newCount} times`;
     });
   }
 
@@ -503,7 +486,6 @@ const Utils = (() => {
   document.addEventListener('DOMContentLoaded', initAnalytics);
   document.addEventListener('DOMContentLoaded', initRelatedTools);
   document.addEventListener('DOMContentLoaded', initToolIcons);
-  document.addEventListener('DOMContentLoaded', fetchAndDisplayCounts);
 
   return {
     copyToClipboard, showToast, formatBytes, sanitize,
