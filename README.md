@@ -8,138 +8,72 @@
 
 ## Tools
 
-### 🔐 Encryption
-| Tool | Description |
-|------|-------------|
-| AES Cipher | AES-GCM / CBC / CTR with 128/192/256-bit keys |
-| RSA Cipher | RSA-OAEP / PKCS#1, key pairs up to 4096-bit |
-| DES | Legacy DES encryption |
-| Triple DES | Legacy 3DES encryption |
+PDF Merger accepts only unencrypted PDFs. Use an unencrypted copy you have permission to merge.
 
-### # Hashing
-| Tool | Description |
-|------|-------------|
-| Hash Generator | SHA-256, SHA-512, SHA-384, MD5 |
-| HMAC | HMAC with any hash algorithm |
-| Bcrypt | Adaptive password hashing, rounds 4–12 |
+<!-- tools:start -->
+- [AES Encryption / Decryption](https://cryptowaveapp.com/pages/aes)
+- [Age Calculator](https://cryptowaveapp.com/pages/age)
+- [Audio Cutter](https://cryptowaveapp.com/pages/audio-cut)
+- [Audio Merger](https://cryptowaveapp.com/pages/audio-merge)
+- [Audio Pitch Changer](https://cryptowaveapp.com/pages/audio-pitch)
+- [Audio Reverser](https://cryptowaveapp.com/pages/audio-reverse)
+- [Audio Volume Changer](https://cryptowaveapp.com/pages/audio-volume)
+- [Audio Converter](https://cryptowaveapp.com/pages/audio)
+- [Number Base Converter](https://cryptowaveapp.com/pages/base-convert)
+- [Bcrypt Hash Generator](https://cryptowaveapp.com/pages/bcrypt)
+- [Color Converter](https://cryptowaveapp.com/pages/color-convert)
+- [Date Difference Calculator](https://cryptowaveapp.com/pages/date-diff)
+- [DES Encryption / Decryption](https://cryptowaveapp.com/pages/des)
+- [Encoding &amp; Decoding](https://cryptowaveapp.com/pages/encoding)
+- [GIF to MP4](https://cryptowaveapp.com/pages/gif-to-mp4)
+- [Hash Generator](https://cryptowaveapp.com/pages/hash)
+- [Image to PDF](https://cryptowaveapp.com/pages/image-to-pdf)
+- [Image to WebP](https://cryptowaveapp.com/pages/image-webp)
+- [Image Compressor &amp; Converter](https://cryptowaveapp.com/pages/image)
+- [JPG to PNG](https://cryptowaveapp.com/pages/jpg-to-png)
+- [JPG to WebP](https://cryptowaveapp.com/pages/jpg-to-webp)
+- [MOV to MP4 Converter](https://cryptowaveapp.com/pages/mov-to-mp4)
+- [MP4 to GIF Converter](https://cryptowaveapp.com/pages/mp4-to-gif)
+- [MP4 to MP3 Converter](https://cryptowaveapp.com/pages/mp4-to-mp3)
+- [MP4 to WAV](https://cryptowaveapp.com/pages/mp4-to-wav)
+- [Password &amp; Passphrase Generator](https://cryptowaveapp.com/pages/password)
+- [PDF Compressor](https://cryptowaveapp.com/pages/pdf-compress)
+- [PDF to Images](https://cryptowaveapp.com/pages/pdf-images)
+- [PDF Merger](https://cryptowaveapp.com/pages/pdf-merge)
+- [PDF Splitter](https://cryptowaveapp.com/pages/pdf-split)
+- [PDF to JPG](https://cryptowaveapp.com/pages/pdf-to-jpg)
+- [PDF to PNG](https://cryptowaveapp.com/pages/pdf-to-png)
+- [PNG to JPG](https://cryptowaveapp.com/pages/png-to-jpg)
+- [PNG to WebP](https://cryptowaveapp.com/pages/png-to-webp)
+- [QR Code Generator &amp; Scanner](https://cryptowaveapp.com/pages/qrcode)
+- [RSA Encryption / Decryption](https://cryptowaveapp.com/pages/rsa)
+- [SHA-256 Hash Generator](https://cryptowaveapp.com/pages/sha256)
+- [Triple DES Encryption / Decryption](https://cryptowaveapp.com/pages/tripledes)
+- [Text to Speech Read Aloud](https://cryptowaveapp.com/pages/tts)
+- [Video Crop](https://cryptowaveapp.com/pages/video-crop)
+- [Video Loop Maker](https://cryptowaveapp.com/pages/video-loop)
+- [Video Merger](https://cryptowaveapp.com/pages/video-merge)
+- [Video Rotate &amp; Flip](https://cryptowaveapp.com/pages/video-rotate)
+- [Video Speed Changer](https://cryptowaveapp.com/pages/video-speed)
+- [Video Trimmer](https://cryptowaveapp.com/pages/video-trim)
+- [Video Volume Changer](https://cryptowaveapp.com/pages/video-volume)
+- [Video Converter](https://cryptowaveapp.com/pages/video)
+- [WAV to MP3](https://cryptowaveapp.com/pages/wav-to-mp3)
+- [WebP to JPG](https://cryptowaveapp.com/pages/webp-to-jpg)
+- [WebP to PNG](https://cryptowaveapp.com/pages/webp-to-png)
+- [Word Counter](https://cryptowaveapp.com/pages/word-count)
+<!-- tools:end -->
 
-### ⇄ Encoding
-| Tool | Description |
-|------|-------------|
-| Base64 | Encode / decode (standard + URL-safe) |
-| Hex | Text ↔ hexadecimal |
-| URL Encode | Percent-encoding (RFC 3986) |
-| HTML Entities | Escape / unescape HTML |
-| JWT Decoder | Inspect header, payload, expiry |
+## Maintaining the static site
 
-### 🎵 Audio
-| Tool | Description |
-|------|-------------|
-| Audio Converter | MP3, WAV, FLAC, AAC, OGG, OPUS, M4A (FFmpeg.wasm) |
-| Audio Cutter | Trim to exact time range |
-| Audio Merger | Combine multiple tracks |
-| Audio Volume | Boost or reduce 0–200% |
-| Audio Reverse | Reverse any audio file |
-| Audio Pitch | Shift pitch without changing speed |
-| MP4 to MP3 | Extract MP3 from any video file |
+No build step or runtime includes. Edit the full navbar and inline theme bootstrap in
+`index.html`, the compact navbar in `about.html`, and the shared tool footer in
+`pages/aes.html`. The homepage and error page keep their compact footers.
+Keep local CSS and JS references relative to the page.
 
-### 🎬 Video
-| Tool | Description |
-|------|-------------|
-| Video Converter | MP4, MKV, MOV, AVI, WebM, FLV (FFmpeg.wasm) |
-| Video Trimmer | Cut to exact time range |
-| Video Merger | Combine multiple clips |
-| Video Rotate/Flip | 90°/180° rotate + horizontal/vertical flip |
-| Video Speed | 0.25× slow motion to 4× fast forward |
-| Video Loop | Repeat 2–20 times |
-| Video Volume | Adjust audio track 0–200% |
-| Video Crop | Crop to aspect ratio or custom dimensions |
-
-### 🖼️ Image
-| Tool | Description |
-|------|-------------|
-| Image Compressor | Compress JPG, PNG, WebP |
-| Image Converter | Convert between JPG, PNG, WebP |
-| Image to WebP | Batch convert to WebP with quality control |
-| Image to PDF | Combine images into a single PDF |
-
-### 📄 PDF
-| Tool | Description |
-|------|-------------|
-| PDF Merger | Merge multiple PDFs (supports encrypted files) |
-| PDF Splitter | Extract pages from a PDF |
-| PDF to Images | Export each page as an image |
-
-### 🔧 Tools
-| Tool | Description |
-|------|-------------|
-| Password Generator | Cryptographically secure, custom rules |
-| QR Code | Generate and scan QR codes |
-| Date Difference | Calculate days between two dates |
-| Age Calculator | Calculate exact age |
-| Word Counter | Count words, characters, sentences |
-| Number Base Converter | Binary, octal, decimal, hex |
-| Color Converter | HEX, RGB, HSL, HSV |
-| Text to Speech | Browser-native TTS |
-
----
-
-## File Structure
-
-```
-cryptotools/
-├── index.html              ← Landing page with tool grid
-├── favicon.svg             ← Default favicon (🔐)
-├── favicon-media.svg       ← Audio pages favicon (🎵)
-├── favicon-video.svg       ← Video pages favicon (🎬)
-├── robots.txt
-├── sitemap.xml
-├── _headers                ← Cloudflare: COOP/COEP/CSP headers
-├── css/
-│   └── styles.css          ← Design system (CSS variables, all components)
-├── js/
-│   ├── utils.js            ← Shared utilities (toast, copy, download, navbar, back-to-top)
-│   ├── theme.js            ← Multi-theme picker (6 themes)
-│   └── modules/
-│       ├── aes.js
-│       ├── rsa.js
-│       ├── des.js
-│       ├── tripledes.js
-│       ├── hash.js
-│       ├── encoding.js
-│       ├── audio.js
-│       ├── video.js
-│       ├── video-trim.js
-│       ├── video-merge.js
-│       ├── video-rotate.js
-│       ├── video-speed.js
-│       ├── video-loop.js
-│       ├── video-volume.js
-│       ├── video-crop.js
-│       ├── mp4-to-mp3.js
-│       ├── image.js
-│       ├── image-webp.js
-│       ├── pdf-merge.js
-│       ├── pdf-split.js
-│       ├── pdf-images.js
-│       ├── password.js
-│       ├── qrcode.js
-│       ├── tts.js
-│       ├── audio-cut.js
-│       ├── audio-merge.js
-│       ├── audio-volume.js
-│       ├── audio-reverse.js
-│       ├── audio-pitch.js
-│       ├── date-diff.js
-│       ├── age.js
-│       ├── word-count.js
-│       ├── base-convert.js
-│       └── color-convert.js
-└── pages/
-    └── *.html              ← One HTML file per tool
-```
-
----
+1. Run `node scripts/sync-site.cjs` to sync shared markup, asset versions, this directory and redirects.
+2. Stage the changed pages (including new tools), then run `node scripts/sitemap.cjs` and stage the sitemap if changed.
+3. Before pushing, run `node scripts/sync-site.cjs --check` and `node scripts/sitemap.cjs --check`.
 
 ## Dependencies (CDN, no npm/build step)
 
@@ -163,7 +97,7 @@ Hosted on **Cloudflare Workers** (static assets). The `_headers` file sets the r
 
 ### Local development
 ```bash
-# Requires COOP/COEP headers for FFmpeg.wasm (SharedArrayBuffer)
+# Static preview only. For FFmpeg use a server with the headers below.
 npx serve -C .
 ```
 
@@ -203,10 +137,7 @@ Header always set Cross-Origin-Embedder-Policy "require-corp"
 
 ---
 
-## Security Notes
+## Processing
 
-- All crypto uses the **Web Crypto API** (browser-native, FIPS-compliant)
-- AES-GCM is the default mode (authenticated encryption)
-- RSA keys are generated in-browser, never transmitted
-- `Utils.sanitize()` used for all user content inserted into the DOM
-- No server-side processing of any kind
+Tool inputs are processed in the browser. Analytics and usage counters use network requests;
+see the [privacy policy](https://cryptowaveapp.com/privacy).

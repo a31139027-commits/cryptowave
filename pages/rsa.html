@@ -10,7 +10,7 @@
       document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
     })();
   </script>
-  <script src="../js/analytics-loader.js" defer></script>
+  <script src="../js/analytics-loader.js?v=85f4896e3202" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RSA Encrypt & Decrypt Online — Public Private Keys | CryptoWave</title>
   <meta name="description" content="Generate RSA key pairs, encrypt with a public key, and decrypt with a private key online. Supports 2048/4096-bit RSA-OAEP and client-side processing." />
@@ -23,18 +23,18 @@
   <meta property="og:url"         content="https://cryptowaveapp.com/pages/rsa" />
   <meta property="og:title"       content="RSA Encryption Online — Key Generator" />
   <meta property="og:description" content="Generate RSA key pairs and encrypt/decrypt with OAEP or PKCS#1. Up to 4096-bit. Free and client-side." />
-  <meta property="og:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <meta property="og:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <meta property="og:site_name"   content="CryptoWave" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="RSA Encryption Online — Key Generator" />
   <meta name="twitter:description" content="Generate RSA key pairs and encrypt/decrypt with OAEP or PKCS#1. Up to 4096-bit. Free and client-side." />
-  <meta name="twitter:image"       content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <meta name="twitter:image"       content="https://cryptowaveapp.com/social-card.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
+  <link rel="stylesheet" href="../css/styles.css?v=d8742e29d7a9" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -96,7 +96,7 @@
 <nav class="navbar">
   <div class="navbar__inner">
     <a href="../" class="navbar__brand">
-      <div class="navbar__brand-icon"><img src="../og-image2-removebg-preview.png" alt="" /></div>
+      <div class="navbar__brand-icon"><img src="../favicon.png" alt="" /></div>
       CryptoWave
     </a>
     <ul class="navbar__nav">
@@ -145,7 +145,9 @@
             <a href="audio-volume">🔊 Audio Volume</a>
             <a href="audio-reverse">🔄 Audio Reverse</a>
             <a href="audio-pitch">🎼 Audio Pitch</a>
-            <a href="mp4-to-mp3">🎵 MP4 to MP3</a>
+            <a href="mp4-to-mp3"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MP4 to MP3</a>
+            <a href="mp4-to-wav"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MP4 to WAV</a>
+            <a href="wav-to-mp3"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> WAV to MP3</a>
           </div>
           <div class="dropdown__col">
             <div class="dropdown__col-head">🎬 Video</div>
@@ -158,6 +160,9 @@
             <a href="video-loop">🔁 Video Loop</a>
             <a href="video-volume">🔊 Video Volume</a>
             <a href="video-crop">✂️ Video Crop</a>
+            <a href="mov-to-mp4"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MOV to MP4</a>
+            <a href="gif-to-mp4"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> GIF to MP4</a>
+            <a href="mp4-to-gif"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> MP4 to GIF</a>
           </div>
         </div></div>
       </li>
@@ -167,8 +172,14 @@
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
           <a href="image">🗜️ Compress</a>
           <a href="image#convert">⇄ Convert Format</a>
-          <a href="image#pdf">📄 Image to PDF</a>
+          <a href="image-to-pdf">📄 Image to PDF</a>
           <a href="image-webp">🌐 Image to WebP</a>
+          <a href="jpg-to-png"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> JPG to PNG</a>
+          <a href="png-to-jpg"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PNG to JPG</a>
+          <a href="webp-to-jpg"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> WEBP to JPG</a>
+          <a href="webp-to-png"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> WEBP to PNG</a>
+          <a href="jpg-to-webp"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> JPG to WEBP</a>
+          <a href="png-to-webp"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PNG to WEBP</a>
         </div></div>
       </li>
 
@@ -179,7 +190,9 @@
           <a href="pdf-compress"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#pdf"></use></svg> PDF Compressor</a>
           <a href="pdf-split">✂️ PDF Splitter</a>
           <a href="pdf-images">🖼️ PDF to Images</a>
-          <a href="image#pdf">📄 Image to PDF</a>
+          <a href="pdf-to-jpg"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PDF to JPG</a>
+          <a href="pdf-to-png"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#convert"></use></svg> PDF to PNG</a>
+          <a href="image-to-pdf">📄 Image to PDF</a>
         </div></div>
       </li>
       <li class="dropdown">
@@ -202,7 +215,9 @@
       <span class="theme-toggle__icon">☀️</span>
       <span class="theme-toggle__label">Light</span>
     </button>
-    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -420,8 +435,8 @@
 
 <!-- JSEncrypt for PKCS#1 mode -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js" integrity="sha384-FwzUI3CDdHbj2MEKbnjj0eCvB+gYurE3x3pW/udNFOVUbrCrl3REWMQ1FBTolvoj" crossorigin="anonymous"></script>
-<script src="../js/utils.js?v=usage3"></script>
-<script src="../js/theme.js"></script>
-<script src="../js/modules/rsa.js"></script>
+<script src="../js/utils.js?v=b0fa64f9032c"></script>
+<script src="../js/theme.js?v=a2ebdbaacb26"></script>
+<script src="../js/modules/rsa.js?v=6350c4802fd1"></script>
 </body>
 </html>

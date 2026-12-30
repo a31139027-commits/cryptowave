@@ -1181,6 +1181,12 @@ input, textarea, select, .key-box, .drop-zone,
   min-width: 180px;
 }
 /* The visible box is inside an inner div */
+@media (min-width: 1081px) {
+  .dropdown__menu-inner {
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+}
 .dropdown__menu-inner {
   background: var(--bg-card);
   border: 1px solid var(--border);

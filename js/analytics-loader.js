@@ -4,7 +4,6 @@
   var googleAdsId = 'AW-18036940841';
   var googleAnalyticsId = 'G-DMKQ5TY77T';
   var googleTagSrc = 'https://www.googletagmanager.com/gtag/js?id=' + googleAdsId;
-  var vercelInsightsSrc = '/_vercel/insights/script.js';
   var loaded = false;
 
   window.dataLayer = window.dataLayer || [];
@@ -12,7 +11,7 @@
     window.dataLayer.push(arguments);
   };
 
-  function appendScript(src, options) {
+  function appendScript(src) {
     if (document.querySelector('script[src="' + src + '"]')) {
       return;
     }
@@ -20,14 +19,7 @@
     var script = document.createElement('script');
     script.src = src;
 
-    if (options && options.async) {
-      script.async = true;
-    }
-
-    if (options && options.defer) {
-      script.defer = true;
-    }
-
+    script.async = true;
     document.head.appendChild(script);
   }
 
@@ -37,11 +29,10 @@
     }
 
     loaded = true;
-    appendScript(googleTagSrc, { async: true });
+    appendScript(googleTagSrc);
     window.gtag('js', new Date());
     window.gtag('config', googleAdsId);
     window.gtag('config', googleAnalyticsId);
-    appendScript(vercelInsightsSrc, { defer: true });
     removeListeners();
   }
 
