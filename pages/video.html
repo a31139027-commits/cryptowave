@@ -173,6 +173,15 @@
       </li>
 
       <li class="dropdown">
+        <a href="pdf-merge">📄 PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="pdf-merge">📎 PDF Merger</a>
+          <a href="pdf-split">✂️ PDF Splitter</a>
+          <a href="pdf-images">🖼️ PDF to Images</a>
+          <a href="image#pdf">📄 Image to PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
         <a href="password">🔧 Tools <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
           <a href="password">🔑 Password Generator</a>
@@ -181,9 +190,6 @@
           <a href="date-diff">📅 Date Difference</a>
           <a href="age">🎂 Age Calculator</a>
           <div class="dropdown__divider"></div>
-          <a href="pdf-merge">📎 PDF Merger</a>
-          <a href="pdf-split">✂️ PDF Splitter</a>
-          <a href="pdf-images">🖼️ PDF to Images</a>
           <a href="tts">🔊 Text to Speech</a>
           <a href="word-count">📝 Word Counter</a>
           <a href="base-convert">🔢 Base Converter</a>
@@ -210,9 +216,7 @@
     <div class="tool-controls">
 
     <!-- Status -->
-    <div id="video-status" class="alert alert--info">
-      <span class="alert__icon">⏳</span> Checking browser capabilities…
-    </div>
+    <div id="video-status" role="status" class="hidden"></div>
 
 
     <div id="video-size-hint" class="alert alert--info hidden" aria-live="polite"></div>
@@ -336,20 +340,6 @@
     <!-- Results -->
     <div id="video-result-list" style="margin-top:14px;"></div>
 
-    <!-- Format Guide -->
-    <div class="mode-grid" aria-label="Conversion modes">
-      <div class="mode-card mode-card--active">
-        <div class="mode-card__eyebrow">Current mode</div>
-        <h2 class="mode-card__title">Private Local Mode</h2>
-        <p class="mode-card__text">Files stay on your device. Best for small files, quick remuxing, trimming, and privacy-sensitive videos.</p>
-      </div>
-      <div class="mode-card">
-        <div class="mode-card__eyebrow">Demand test</div>
-        <h2 class="mode-card__title">Fast Cloud Mode</h2>
-        <p class="mode-card__text">Planned for large files that need server-side speed. Upload would be required.</p>
-        <button class="btn btn--ghost" id="video-cloud-request" type="button">Request this</button>
-      </div>
-    </div>
     </div>
     <div class="panel tool-reference">
       <div class="panel__head">
@@ -451,6 +441,8 @@
     </div>
     <nav class="footer__links">
       <a href="../">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
       <a href="../privacy">Privacy</a>
       <a href="aes">AES</a>
       <a href="rsa">RSA</a>
@@ -470,10 +462,10 @@
     <div class="footer__copy">&copy; 2026 CryptoWave &middot; Local file processing &middot; Analytics disclosed</div>
   </div>
 </footer>
-<script src="../js/utils.js?v=batch1"></script>
+<script src="../js/utils.js?v=display1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/conversion-metrics.js"></script>
 <script src="../js/media-batch.js"></script>
-<script src="../js/modules/video.js?v=batch1"></script>
+<script src="../js/modules/video.js?v=display1"></script>
 </body>
 </html>

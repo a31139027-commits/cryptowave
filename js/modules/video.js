@@ -254,11 +254,14 @@ const VideoModule = (() => {
     const resultList = document.getElementById('video-result-list');
     const statusEl   = document.getElementById('video-status');
     const sizeHintEl = document.getElementById('video-size-hint');
-    const cloudRequestBtn = document.getElementById('video-cloud-request');
+    const supported = typeof SharedArrayBuffer !== 'undefined';
 
     let selectedFiles = [];
 
-    checkSupport(statusEl);
+    if (!supported) {
+      statusEl.className = 'alert alert--warning';
+      statusEl.textContent = 'Video conversion is unavailable in this browser. Try opening this page in a recent desktop version of Chrome, Edge or Firefox.';
+    }
 
     // Hide quality for GIF and some formats
     if (outputFmt) {
@@ -332,7 +335,7 @@ const VideoModule = (() => {
           updateFileSizeHint();
         });
       });
-      convertBtn.disabled = selectedFiles.length === 0;
+      convertBtn.disabled = !supported || selectedFiles.length === 0;
     }
 
     function updateFileSizeHint() {
@@ -363,20 +366,6 @@ const VideoModule = (() => {
       sizeHintEl.textContent = message;
     }
 
-    if (cloudRequestBtn) {
-      cloudRequestBtn.addEventListener('click', () => {
-        try {
-          localStorage.setItem('cw-video-cloud-requested', String(Date.now()));
-          if (typeof gtag === 'function') {
-            gtag('event', 'video_cloud_mode_request', {
-              event_category: 'engagement',
-              event_label: 'video_converter'
-            });
-          }
-        } catch (_) {}
-        Utils.showToast('Request noted');
-      });
-    }
 
     // Convert
     convertBtn.addEventListener('click', async () => {
@@ -396,14 +385,6 @@ const VideoModule = (() => {
     });
   }
 
-  async function checkSupport(el) {
-    if (!el) return;
-    const ok = typeof SharedArrayBuffer !== 'undefined';
-    el.className = ok ? 'alert alert--success' : 'alert alert--warning';
-    el.innerHTML = ok
-      ? '<span class="alert__icon">✓</span> Cross-Origin Isolation active — FFmpeg.wasm ready.'
-      : '<span class="alert__icon">⚠</span><div><strong>Cross-Origin Isolation Required:</strong> Your server must send <code>Cross-Origin-Opener-Policy: same-origin</code> and <code>Cross-Origin-Embedder-Policy: require-corp</code> headers.</div>';
-  }
 
   async function convertMov(file, compatible, onFallback) {
     if (!await loadFFmpeg()) throw new Error('Video engine unavailable');

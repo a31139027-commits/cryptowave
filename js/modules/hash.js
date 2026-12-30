@@ -78,19 +78,33 @@ const HashModule = (() => {
 
     Utils.initTabs(document.querySelector('.tabs-container') || document.body);
 
+    let revision = 0;
+    const placeholder = outBox?.firstElementChild?.cloneNode(true);
+    function resetHash() {
+      revision++;
+      copyBtn.disabled = true;
+      Utils.setOutput(outBox, '');
+      if (placeholder) outBox.append(placeholder.cloneNode(true));
+    }
+    inputEl?.addEventListener('input', resetHash);
+    algoEl?.addEventListener('change', resetHash);
+
     hashBtn?.addEventListener('click', async () => {
+      resetHash();
       if (!Utils.requireField(inputEl, 'Input text')) return;
+      const request = revision;
       Utils.setLoading(hashBtn, true);
       try {
         const algo = algoEl.value;
-        let result;
-        if (algo === 'MD5') result = md5(inputEl.value);
-        else result = await sha(inputEl.value, algo);
+        const result = algo === 'MD5' ? md5(inputEl.value) : await sha(inputEl.value, algo);
+        if (request !== revision) return;
         Utils.setOutput(outBox, result, 'success');
+        copyBtn.disabled = false;
       } catch (err) {
-        Utils.setOutput(outBox, `Error: ${err.message}`, 'error');
+        if (request === revision) Utils.setOutput(outBox, `Error: ${err.message}`, 'error');
+      } finally {
+        Utils.setLoading(hashBtn, false);
       }
-      Utils.setLoading(hashBtn, false);
     });
 
     if (hmacBtn) {
@@ -142,21 +156,8 @@ const HashModule = (() => {
     if (copyBtn) copyBtn.addEventListener('click', () => Utils.copyToClipboard(outBox.textContent, 'Hash copied'));
     if (clearBtn) clearBtn.addEventListener('click', () => {
       inputEl.value = '';
-      outBox.innerHTML = '<span class="placeholder">Hash will appear here…</span>';
+      resetHash();
     });
-
-    // Auto-hash on input (debounced) for the main section
-    inputEl?.addEventListener('input', Utils.debounce(async () => {
-      const val = inputEl.value;
-      if (!val) return;
-      try {
-        const algo = algoEl.value;
-        let result;
-        if (algo === 'MD5') result = md5(val);
-        else result = await sha(val, algo);
-        Utils.setOutput(outBox, result, 'success');
-      } catch (_) {}
-    }, 500));
   }
 
   return { init, sha, hmac, md5, bcryptHash, bcryptVerify };

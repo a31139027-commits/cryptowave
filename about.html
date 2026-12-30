@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('cw-theme');
+      document.documentElement.setAttribute('data-theme', (['light','dark','ocean','ocean-light','forest','forest-light'].indexOf(t)>-1) ? t : 'light');
+    })();
+  </script>
+  <script src="js/analytics-loader.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About CryptoWave</title>
+  <meta name="description" content="CryptoWave is a collection of free browser tools for documents, images, video, audio and text." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cryptowaveapp.com/about" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cryptowaveapp.com/about" />
+  <meta property="og:title" content="About CryptoWave" />
+  <meta property="og:description" content="CryptoWave is a collection of free browser tools for documents, images, video, audio and text." />
+  <meta property="og:image" content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <meta property="og:site_name" content="CryptoWave" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About CryptoWave" />
+  <meta name="twitter:description" content="CryptoWave is a collection of free browser tools for documents, images, video, audio and text." />
+  <meta name="twitter:image" content="https://cryptowaveapp.com/og-image2-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=fluent1" />
+  <style>
+    .legal-page { padding: 52px 0 84px; }
+    .legal-header { margin-bottom: 22px; }
+    .legal-title { font-family: var(--font-head); font-size: 2rem; line-height: 1.05; margin-bottom: 12px; letter-spacing: 0; }
+    .legal-subtitle { max-width: 760px; color: var(--text-secondary); font-size: 1rem; line-height: 1.7; }
+    .legal-content { color: var(--text-secondary); line-height: 1.75; }
+    .legal-content h2 { color: var(--text-primary); font-family: var(--font-head); font-size: 1.15rem; margin: 28px 0 8px; }
+    .legal-content h2:first-child { margin-top: 0; }
+    .legal-content p a { color: var(--accent); text-decoration: underline; overflow-wrap: anywhere; }
+    .legal-content p { margin: 0 0 14px; }
+    .legal-content ul { margin: 0 0 18px 20px; }
+    .legal-content li { margin-bottom: 8px; }
+    .legal-note { margin-top: 22px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-input); font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__brand">
+      <div class="navbar__brand-icon"><img src="og-image2-removebg-preview.png" alt="" /></div>
+      CryptoWave
+    </a>
+    <button class="hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="navbar__nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="pages/aes">Crypto</a></li>
+      <li><a href="pages/audio">Audio</a></li>
+      <li><a href="pages/video">Video</a></li>
+      <li><a href="pages/pdf-merge">PDF</a></li>
+      <li><a href="privacy">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="legal-page">
+  <div class="container container--narrow">
+    <header class="legal-header">
+      <h1 class="legal-title">About CryptoWave</h1>
+      <p class="legal-subtitle">CryptoWave is a collection of free browser tools for documents, images, video, audio and text.</p>
+    </header>
+    <section class="panel legal-content">
+      <h2>Who maintains CryptoWave?</h2>
+      <p>CryptoWave is maintained through the <a href="https://github.com/a31139027-commits/cryptowave">a31139027-commits/cryptowave project on GitHub</a>. You can review the source code and change history or <a href="/contact">contact the maintainer</a>.</p>
+      <h2>Where your files go</h2>
+      <p>When you merge or split a PDF, compress an image or convert a video, your browser processes the file on your device. CryptoWave does not upload those files to a conversion server. Processing time and file size limits depend on your device.</p>
+      <h2>What connects to the internet?</h2>
+      <p>The site loads libraries and collects usage statistics. Text to Speech can use a remote voice that sends text to a speech provider. The <a href="/privacy">privacy policy</a> explains these connections and what your browser stores.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">Crypto<span>Wave</span></div>
+      <div class="footer__tagline">Free, private developer tools</div>
+    </div>
+    <nav class="footer__links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="privacy">Privacy</a>
+      <a href="pages/aes">AES</a>
+      <a href="pages/rsa">RSA</a>
+      <a href="pages/sha256">Hash</a>
+      <a href="pages/encoding">Encoding</a>
+      <a href="pages/audio">Audio</a>
+      <a href="pages/video">Video</a>
+      <a href="pages/image">Image</a>
+      <a href="pages/pdf-merge">PDF</a>
+      <a href="pages/password">Password</a>
+      <a href="pages/qrcode">QR Code</a>
+    </nav>
+    <div class="footer__copy">&copy; 2026 CryptoWave · Local file processing · Analytics disclosed</div>
+  </div>
+</footer>
+
+<script src="js/utils.js?v=fluent1"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>

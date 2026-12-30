@@ -171,6 +171,15 @@
       </li>
 
       <li class="dropdown">
+        <a href="pages/pdf-merge">📄 PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="pages/pdf-merge">📎 PDF Merger</a>
+          <a href="pages/pdf-split">✂️ PDF Splitter</a>
+          <a href="pages/pdf-images">🖼️ PDF to Images</a>
+          <a href="pages/image#pdf">📄 Image to PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
         <a href="pages/password">🔧 Tools <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
           <a href="pages/password">🔑 Password Generator</a>
@@ -179,9 +188,6 @@
           <a href="pages/date-diff">📅 Date Difference</a>
           <a href="pages/age">🎂 Age Calculator</a>
           <div class="dropdown__divider"></div>
-          <a href="pages/pdf-merge">📎 PDF Merger</a>
-          <a href="pages/pdf-split">✂️ PDF Splitter</a>
-          <a href="pages/pdf-images">🖼️ PDF to Images</a>
           <a href="pages/tts">🔊 Text to Speech</a>
           <a href="pages/word-count">📝 Word Counter</a>
           <a href="pages/base-convert">🔢 Base Converter</a>
@@ -203,7 +209,7 @@
 <section class="hero">
   <div class="container">
     <div>
-      <h1 class="hero__title">Tool directory</h1>
+      <h1 class="hero__title" style="text-wrap: balance;">Free PDF, Image, Video &amp; Crypto Tools</h1>
       <p class="hero__subtitle">Runs on your device. No file uploads.</p>
     </div>
 
@@ -245,6 +251,7 @@
       <button class="filter-pill" data-filter="encoding">Encoding</button>
       <button class="filter-pill" data-filter="media">Media</button>
       <button class="filter-pill" data-filter="image">Image</button>
+      <button class="filter-pill" data-filter="pdf">PDF</button>
       <button class="filter-pill" data-filter="tools">Utilities</button>
     </div>
     <p class="search-empty" id="cw-search-empty" hidden></p>
@@ -623,16 +630,6 @@
           <span class="tool-card__arrow">→</span>
         </div>
       </a>
-      <a href="pages/image#pdf" class="tool-card">
-        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf"></use></svg></div>
-        <div class="tool-card__name">Image to PDF</div>
-        <p class="tool-card__desc">Combine multiple images into a single PDF document. Choose page size, orientation, and margin. Each image becomes one page.</p>
-        <div class="tool-card__meta">
-          <span class="tool-card__tag tool-card__tag--accent">jsPDF</span>
-          <span class="tool-card__tag">A4 · Letter · A3</span>
-          <span class="tool-card__arrow">→</span>
-        </div>
-      </a>
       <a href="pages/image-webp" class="tool-card">
         <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#image-webp"></use></svg></div>
         <div class="tool-card__name">Image to WebP</div>
@@ -640,6 +637,53 @@
         <div class="tool-card__meta">
           <span class="tool-card__tag tool-card__tag--green">Canvas API</span>
           <span class="tool-card__tag">Batch</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-head" data-section="pdf" style="margin-top:48px;">
+      <h2 class="section-head__title"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf"></use></svg> <span>PDF</span> Tools</h2>
+      <div class="section-head__line"></div>
+    </div>
+    <div class="tools-grid">
+      <a href="pages/pdf-merge" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-merge"></use></svg></div>
+        <div class="tool-card__name">PDF Merger</div>
+        <p class="tool-card__desc">Combine multiple PDF files into one. Drag, drop and reorder your files, then download the merged PDF instantly — no upload required.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">No upload</span>
+          <span class="tool-card__tag">Reorder pages</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/pdf-split" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-split"></use></svg></div>
+        <div class="tool-card__name">PDF Splitter</div>
+        <p class="tool-card__desc">Split a PDF into individual pages or extract a custom page range. Download each page separately or as a new combined PDF — all in-browser.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">No upload</span>
+          <span class="tool-card__tag">Custom ranges</span>
+          <span class="tool-card__arrow">→</span>
+        </div>
+      </a>
+      <a href="pages/pdf-images" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-images"></use></svg></div>
+        <div class="tool-card__name">PDF to Images</div>
+        <p class="tool-card__desc">Convert each PDF page into a PNG or JPG image. Choose resolution, preview all pages, then download individually or grab everything as a ZIP.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--green">PDF.js</span>
+          <span class="tool-card__tag">PNG &middot; JPG &middot; ZIP</span>
+          <span class="tool-card__arrow">&rarr;</span>
+        </div>
+      </a>
+      <a href="pages/image#pdf" class="tool-card">
+        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf"></use></svg></div>
+        <div class="tool-card__name">Image to PDF</div>
+        <p class="tool-card__desc">Combine multiple images into a single PDF document. Choose page size, orientation, and margin. Each image becomes one page.</p>
+        <div class="tool-card__meta">
+          <span class="tool-card__tag tool-card__tag--accent">jsPDF</span>
+          <span class="tool-card__tag">A4 · Letter · A3</span>
           <span class="tool-card__arrow">→</span>
         </div>
       </a>
@@ -697,36 +741,6 @@
           <span class="tool-card__tag tool-card__tag--green">Exact age</span>
           <span class="tool-card__tag">Birthday countdown</span>
           <span class="tool-card__arrow">→</span>
-        </div>
-      </a>
-      <a href="pages/pdf-merge" class="tool-card">
-        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-merge"></use></svg></div>
-        <div class="tool-card__name">PDF Merger</div>
-        <p class="tool-card__desc">Combine multiple PDF files into one. Drag, drop and reorder your files, then download the merged PDF instantly — no upload required.</p>
-        <div class="tool-card__meta">
-          <span class="tool-card__tag tool-card__tag--green">No upload</span>
-          <span class="tool-card__tag">Reorder pages</span>
-          <span class="tool-card__arrow">→</span>
-        </div>
-      </a>
-      <a href="pages/pdf-split" class="tool-card">
-        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-split"></use></svg></div>
-        <div class="tool-card__name">PDF Splitter</div>
-        <p class="tool-card__desc">Split a PDF into individual pages or extract a custom page range. Download each page separately or as a new combined PDF — all in-browser.</p>
-        <div class="tool-card__meta">
-          <span class="tool-card__tag tool-card__tag--green">No upload</span>
-          <span class="tool-card__tag">Custom ranges</span>
-          <span class="tool-card__arrow">→</span>
-        </div>
-      </a>
-      <a href="pages/pdf-images" class="tool-card">
-        <div class="tool-card__icon"><svg class="cw-icon" aria-hidden="true"><use href="css/fluent.svg#pdf-images"></use></svg></div>
-        <div class="tool-card__name">PDF to Images</div>
-        <p class="tool-card__desc">Convert each PDF page into a PNG or JPG image. Choose resolution, preview all pages, then download individually or grab everything as a ZIP.</p>
-        <div class="tool-card__meta">
-          <span class="tool-card__tag tool-card__tag--green">PDF.js</span>
-          <span class="tool-card__tag">PNG &middot; JPG &middot; ZIP</span>
-          <span class="tool-card__arrow">&rarr;</span>
         </div>
       </a>
       <a href="pages/tts" class="tool-card">
@@ -828,6 +842,8 @@
     </div>
     <nav class="footer__links">
       <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
       <a href="privacy">Privacy</a>
       <a href="pages/aes">AES</a>
       <a href="pages/rsa">RSA</a>

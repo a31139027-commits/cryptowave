@@ -97,7 +97,7 @@
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Select algorithm", "text": "Choose SHA-256 (recommended), SHA-512, SHA-384, SHA-1, or MD5 from the dropdown." },
         { "@type": "HowToStep", "position": 2, "name": "Enter text or upload file", "text": "Type or paste text in the input field, or switch to file mode to hash a file." },
-        { "@type": "HowToStep", "position": 3, "name": "Generate hash", "text": "Click Generate Hash. The hash updates in real-time as you type." },
+        { "@type": "HowToStep", "position": 3, "name": "Generate hash", "text": "Click Generate Hash to display the result." },
         { "@type": "HowToStep", "position": 4, "name": "Copy the result", "text": "Click Copy to copy the hex hash to your clipboard." }
       ]
     }
@@ -184,6 +184,15 @@
       </li>
 
       <li class="dropdown">
+        <a href="pdf-merge">📄 PDF <span class="dropdown__arrow">▾</span></a>
+        <div class="dropdown__menu"><div class="dropdown__menu-inner">
+          <a href="pdf-merge">📎 PDF Merger</a>
+          <a href="pdf-split">✂️ PDF Splitter</a>
+          <a href="pdf-images">🖼️ PDF to Images</a>
+          <a href="image#pdf">📄 Image to PDF</a>
+        </div></div>
+      </li>
+      <li class="dropdown">
         <a href="password">🔧 Tools <span class="dropdown__arrow">▾</span></a>
         <div class="dropdown__menu"><div class="dropdown__menu-inner">
           <a href="password">🔑 Password Generator</a>
@@ -192,9 +201,6 @@
           <a href="date-diff">📅 Date Difference</a>
           <a href="age">🎂 Age Calculator</a>
           <div class="dropdown__divider"></div>
-          <a href="pdf-merge">📎 PDF Merger</a>
-          <a href="pdf-split">✂️ PDF Splitter</a>
-          <a href="pdf-images">🖼️ PDF to Images</a>
           <a href="tts">🔊 Text to Speech</a>
           <a href="word-count">📝 Word Counter</a>
           <a href="base-convert">🔢 Base Converter</a>
@@ -245,9 +251,9 @@
     <div class="panel">
       <div class="output-header">
         <span class="output-label">Hash Output</span>
-        <button class="btn btn--sm btn--icon" id="hash-copy">⎘ Copy</button>
+        <button class="btn btn--sm btn--icon" id="hash-copy" disabled>⎘ Copy</button>
       </div>
-      <div class="output-box" id="hash-output"><span class="placeholder">Hash will appear here — updates as you type…</span></div>
+      <div class="output-box" id="hash-output" aria-live="polite"><span class="placeholder">Your hash will appear here.</span></div>
     </div>
 
 
@@ -322,6 +328,8 @@
     </div>
     <nav class="footer__links">
       <a href="../">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
       <a href="../privacy">Privacy</a>
       <a href="aes">AES</a>
       <a href="rsa">RSA</a>
@@ -345,6 +353,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY" crossorigin="anonymous"></script>
 <script src="../js/utils.js?v=fluent1"></script>
 <script src="../js/theme.js"></script>
-<script src="../js/modules/hash.js"></script>
+<script src="../js/modules/hash.js?v=manual1"></script>
 </body>
 </html>

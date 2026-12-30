@@ -361,6 +361,7 @@ const Utils = (() => {
 
   /** Fetch all button counts from Worker and show badges */
   async function fetchAndDisplayCounts() {
+    if (document.getElementById('video-convert-btn')) return;
     try {
       const res = await fetch(`${COUNTS_API}/counts`);
       if (!res.ok) return;
@@ -404,6 +405,7 @@ const Utils = (() => {
 
       // Global counter
       incrementCount(btn.id);
+      if (btn.id === 'video-convert-btn') return;
 
       // Update label immediately (optimistic)
       const container = getCountContainer(btn);
