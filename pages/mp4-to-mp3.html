@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -267,48 +267,8 @@
 
     <div id="m2m-result" style="margin-top:14px;"></div>
 
-    <!-- FAQ -->
     </div>
     <div class="panel tool-reference">
-      <div class="panel__head">
-        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
-        <h2 class="panel__head-title">Frequently Asked Questions</h2>
-      </div>
-      <div class="faq-list">
-
-        <div class="faq-item">
-          <div class="faq-item__q">Is my MP4 uploaded to a server?</div>
-          <div class="faq-item__a">No. Everything runs inside your browser using FFmpeg.wasm. Your files never leave your device — no upload, complete privacy.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">What video formats are supported?</div>
-          <div class="faq-item__a">MP4, MKV, MOV, AVI, WebM, FLV, 3GP, WMV, M4V, and TS files can all be converted to MP3.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">What bitrate should I choose?</div>
-          <div class="faq-item__a">192 kbps is the recommended standard for music. 128 kbps is good for speech/podcasts. 320 kbps gives the highest quality but larger file size.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">Is there a file size limit?</div>
-          <div class="faq-item__a">No server-side limit. Processing happens locally in your browser. Very large files (2 GB+) may be limited by your device's available RAM.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">How long does conversion take?</div>
-          <div class="faq-item__a">Processing time depends on your device's CPU speed and the file size. A typical 4-minute music video at 192 kbps takes 10–30 seconds on a modern laptop. The first load takes longer as FFmpeg.wasm needs to initialize.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">Can I convert YouTube videos to MP3?</div>
-          <div class="faq-item__a">This tool converts video files you already have on your device — it does not download from YouTube or other streaming services. For local MP4 files you own, the conversion is instant and private.</div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="panel" style="margin-top:14px;">
       <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">How It Works</h2></div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
         This tool uses <strong>FFmpeg.wasm</strong> — a WebAssembly port of FFmpeg that runs entirely in your browser. It strips the video stream and re-encodes the audio track as MP3 using the <code>libmp3lame</code> encoder. Your files are <strong>never uploaded</strong> to any server.
@@ -317,6 +277,46 @@
         <div class="security-note">🎵 libmp3lame encoder</div>
         <div class="security-note">🔒 Files never leave device</div>
         <div class="security-note">⚡ WebAssembly powered</div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="panel tool-faq">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
+        <h2 class="panel__head-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-item__q">Is my MP4 uploaded to a server?</summary>
+          <div class="faq-item__a">No. Everything runs inside your browser using FFmpeg.wasm. Your files never leave your device — no upload, complete privacy.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">What video formats are supported?</summary>
+          <div class="faq-item__a">MP4, MKV, MOV, AVI, WebM, FLV, 3GP, WMV, M4V, and TS files can all be converted to MP3.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">What bitrate should I choose?</summary>
+          <div class="faq-item__a">192 kbps is the recommended standard for music. 128 kbps is good for speech/podcasts. 320 kbps gives the highest quality but larger file size.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">Is there a file size limit?</summary>
+          <div class="faq-item__a">No server-side limit. Processing happens locally in your browser. Very large files (2 GB+) may be limited by your device's available RAM.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">How long does conversion take?</summary>
+          <div class="faq-item__a">Processing time depends on your device's CPU speed and the file size. A typical 4-minute music video at 192 kbps takes 10–30 seconds on a modern laptop. The first load takes longer as FFmpeg.wasm needs to initialize.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I convert YouTube videos to MP3?</summary>
+          <div class="faq-item__a">This tool converts video files you already have on your device — it does not download from YouTube or other streaming services. For local MP4 files you own, the conversion is instant and private.</div>
+        </details>
+
       </div>
     </div>
 

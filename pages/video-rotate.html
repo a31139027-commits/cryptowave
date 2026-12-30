@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -374,27 +374,27 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my videos uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my videos uploaded to a server?</summary>
           <div class="faq-item__a">No. All rotating is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Will rotating reduce video quality?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will rotating reduce video quality?</summary>
           <div class="faq-item__a">No. The video is re-encoded using H.264, which preserves the visual quality of your content. The output will look virtually identical to the original at the rotated angle.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I flip the video horizontally?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I flip the video horizontally?</summary>
           <div class="faq-item__a">Yes. In addition to 90°, 180°, and 270° rotation options, you can apply a horizontal flip to mirror the video along its vertical axis.</div>
-        </div>
+        </details>
 
       </div>
     </div>

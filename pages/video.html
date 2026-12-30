@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -396,42 +396,42 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my video files uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my video files uploaded to a server?</summary>
           <div class="faq-item__a">No. All conversion is done entirely in your browser using FFmpeg.wasm. Your files never leave your device and are never transmitted to any server.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Which format should I convert to?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Which format should I convert to?</summary>
           <div class="faq-item__a">MP4 with H.264 encoding offers the best compatibility across devices, browsers, and platforms. Use WebM for web-optimized video or MKV if you need a container that supports multiple audio/subtitle tracks.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Why does conversion take a long time?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why does conversion take a long time?</summary>
           <div class="faq-item__a">Large files are processed entirely locally in your browser using WebAssembly. Conversion speed depends on your CPU and file size. There is no server to offload the work to, so processing time scales with file complexity.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is the best video format for web?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the best video format for web?</summary>
           <div class="faq-item__a">MP4 with H.264 codec has the widest browser and device compatibility. WebM (VP9) offers smaller file sizes for web streaming. For modern web delivery, H.265/HEVC offers better compression than H.264 but has limited browser support.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I convert MOV to MP4 online without uploading?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I convert MOV to MP4 online without uploading?</summary>
           <div class="faq-item__a">Yes. Use the <a href="mov-to-mp4">MOV to MP4 converter</a> to choose fast remuxing or H.264 encoding. Both run in your browser without uploading your file.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is there a file size limit for video conversion?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is there a file size limit for video conversion?</summary>
           <div class="faq-item__a">There is no server-imposed size limit since conversion happens locally. The practical limit is your device's available RAM. Very large files (2 GB+) may be slow or cause browser memory issues on older devices.</div>
-        </div>
+        </details>
 
       </div>
     </div>

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -328,42 +328,42 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my PDFs uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my PDFs uploaded to a server?</summary>
           <div class="faq-item__a">No. PDF merging uses pdf-lib which runs entirely in your browser. Your documents are never transmitted to any server and remain completely private on your device.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I merge encrypted PDFs?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I merge encrypted PDFs?</summary>
           <div class="faq-item__a">Yes. Encryption is handled during the merge process. If a PDF has owner-level restrictions, those are ignored so pages can be merged freely into a new document.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">How many PDFs can I merge?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">How many PDFs can I merge?</summary>
           <div class="faq-item__a">There is no hard limit on the number of PDFs you can merge. You can combine as many documents as you need, limited only by your available browser memory.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Will the merged PDF preserve bookmarks and hyperlinks?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will the merged PDF preserve bookmarks and hyperlinks?</summary>
           <div class="faq-item__a">Hyperlinks within pages are preserved in the merged PDF. Document-level bookmarks (outlines) from individual PDFs may not be carried over to the merged document, as each PDF has its own bookmark structure.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I reorder pages before merging?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I reorder pages before merging?</summary>
           <div class="faq-item__a">Yes. Drag and drop the uploaded PDF files to reorder them before merging. The pages will appear in the merged PDF in the order shown in the file list.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is the difference between merging and combining PDFs?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the difference between merging and combining PDFs?</summary>
           <div class="faq-item__a">They mean the same thing — combining multiple PDF files into a single PDF document. The result is one file containing all pages from all input PDFs, in the order you specify.</div>
-        </div>
+        </details>
 
       </div>
     </div>

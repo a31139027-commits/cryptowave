@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -346,40 +346,40 @@
     </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">What key size should I use?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What key size should I use?</summary>
           <div class="faq-item__a">2048-bit is the minimum recommended key size for RSA. Use 4096-bit for high-security scenarios where long-term data protection is required. Larger keys are more secure but slower to generate and use.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is RSA safe for large files?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is RSA safe for large files?</summary>
           <div class="faq-item__a">RSA is designed for small data — typically only used to encrypt a symmetric key. For bulk data encryption, use AES. A common hybrid approach is to encrypt your data with AES, then encrypt the AES key with RSA.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my keys saved anywhere?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my keys saved anywhere?</summary>
           <div class="faq-item__a">No. Keys are generated entirely in your browser and are never stored or transmitted. You must save your private key manually — losing it means losing access to anything encrypted with the corresponding public key.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is the difference between a public key and a private key?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the difference between a public key and a private key?</summary>
           <div class="faq-item__a">The public key can be shared with anyone and is used to encrypt data. Only the matching private key can decrypt what was encrypted with the public key. This asymmetric design means you can receive encrypted messages from anyone without ever sharing a secret.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">Why can't RSA encrypt large files?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why can't RSA encrypt large files?</summary>
           <div class="faq-item__a">RSA can only encrypt data smaller than its key size (e.g. ~245 bytes for a 2048-bit key with OAEP). For large data, use a hybrid approach: encrypt the data with AES, then use RSA to encrypt only the AES key. This is how TLS/HTTPS works.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">What padding scheme should I use with RSA?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">What padding scheme should I use with RSA?</summary>
           <div class="faq-item__a">Use RSA-OAEP for all new applications — it is the modern secure standard. Avoid PKCS#1 v1.5 padding which is vulnerable to padding oracle attacks (Bleichenbacher attack). Most browsers support RSA-OAEP natively via the Web Crypto API.</div>
-        </div>
+        </details>
 
       </div>
     </div>

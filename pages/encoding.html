@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <style>
     .jwt-section .output-label { display:block; margin-bottom:4px; }
     pre.json-view {
@@ -334,27 +334,27 @@
 
     <!-- FAQ -->
     </div>
-    <div class="panel tool-reference">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is my data sent to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is my data sent to a server?</summary>
           <div class="faq-item__a">No. All encoding and decoding runs entirely in your browser using JavaScript. Your data is never transmitted to any server and remains completely private on your device.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is Base64 used for?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is Base64 used for?</summary>
           <div class="faq-item__a">Base64 encodes binary data as a text string, making it safe to transmit in text-based contexts. Common uses include encoding email attachments, embedding images as data URLs in HTML/CSS, and encoding binary data in JSON payloads.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is URL encoding?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is URL encoding?</summary>
           <div class="faq-item__a">URL encoding converts special characters (such as spaces, &, =, and #) into percent-encoded form (e.g., %20 for a space) so they can be safely included in URLs and query strings without breaking the URL structure.</div>
-        </div>
+        </details>
 
       </div>
     </div>

@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -294,42 +294,42 @@
   </div>
 
   <!-- FAQ -->
-  <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
     <div class="panel__head">
       <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
       <h2 class="panel__head-title">Frequently Asked Questions</h2>
     </div>
     <div class="faq-list">
 
-      <div class="faq-item">
-        <div class="faq-item__q">What is Bcrypt and why use it for passwords?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">What is Bcrypt and why use it for passwords?</summary>
         <div class="faq-item__a">Bcrypt is a password hashing function designed to be slow, making brute-force attacks impractical. Unlike SHA-256 (fast by design), Bcrypt's adjustable cost factor lets you increase hashing time as hardware improves. Always use Bcrypt, Argon2, or PBKDF2 for passwords — never plain MD5 or SHA.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">What cost factor should I use?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">What cost factor should I use?</summary>
         <div class="faq-item__a">Cost 10 is recommended for most applications (~100ms per hash). Use 12 for high-security scenarios (~400ms). Use 4 for testing only. Increase the cost factor as hardware gets faster — re-hashing passwords at login time is the standard approach.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Why does the same password produce different hashes each time?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Why does the same password produce different hashes each time?</summary>
         <div class="faq-item__a">Bcrypt automatically generates a unique random salt for every hash. The salt is embedded in the hash output, so verification works without storing the salt separately. This prevents rainbow table attacks.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Is my password sent to a server?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Is my password sent to a server?</summary>
         <div class="faq-item__a">No. All Bcrypt hashing runs entirely in your browser using the bcryptjs JavaScript library. Your passwords are never transmitted anywhere.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">What is the maximum password length for Bcrypt?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">What is the maximum password length for Bcrypt?</summary>
         <div class="faq-item__a">Bcrypt silently truncates input at 72 bytes. If you need to hash longer passwords, pre-hash with SHA-256 first. This limitation is a known quirk of the original Bcrypt specification.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Should I use Bcrypt or Argon2?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Should I use Bcrypt or Argon2?</summary>
         <div class="faq-item__a">Both are excellent choices. Argon2 (winner of the Password Hashing Competition) is newer and more resistant to GPU attacks. Bcrypt is battle-tested with 25+ years of use. If your platform supports Argon2, prefer it. Bcrypt is a solid fallback with wide library support.</div>
-      </div>
+      </details>
 
     </div>
   </div>

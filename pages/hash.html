@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -347,40 +347,40 @@
 
     <!-- FAQ -->
     </div>
-    <div class="panel tool-reference">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is the difference between SHA-256 and MD5?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the difference between SHA-256 and MD5?</summary>
           <div class="faq-item__a">SHA-256 produces a 256-bit hash and is cryptographically secure for modern use. MD5 produces a 128-bit hash and is deprecated for security purposes due to known collision vulnerabilities — use SHA-256 or SHA-3 instead.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I reverse a hash?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I reverse a hash?</summary>
           <div class="faq-item__a">No. Hash functions are one-way by design. It is computationally infeasible to recover the original input from a hash output. This is what makes hashing suitable for password storage and data integrity checks.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is HMAC?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is HMAC?</summary>
           <div class="faq-item__a">HMAC (Hash-based Message Authentication Code) combines a hash function with a secret key to produce an authentication code. It verifies both the integrity and authenticity of a message, ensuring it was not altered and came from the expected sender.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is SHA-1 still safe to use?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is SHA-1 still safe to use?</summary>
           <div class="faq-item__a">SHA-1 is no longer considered cryptographically secure — collision attacks have been demonstrated. It should not be used for security-sensitive applications like digital signatures or certificate signing. Use SHA-256 or SHA-3 instead. SHA-1 is still acceptable for non-security uses like checksums.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">How do I verify a file's integrity using a hash?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How do I verify a file's integrity using a hash?</summary>
           <div class="faq-item__a">Hash the file and compare the output to the expected hash provided by the file source. If the hashes match, the file is intact and unmodified. This is commonly used to verify downloaded software and backups.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">What is the Bcrypt cost factor?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the Bcrypt cost factor?</summary>
           <div class="faq-item__a">The cost factor (also called work factor or rounds) controls how slow the hashing operation is. A higher cost factor means more computational work, making brute-force attacks harder. Cost 10 is the recommended default. Increase it as hardware gets faster.</div>
-        </div>
+        </details>
 
       </div>
     </div>

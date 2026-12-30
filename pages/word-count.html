@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -319,27 +319,27 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is my text uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is my text uploaded to a server?</summary>
           <div class="faq-item__a">No. All word counting and analysis runs entirely in your browser. Your text is never transmitted to any server and remains completely private on your device.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What statistics are counted?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What statistics are counted?</summary>
           <div class="faq-item__a">The tool counts words, characters (with and without spaces), sentences, and paragraphs. Additional metrics such as estimated reading time may also be shown.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is there a text length limit?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is there a text length limit?</summary>
           <div class="faq-item__a">No. There is no imposed limit on text length. You can paste documents of any size, limited only by your browser's available memory.</div>
-        </div>
+        </details>
 
       </div>
     </div>

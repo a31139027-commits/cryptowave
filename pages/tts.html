@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -322,27 +322,27 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is my text sent to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is my text sent to a server?</summary>
           <div class="faq-item__a">CryptoWave does not send your text to its servers. A remote voice may send text to a speech service. Choose a voice labeled Local for on-device playback.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Which voices and languages can I use?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Which voices and languages can I use?</summary>
           <div class="faq-item__a">The voice list comes from your browser and operating system. If a language is missing, check your device’s speech settings for additional voices, then reload this page.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I download the speech as MP3 or WAV?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I download the speech as MP3 or WAV?</summary>
           <div class="faq-item__a">No. This reader plays text aloud but does not create an audio file. If you already have a recording, use the <a href="audio">audio converter</a> to change its format.</div>
-        </div>
+        </details>
 
       </div>
     </div>

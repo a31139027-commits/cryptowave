@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <style>
     .img-preview-grid {
       display: flex; flex-wrap: wrap; gap: 10px;
@@ -543,42 +543,42 @@
     </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my images uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my images uploaded to a server?</summary>
           <div class="faq-item__a">No. All image processing runs entirely in your browser. Your images are never sent to any server and remain completely private on your device.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Why does the quality slider have no effect on PNG?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why does the quality slider have no effect on PNG?</summary>
           <div class="faq-item__a">PNG uses lossless encoding. Reduce the maximum dimensions to shrink a PNG, or try the <a href="image-webp">WebP converter</a> to adjust quality while keeping transparency.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I compress an image to 100 KB?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I compress an image to 100 KB?</summary>
           <div class="faq-item__a">There is no exact size setting. Choose JPEG or WebP, compress once and check the result. If it exceeds 100 KB, reduce the maximum dimensions or lower the quality and try again.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What quality setting should I use for JPEG compression?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What quality setting should I use for JPEG compression?</summary>
           <div class="faq-item__a">80–85% quality is the sweet spot for most photographs — it produces significant file size reduction with little visible difference. For web thumbnails, 70–75% is acceptable. Only use 90–100% when the image will be further edited or printed at large sizes.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I resize an image and compress it at the same time?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I resize an image and compress it at the same time?</summary>
           <div class="faq-item__a">Yes. Use the Max Resolution slider to limit the maximum width or height while compressing. This is especially useful for preparing images for web upload where both dimensions and file size matter.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Does converting PNG to JPEG reduce quality?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Does converting PNG to JPEG reduce quality?</summary>
           <div class="faq-item__a">Yes. JPEG is a lossy format and does not support transparency. Converting a PNG with transparent areas to JPEG will fill the transparent regions with white (or black). If you need transparency, convert to WebP instead, which supports both transparency and high compression.</div>
-        </div>
+        </details>
 
       </div>
     </div>

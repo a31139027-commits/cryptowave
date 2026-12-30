@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -295,42 +295,42 @@
   </div>
 
   <!-- FAQ -->
-  <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
     <div class="panel__head">
       <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
       <h2 class="panel__head-title">Frequently Asked Questions</h2>
     </div>
     <div class="faq-list">
 
-      <div class="faq-item">
-        <div class="faq-item__q">What is SHA-256 used for?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">What is SHA-256 used for?</summary>
         <div class="faq-item__a">SHA-256 is used for data integrity checks, digital signatures, TLS/HTTPS certificates, blockchain (Bitcoin), and as a component in PBKDF2 for key derivation. It is the most widely deployed cryptographic hash function.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">What is the difference between SHA-256 and SHA-512?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">What is the difference between SHA-256 and SHA-512?</summary>
         <div class="faq-item__a">SHA-256 produces a 64-character hex output; SHA-512 produces 128 characters. SHA-512 is faster on 64-bit hardware. Both are equally secure for current applications. Use SHA-512 if you want a larger security margin for long-term data.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Is MD5 still safe to use?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Is MD5 still safe to use?</summary>
         <div class="faq-item__a">MD5 is not cryptographically secure for security applications — practical collision attacks exist. Avoid MD5 for digital signatures, certificates, and password hashing. It is still acceptable for non-security checksums to detect accidental corruption.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Can I reverse a SHA-256 hash?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Can I reverse a SHA-256 hash?</summary>
         <div class="faq-item__a">No. SHA-256 is a one-way function — it is computationally infeasible to recover the original input from the hash output. This is the fundamental property that makes it useful for integrity checking and digital signatures.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Is SHA-256 good for password hashing?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Is SHA-256 good for password hashing?</summary>
         <div class="faq-item__a">No. SHA-256 is too fast for password hashing — a GPU can compute billions of SHA-256 hashes per second. Use Bcrypt, Argon2, or PBKDF2 instead, which are intentionally slow and resistant to brute-force attacks.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-item__q">Is my data sent to a server?</div>
+      <details class="faq-item">
+        <summary class="faq-item__q">Is my data sent to a server?</summary>
         <div class="faq-item__a">No. All hashing uses the browser's built-in Web Crypto API (SHA-256, SHA-512, SHA-384, SHA-1) and CryptoJS (MD5). Your data never leaves your device.</div>
-      </div>
+      </details>
 
     </div>
   </div>

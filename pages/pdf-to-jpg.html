@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <style>
     .pi-info-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
     .pi-info-item__label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 2px; }
@@ -252,19 +252,19 @@
       <div class="pi-gallery" id="pi-gallery"></div>
     </div>
     </div>
-    <section class="panel tool-reference">
+    <section class="panel tool-faq">
       <div class="panel__head">
         <h2 class="panel__head-title">PDF to JPG questions</h2>
       </div>
       <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-item__q">Which resolution should I use?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Which resolution should I use?</summary>
           <div class="faq-item__a">Start with 1.5x for a screen preview. Choose 2x or 3x for fine print, at the cost of a larger file and more memory.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">Will small text stay sharp?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will small text stay sharp?</summary>
           <div class="faq-item__a">JPG can soften edges. For diagrams or screenshots with tiny labels, use PDF to PNG instead.</div>
-        </div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="pdf-to-png">PDF to PNG</a>

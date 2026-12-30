@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <style>
     /* QR Preview Box */
     .qr-preview-box {
@@ -521,42 +521,42 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is my data sent to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is my data sent to a server?</summary>
           <div class="faq-item__a">No. QR codes are generated entirely in your browser using JavaScript. Your data is never transmitted to any server and remains completely private on your device.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is the maximum data a QR code can hold?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the maximum data a QR code can hold?</summary>
           <div class="faq-item__a">A QR code can hold up to 4,296 alphanumeric characters, 7,089 numeric digits, or 2,953 bytes of binary data at the lowest error correction level. Keeping your content short results in a simpler, more reliably scannable code.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What error correction level should I choose?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What error correction level should I choose?</summary>
           <div class="faq-item__a">Medium (M) or Quartile (Q) work well for most uses, allowing the code to be scanned even if partially damaged. Use High (H) for printed materials that may get scratched or dirty. Note that higher correction levels make the QR code more complex.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I create a QR code for WiFi login?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I create a QR code for WiFi login?</summary>
           <div class="faq-item__a">Yes. Select the WiFi tab and enter your network name (SSID) and password. Anyone who scans the QR code with their phone can connect to the WiFi automatically without typing the password.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What size should my QR code be for printing?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What size should my QR code be for printing?</summary>
           <div class="faq-item__a">For print materials, a minimum size of 2×2 cm (about 0.8 inches) is recommended for reliable scanning. Larger is better — especially for QR codes with more data or higher error correction. Always test scan your printed QR code before mass printing.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Do QR codes expire?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Do QR codes expire?</summary>
           <div class="faq-item__a">Static QR codes (like the ones generated here) never expire — the encoded data is permanent. However, if the URL the QR code points to goes offline or changes, the QR code will no longer work. Dynamic QR codes (from paid services) can be updated without reprinting.</div>
-        </div>
+        </details>
 
       </div>
     </div>

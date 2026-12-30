@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <style>
     .quality-row {
       display: flex; align-items: center; gap: 14px;
@@ -320,44 +320,8 @@
       </div>
     </div>
 
-    <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
-      <div class="panel__head">
-        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
-        <h2 class="panel__head-title">Frequently Asked Questions</h2>
-      </div>
-      <div class="faq-list">
-
-        <div class="faq-item">
-          <div class="faq-item__q">Does converting to WebP reduce image quality?</div>
-          <div class="faq-item__a">WebP uses lossy compression similar to JPEG but more efficiently. At 85% quality (the default), images look virtually identical to the original but are 25–35% smaller. You can increase quality to 95–100% for lossless-like results.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">Is WebP supported in all browsers?</div>
-          <div class="faq-item__a">Yes. WebP is supported in all modern browsers including Chrome, Firefox, Safari (since v14), Edge, and Opera. It is the recommended format for web images.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">Are my images uploaded to a server?</div>
-          <div class="faq-item__a">No. All conversion happens entirely in your browser using the Canvas API. Your images never leave your device.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">Can I convert multiple images at once?</div>
-          <div class="faq-item__a">Yes. Add multiple files and convert them in one batch. Very large batches may be limited by browser memory.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-item__q">What quality setting should I use?</div>
-          <div class="faq-item__a">85% is a good default for most website images. Use 90% to 100% when visual quality matters more than file size.</div>
-        </div>
-
-      </div>
-    </div>
-
     <!-- How It Works -->
-    <div class="panel" style="margin-top:14px;">
+    <div class="panel">
       <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">How It Works</h2></div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
         This tool uses the browser's native <strong>Canvas API</strong> to draw each image and re-encode it as WebP. The quality slider maps directly to the <code>canvas.toBlob()</code> quality parameter. Your files are <strong>never uploaded</strong> to any server — everything happens locally.
@@ -369,8 +333,44 @@
       </div>
     </div>
 
+    <!-- FAQ -->
+    <div class="panel tool-faq">
+      <div class="panel__head">
+        <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
+        <h2 class="panel__head-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-item__q">Does converting to WebP reduce image quality?</summary>
+          <div class="faq-item__a">WebP uses lossy compression similar to JPEG but more efficiently. At 85% quality (the default), images look virtually identical to the original but are 25–35% smaller. You can increase quality to 95–100% for lossless-like results.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">Is WebP supported in all browsers?</summary>
+          <div class="faq-item__a">Yes. WebP is supported in all modern browsers including Chrome, Firefox, Safari (since v14), Edge, and Opera. It is the recommended format for web images.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my images uploaded to a server?</summary>
+          <div class="faq-item__a">No. All conversion happens entirely in your browser using the Canvas API. Your images never leave your device.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I convert multiple images at once?</summary>
+          <div class="faq-item__a">Yes. Add multiple files and convert them in one batch. Very large batches may be limited by browser memory.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">What quality setting should I use?</summary>
+          <div class="faq-item__a">85% is a good default for most website images. Use 90% to 100% when visual quality matters more than file size.</div>
+        </details>
+
+      </div>
+    </div>
+
     <!-- Related Tools -->
-    <div class="panel" style="margin-top:14px;">
+    <div class="panel tool-related" style="margin-top:14px;">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#add"></use></svg></div>
         <h2 class="panel__head-title">Related Image Tools</h2>
@@ -415,7 +415,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=usage3"></script>
+<script src="../js/utils.js?v=related1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/image-webp.js"></script>
 </body>

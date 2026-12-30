@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -364,43 +364,43 @@
     </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my videos uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my videos uploaded to a server?</summary>
           <div class="faq-item__a">No. All trimming is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What formats are supported?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What formats are supported?</summary>
           <div class="faq-item__a">The trimmer supports MP4, MKV, MOV, AVI, WebM, and many more common video formats. FFmpeg.wasm handles a wide range of codecs and containers.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Will trimming reduce quality?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will trimming reduce quality?</summary>
           <div class="faq-item__a">No. Stream copy mode is used when possible, which cuts the video without re-encoding. This preserves the original video and audio quality exactly, while also being much faster than re-encoding.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I trim large video files?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I trim large video files?</summary>
           <div class="faq-item__a">Large files can work, but processing depends on your device memory and browser limits. For very large videos, a desktop browser usually works better than a phone.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Does this work without installing software?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Does this work without installing software?</summary>
           <div class="faq-item__a">Yes. The trimmer runs in your browser with FFmpeg.wasm, so you do not need to install a desktop video editor for simple cuts.</div>
-        </div>
+        </details>
 
       </div>
     </div>
 
     <!-- Related Tools -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-related" style="margin-top:24px;">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#add"></use></svg></div>
         <h2 class="panel__head-title">Related Video Tools</h2>
@@ -446,7 +446,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=usage3"></script>
+<script src="../js/utils.js?v=related1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/video-editor.js"></script>
 <script src="../js/modules/video-trim.js?v=editor1"></script>

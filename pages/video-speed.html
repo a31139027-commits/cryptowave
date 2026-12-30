@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -345,27 +345,27 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my videos uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my videos uploaded to a server?</summary>
           <div class="faq-item__a">No. All speed adjustment is done using FFmpeg.wasm which runs entirely in your browser. Your video files never leave your device and are never transmitted to any server.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Does the audio speed change too?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Does the audio speed change too?</summary>
           <div class="faq-item__a">Yes. Both video and audio are adjusted together to stay in sync. When you change the playback speed, the audio pitch is also adjusted to prevent chipmunk or slowed-down voice effects.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What speed range is supported?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What speed range is supported?</summary>
           <div class="faq-item__a">You can adjust video speed from 0.25x (quarter speed slow motion) to 4x (four times speed). Values outside this range may cause audio/video sync issues or encoding errors.</div>
-        </div>
+        </details>
 
       </div>
     </div>

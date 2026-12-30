@@ -519,6 +519,19 @@ const Utils = (() => {
     var page = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     var tools = RELATED[page];
     if (!tools || !tools.length) return;
+    const related = document.querySelector('.tool-related .btn-group');
+    if (related) {
+      const links = new Set(Array.from(related.querySelectorAll('a'), a => a.getAttribute('href')));
+      for (const [label, href] of tools) {
+        if (links.has(href)) continue;
+        const link = document.createElement('a');
+        link.className = 'btn btn--ghost';
+        link.href = href;
+        link.textContent = label.replace(/^[^a-zA-Z0-9]+/, '');
+        related.append(link);
+      }
+      return;
+    }
     var footer = document.querySelector('footer');
     if (!footer) return;
     var sec = document.createElement('section');

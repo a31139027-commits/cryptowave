@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -347,27 +347,27 @@
     </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is 3DES more secure than DES?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is 3DES more secure than DES?</summary>
           <div class="faq-item__a">Yes, Triple DES is significantly more secure than standard DES by applying the cipher three times. However, it is still deprecated by NIST and major standards bodies — use AES-256 for any new encryption needs.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What key size does 3DES use?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What key size does 3DES use?</summary>
           <div class="faq-item__a">3DES uses a 168-bit key (three 56-bit DES keys), though due to a meet-in-the-middle attack the effective security is approximately 112 bits. This is much weaker than AES-256's 256-bit security.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Should I use 3DES for new projects?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Should I use 3DES for new projects?</summary>
           <div class="faq-item__a">No. 3DES is deprecated and should only be used for legacy compatibility purposes. For all new projects, AES-256 is the industry standard and provides superior security and performance.</div>
-        </div>
+        </details>
 
       </div>
     </div>

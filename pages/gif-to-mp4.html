@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <style>
     #pair-drop { display:block; text-transform:none; letter-spacing:0; }
     #pair-drop:focus-within { outline:2px solid var(--accent); }
@@ -208,19 +208,19 @@
       <div id="pair-status" class="hidden" role="status"></div>
       <div id="pair-results"></div>
     </div>
-    <section class="panel tool-reference">
+    <section class="panel tool-faq">
       <div class="panel__head">
         <h2 class="panel__head-title">GIF to MP4 questions</h2>
       </div>
       <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-item__q">Will the MP4 loop like my GIF?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will the MP4 loop like my GIF?</summary>
           <div class="faq-item__a">The video contains one playback of the animation. Use the loop setting in your video player to repeat it.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">Why did a dimension change by one pixel?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why did a dimension change by one pixel?</summary>
           <div class="faq-item__a">For playback compatibility, odd frame dimensions are padded to the next even number instead of cropping the picture.</div>
-        </div>
+        </details>
       </div>
       <div class="btn-group" style="margin-top:20px;">
         <a class="btn btn--ghost" href="mp4-to-gif">MP4 to GIF</a>

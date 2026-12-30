@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -350,43 +350,43 @@
     </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is my audio uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is my audio uploaded to a server?</summary>
           <div class="faq-item__a">No. All audio cutting is done using the Web Audio API which runs entirely in your browser. Your files never leave your device and are never transmitted to any server.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What formats are supported?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What formats are supported?</summary>
           <div class="faq-item__a">The audio cutter supports MP3, WAV, OGG, FLAC, AAC, M4A, and other common audio formats that your browser can decode.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Will cutting reduce audio quality?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will cutting reduce audio quality?</summary>
           <div class="faq-item__a">The selected range is exported as lossless WAV audio. This avoids extra lossy compression, though the downloaded file may be larger than the original MP3 or AAC file.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Can I cut MP3 files on mobile?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I cut MP3 files on mobile?</summary>
           <div class="faq-item__a">Yes. The tool works in modern mobile browsers, but very large files may be limited by your phone's available memory.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Why is the download a WAV file?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why is the download a WAV file?</summary>
           <div class="faq-item__a">The browser decodes audio into raw PCM samples and exports the selected range as WAV. WAV is lossless and widely compatible, but it can be larger than compressed formats like MP3.</div>
-        </div>
+        </details>
 
       </div>
     </div>
 
     <!-- Related Tools -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-related" style="margin-top:24px;">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#add"></use></svg></div>
         <h2 class="panel__head-title">Related Audio Tools</h2>
@@ -432,7 +432,7 @@
   </div>
 </footer>
 
-<script src="../js/utils.js?v=usage3"></script>
+<script src="../js/utils.js?v=related1"></script>
 <script src="../js/theme.js"></script>
 <script src="../js/modules/audio-cut.js"></script>
 </body>

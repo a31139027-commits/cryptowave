@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
   <script>
     (function(){
       var t = localStorage.getItem('cw-theme');
@@ -340,27 +340,27 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my audio files uploaded to a server?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my audio files uploaded to a server?</summary>
           <div class="faq-item__a">No. All volume adjustment is done using FFmpeg.wasm which runs entirely in your browser. Your files never leave your device and are never transmitted to any server.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">How much can I boost the volume?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">How much can I boost the volume?</summary>
           <div class="faq-item__a">You can boost volume up to 200% of the original level. Use the slider to fine-tune the exact level you want, from silent (0%) all the way to double the original loudness.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Will boosting cause audio distortion?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Will boosting cause audio distortion?</summary>
           <div class="faq-item__a">Distortion (clipping) is possible if you boost already loud audio above 150%. If you hear crackling or distortion in the output, try a lower boost level or normalize the audio first.</div>
-        </div>
+        </details>
 
       </div>
     </div>

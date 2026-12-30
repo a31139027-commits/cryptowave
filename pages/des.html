@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -297,27 +297,27 @@
 
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is DES still secure?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is DES still secure?</summary>
           <div class="faq-item__a">No. DES uses a 56-bit key which is far too short by modern standards and has been broken. It is officially deprecated and should not be used for any security-sensitive purpose. Use AES-256 instead.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Why is DES included if it is broken?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Why is DES included if it is broken?</summary>
           <div class="faq-item__a">DES is provided for legacy compatibility only — for example, decrypting old data or working with legacy systems that still require DES. It should never be used for new encryption tasks.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What modes are supported?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What modes are supported?</summary>
           <div class="faq-item__a">Supported modes include CBC (Cipher Block Chaining), ECB (Electronic Codebook), CFB (Cipher Feedback), and OFB (Output Feedback). CBC is the most commonly used mode for DES legacy systems.</div>
-        </div>
+        </details>
 
       </div>
     </div>

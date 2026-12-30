@@ -463,7 +463,7 @@ select {
 .output-label { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ─── Related Tools ─────────────────────────────────────── */
-.related-tools { padding: 32px 0 8px; }
+.related-tools { padding: 0 0 8px; }
 .related-tools__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
 .related-tools__grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .related-tools__item {
@@ -1246,6 +1246,15 @@ input, textarea, select, .key-box, .drop-zone,
 }
 .back-to-top--visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .back-to-top:hover { background: var(--accent-light); transform: translateY(-2px); }
+@media (max-width: 1379px) {
+  body:has(.tool-layout) .back-to-top {
+    position: static;
+    margin: 0 auto 24px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
 
 /* ─── Homepage Filter Pills ─────────────────────────────── */
 .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
@@ -1350,7 +1359,7 @@ html body::after, .tool-card::before, .drop-zone::after { display: none; }
 body .navbar { background: var(--bg-base); border-bottom: 1px solid var(--border); box-shadow: none; }
 body :is(h1,h2,h3,.navbar__brand,.panel__head-title,.btn,.tool-card__name,label) { letter-spacing: 0; }
 .navbar .navbar__brand span { color: var(--text-primary); }
-.tool-page { padding-top: 28px; }
+.tool-page { padding: 28px 0; }
 .tool-header { margin-bottom: 24px; }
 .tool-header__title, .hero__title { font-size: 2.5rem; line-height: 1.18; }
 .tool-header__title span, .hero__title span {
@@ -1463,6 +1472,39 @@ body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .mode-notes strong { color: var(--accent); display: block; font-family: var(--font-mono); }
 .tool-layout .faq-item__q { color: var(--text-primary); }
 .tool-layout .faq-item { background: color-mix(in srgb,var(--accent) 4%,var(--bg-card)); }
+.tool-faq .faq-list { display: grid; gap: 12px; align-items: start; }
+.tool-faq details.faq-item { min-width: 0; padding: 0; overflow-wrap: anywhere; }
+.tool-faq summary.faq-item__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 16px;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.tool-faq summary::-webkit-details-marker { display: none; }
+.tool-faq summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.tool-faq details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.tool-faq details[open], .tool-faq details:hover { border-color: var(--accent-border); }
+.tool-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius); }
+.tool-faq .faq-item__a { padding: 0 16px 16px; }
+.tool-faq summary { scroll-margin-top: 76px; }
+.tool-faq .faq-item__a a { text-decoration: underline; }
+.related-tools .container { max-width: 860px; }
+@media (min-width: 800px) {
+  .tool-faq .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .tool-controls > .alert:first-child { border-left-width: 4px; }
 .tool-controls > .studio-workspace, .tool-controls > .color-desk {
   background: var(--bg-card);
@@ -1481,14 +1523,13 @@ body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     grid-template-columns: minmax(0, 1.85fr) minmax(350px, 1fr);
     gap: 24px;
   }
-  /* Wide workspaces occupy a full row, so their remaining pairs start one cell later. */
-  .tool-layout > .tool-header, .tool-layout--wide > .tool-controls,
-  .tool-layout:not(.tool-layout--wide) > .panel:last-child:nth-child(even),
-  .tool-layout--wide > .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .tool-layout:not(.tool-layout--wide) > .panel:last-child:nth-child(even) .faq-list,
-  .tool-layout--wide > .panel:last-child:nth-child(odd) .faq-list {
+  /* Only a workspace and its immediate reference panel share a row. */
+  .tool-layout > * { grid-column: 1 / -1; }
+  .tool-layout:not(.tool-layout--wide) > .tool-controls:has(+ .tool-reference),
+  .tool-layout:not(.tool-layout--wide) > .tool-controls + .tool-reference { grid-column: auto; }
+  .tool-layout > .panel:not(.tool-reference,.tool-faq) .faq-list {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   }
   .tool-layout > .tool-reference { padding: 20px; }
 }

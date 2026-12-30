@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=nav3" />
+  <link rel="stylesheet" href="../css/styles.css?v=faq1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -397,40 +397,40 @@
     </div>
 
     <!-- FAQ -->
-    <div class="panel" style="margin-top:24px;">
+    <div class="panel tool-faq">
       <div class="panel__head">
         <div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="../css/fluent.svg#faq"></use></svg></div>
         <h2 class="panel__head-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
 
-        <div class="faq-item">
-          <div class="faq-item__q">Is AES encryption secure?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Is AES encryption secure?</summary>
           <div class="faq-item__a">Yes. AES-256 is military-grade encryption used by governments and security agencies worldwide. It has no known practical attacks and is considered secure for the foreseeable future.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What mode should I use?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What mode should I use?</summary>
           <div class="faq-item__a">GCM (Galois/Counter Mode) is recommended for most use cases because it provides authenticated encryption — it both encrypts your data and verifies its integrity, protecting against tampering.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">Are my keys stored anywhere?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">Are my keys stored anywhere?</summary>
           <div class="faq-item__a">No. Everything runs entirely in your browser. Your encryption keys, plaintext, and ciphertext are never stored, logged, or transmitted anywhere. Closing the page clears everything.</div>
-        </div>
+        </details>
 
-        <div class="faq-item">
-          <div class="faq-item__q">What is the difference between AES-128, AES-192, and AES-256?</div>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is the difference between AES-128, AES-192, and AES-256?</summary>
           <div class="faq-item__a">The numbers refer to key length in bits. AES-256 uses a 256-bit key and is the most secure option. AES-128 is slightly faster and still considered secure for most applications. AES-192 is rarely used. For maximum security, choose AES-256.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">Can I use AES to encrypt files?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Can I use AES to encrypt files?</summary>
           <div class="faq-item__a">This tool encrypts text strings. For file encryption, the same AES algorithm applies — the file's binary data is treated as the plaintext. Many file encryption tools (VeraCrypt, 7-Zip) use AES-256 under the hood.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-item__q">What output format should I choose — Base64 or HEX?</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">What output format should I choose — Base64 or HEX?</summary>
           <div class="faq-item__a">Base64 is more compact and safe to embed in URLs, JSON, or HTML. HEX is more readable and commonly used in programming and debugging. Both encode the same binary data — choose based on how you plan to use the output.</div>
-        </div>
+        </details>
 
       </div>
     </div>
