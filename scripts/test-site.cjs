@@ -64,6 +64,7 @@ async function run(browser) {
         }
       }
       const state = await page.evaluate(() => ({
+        footer: [...document.querySelectorAll('footer a')].map(a => a.getAttribute('href')),
         canonical: document.querySelector('link[rel="canonical"]')?.href,
         metadata: Boolean(document.title && document.querySelector('meta[name="description"]')?.content),
         theme: document.documentElement.dataset.theme,
@@ -76,6 +77,9 @@ async function run(browser) {
         styles: [...document.styleSheets].some(sheet => sheet.href?.includes('/css/styles.css')),
       }));
       const key = width + ' ' + route;
+      const footer = ['/about', '/contact', '/privacy', '/terms'];
+      if (route !== '/') footer.unshift('/');
+      assert.deepEqual(state.footer, footer, key + ': footer links');
       if (route !== '/404' && (!state.metadata || state.canonical !== origin + route)) {
         errors.add(key + ': invalid page metadata');
       }

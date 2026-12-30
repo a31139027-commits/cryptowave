@@ -34,9 +34,10 @@ const menu = home
   .replace('src="favicon.png"', 'src="../favicon.png"')
   .replace(' class="active"', '').replaceAll('href="pages/', 'href="')
   .replaceAll('href="/"', 'href="../"');
-const toolFooter = template('footer');
-const rootFooter = toolFooter.replaceAll('href="../', 'href="/')
-  .replace(/href="(?!\/)/g, 'href="pages/');
+const footerLinks = template('footer-links');
+const siteFooter = template('footer').replace('{{links}}', footerLinks);
+const errorFooter = template('footer-error').replace('{{links}}', footerLinks);
+const homeFooter = template('footer-home').replace('{{links}}', footerLinks.replace(/\n +<a href="\/">Home<\/a>/, ''));
 
 function toolMenu(slug) {
   let selected = false;
@@ -122,7 +123,7 @@ for (const file of [...files, '404.html']) {
   if (index) navbar = home;
   if (error) navbar = template('navbar-error');
   if (file === 'privacy.html') navbar = compact.replace('href="privacy"', 'href="privacy" class="active"');
-  const bottom = index ? template('footer-home') : error ? template('footer-error') : tool ? toolFooter : rootFooter;
+  const bottom = index ? homeFooter : error ? errorFooter : siteFooter;
   const prefix = tool ? '../' : error ? '/' : '';
   const sharedHead = commonHead.split('\n')
     .filter(line => !error || !line.includes('analytics-loader.js'))

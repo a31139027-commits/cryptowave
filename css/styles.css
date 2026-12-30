@@ -635,6 +635,11 @@ select {
 .footer__links a { font-size: 0.8125rem; color: var(--text-muted); text-decoration: none; padding: 5px 10px; border-radius: var(--radius-sm); transition: color var(--transition), background var(--transition); }
 .footer__links a:hover { color: var(--text-secondary); background: var(--bg-card); }
 .footer__copy { font-size: 0.75rem; color: var(--text-muted); }
+@media (max-width: 540px) {
+  .footer__links { max-width: 16rem; }
+  .footer__links a { white-space: nowrap; }
+  .footer__copy { text-wrap: balance; }
+}
 
 /* ─── Toast ──────────────────────────────────────────────── */
 .toast {
