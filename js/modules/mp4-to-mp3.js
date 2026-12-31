@@ -120,6 +120,7 @@
 
     convertBtn.addEventListener('click', async () => {
       if (!selectedFile) return;
+      const finish = window.startConversionMetrics?.('mp4_to_mp3', selectedFile.size);
       Utils.setLoading(convertBtn, true);
       progressWrap.classList.remove('hidden');
       resultEl.innerHTML = '';
@@ -142,8 +143,10 @@
             <a href="${url}" download class="btn btn--success btn--sm">${Utils.t('⬇ Download MP3')}</a>
           </div>`;
         resultEl.querySelector('a').download = outName;
+        finish?.(resultEl);
         Utils.showToast(Utils.t('✅ Conversion complete!'));
       } catch (err) {
+        finish?.();
         resultEl.innerHTML = `<div class="alert alert--warning"><span class="alert__icon">✗</span> ${Utils.sanitize(Utils.errorMessage(err, 'Could not extract audio. Check that the video has an audio track.'))}</div>`;
       } finally {
         Utils.setLoading(convertBtn, false);

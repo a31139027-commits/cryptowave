@@ -604,6 +604,7 @@ const ImageModule = (() => {
       Utils.setLoading(btn, true);
       btn.dataset.busy = 'true';
       clearDownloads(results);
+      const finish = window.startConversionMetrics?.('image_to_pdf', selectedFiles.reduce((n, file) => n + file.size, 0));
       try {
         const blob = await imagesToPDF(selectedFiles, {
           pageSize:    pageSize?.value || 'a4',
@@ -623,7 +624,9 @@ const ImageModule = (() => {
           <a href="${url}" download="${name}" class="btn btn--success btn--sm">${Utils.t('⬇ Download PDF')}</a>
         `;
         results.appendChild(item);
+        finish?.(item);
       } catch (err) {
+        finish?.();
         Utils.showToast(`✗ ${Utils.errorMessage(err, 'Could not create the PDF.')}`);
       }
       delete btn.dataset.busy;

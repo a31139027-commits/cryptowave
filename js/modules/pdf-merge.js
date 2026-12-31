@@ -86,6 +86,7 @@
     const mergeBtn = document.getElementById('pdf-merge-btn');
     const error = document.getElementById('pdf-merge-error');
     const controls = mergeBtn.closest('.tool-controls');
+    const finish = window.startConversionMetrics?.('pdf_merge', files.reduce((n, item) => n + item.file.size, 0));
     error.classList.add('hidden');
     controls.inert = true;
     mergeBtn.disabled = true;
@@ -106,6 +107,7 @@
           if (!/input document .* is encrypted/i.test(err.message)) throw err;
           error.textContent = Utils.t('{file} is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.', { file: item.file.name });
           error.classList.remove('hidden');
+          finish?.();
           return;
         }
         const pages = await merged.copyPages(doc, doc.getPageIndices());
@@ -119,12 +121,15 @@
       a.href     = url;
       a.download = 'merged.pdf';
       document.body.appendChild(a);
+      a.dataset.autoDownload = 'true';
+      finish?.(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
       Utils.showToast(Utils.t('✅ PDF merged and downloaded!'));
     } catch (err) {
+      finish?.();
       Utils.showToast('❌ ' + Utils.errorMessage(err, 'Could not merge the PDFs. Check your connection and the files.'));
       console.error(err);
     } finally {

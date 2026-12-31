@@ -94,6 +94,22 @@ as `{count}` intact. Run sync before sitemap and browser checks.
 Preview at `http://127.0.0.1:4174/es/` with `node scripts/preview.cjs`.
 The preview sets isolation headers for FFmpeg and disables production analytics.
 
+### Analytics events
+
+GA4 events include `site_language` and, on tool pages, `tool_page`.
+`tool_open` records page entry; `tool_used` is a button click, not a successful operation.
+The D1 counter remains separate. Shared output boxes and instrumented conversions
+report `tool_success` or `tool_error`; other actions may have clicks only.
+Conversions add `conversion_started`, `conversion_result` (outcome, duration_ms,
+size_band and operation) and `conversion_download` (first download trigger per
+output, not confirmation of a saved file). PDF compression without savings is
+`no_reduction`, neither success nor failure. Batch results are per output.
+
+Directory searches send `site_search` with category and result_count only;
+`search_no_result` is a subset. Navigation emits `language_switch` and
+`related_tool_click`. A video marked `data-promo` emits `promo_video_play`
+on first playback. Never add raw search terms, file names, inputs or error text.
+
 ### Browser regression checks
 
 Install test dependencies locally once (not needed for deployment):

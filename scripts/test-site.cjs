@@ -127,7 +127,75 @@ async function run(browser) {
   assert.deepEqual([...errors], []);
   console.log('Mobile navigation and word counter passed');
   await testSpanish(page);
+  await testAnalytics(page);
   assert.deepEqual([...errors], []);
+}
+
+async function testAnalytics(page) {
+  const events = () => page.evaluate(() => window.dataLayer
+    .filter(row => row[0] === 'event').map(row => [row[1], row[2]]));
+  await page.goto(origin + '/es/');
+  await page.fill('#cw-tool-search', 'secret-query-883');
+  await page.press('#cw-tool-search', 'Enter');
+  await page.fill('#cw-tool-search', 'PDF');
+  await page.waitForFunction(() => dataLayer.filter(row => row[1] === 'site_search').length === 2);
+  const searches = await events();
+  assert.deepEqual(searches.map(([key]) => key), ['site_search', 'search_no_result', 'site_search']);
+  assert.ok(searches[2][1].result_count > 0);
+  assert.ok(!JSON.stringify(searches).includes('secret-query'));
+
+  await page.goto(origin + '/pt-br/pages/pdf-compress');
+  await page.evaluate(() => {
+    let attempts = 0;
+    Utils.loadPdfLibScript = async () => ({
+      PDFDocument: { load: async () => ({
+        context: { enumerateIndirectObjects: () => [] }, getPageCount: () => 1,
+        save: () => {
+          if (++attempts === 1) throw Error('secret-error');
+          return new Uint8Array(attempts === 2 ? 100 : 1);
+        },
+      }) },
+    });
+  });
+  await page.setInputFiles('#compress-file', { name:'secret-file.pdf', mimeType:'application/pdf', buffer:Buffer.alloc(50) });
+  for (let i = 1; i <= 4; i++) {
+    await page.click('#pdf-compress-btn');
+    await page.waitForFunction(n => dataLayer.filter(row => row[1] === 'conversion_result').length === n, i);
+  }
+  await page.evaluate(() => {
+    const a = document.querySelector('#compress-result');
+    a.onclick = e => e.preventDefault();
+    a.click();
+    a.click();
+  });
+  const results = await events();
+  const byName = name => results.filter(([key]) => key === name).map(([,fields]) => fields);
+  assert.equal(byName('tool_open').length, 1);
+  assert.equal(byName('tool_used').length, 4);
+  assert.deepEqual(byName('conversion_result').map(r => r.outcome), ['failed','no_reduction','success','success']);
+  assert.equal(byName('tool_success').length, 2);
+  assert.equal(byName('tool_error').length, 1);
+  assert.equal(byName('conversion_download').length, 1);
+  assert.ok(results.every(([,fields]) => fields.site_language === 'pt-BR' && fields.tool_page === 'pdf-compress'));
+  assert.ok(!JSON.stringify(results).includes('secret-'));
+  await page.goto(origin + '/pages/pdf-merge');
+  await page.evaluate(() => {
+    window.PDFLib = { PDFDocument: {
+      create: () => ({ copyPages: () => [], save: () => new Uint8Array(1) }),
+      load: () => ({ getPageIndices: () => [] }),
+    } };
+    document.addEventListener('click', e => {
+      if (e.target.matches('a[download]')) e.preventDefault();
+    });
+  });
+  const pdf = { name:'secret-file.pdf', mimeType:'application/pdf', buffer:Buffer.alloc(40) };
+  await page.setInputFiles('#pdf-file-input', [pdf, { ...pdf, name:'second.pdf' }]);
+  await page.click('#pdf-merge-btn');
+  await page.waitForFunction(() => dataLayer.some(row => row[1] === 'conversion_download'));
+  const merged = await events();
+  assert.equal(merged.find(([key]) => key === 'conversion_download')[1].download_type, 'automatic');
+  assert.ok(!JSON.stringify(merged).includes('secret-'));
+  console.log('Analytics search, conversion outcomes, download deduplication and payload checks passed');
 }
 
 async function testSpanish(page) {

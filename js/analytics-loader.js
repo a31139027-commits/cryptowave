@@ -11,6 +11,19 @@
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
   };
+  // Queue configuration before DOMContentLoaded events, but defer the network request.
+  window.gtag('js', new Date());
+  window.gtag('config', googleAdsId);
+  window.gtag('config', googleAnalyticsId);
+  window.cwTrack = function (event, fields) {
+    try {
+      window.gtag('event', event, {
+        ...fields, send_to: googleAnalyticsId, site_language: document.documentElement.lang
+      });
+    } catch (_) {
+      // Telemetry must not interrupt the tool or its independent usage counter.
+    }
+  };
 
   function appendScript(src) {
     if (document.querySelector('script[src="' + src + '"]')) {
@@ -31,9 +44,6 @@
 
     loaded = true;
     appendScript(googleTagSrc);
-    window.gtag('js', new Date());
-    window.gtag('config', googleAdsId);
-    window.gtag('config', googleAnalyticsId);
     removeListeners();
   }
 

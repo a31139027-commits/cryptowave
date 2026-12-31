@@ -28,6 +28,7 @@ const Utils = (() => {
     if (!select) return;
     const current = document.documentElement.lang;
     const remember = lang => {
+      if (lang !== current) trackEvent('language_switch', { target_language: lang });
       try { localStorage.setItem('cw-language', lang); } catch {}
     };
     select.addEventListener('change', () => {
@@ -196,11 +197,14 @@ const Utils = (() => {
   }
 
   /** Set output box content with state */
-  function setOutput(boxEl, content, state = 'default') {
+  function setOutput(boxEl, content, state = 'default', outcome = state) {
     boxEl.classList.remove('output-box--success', 'output-box--error');
     if (state === 'success') boxEl.classList.add('output-box--success');
     if (state === 'error')   boxEl.classList.add('output-box--error');
     boxEl.textContent = content;
+    if (outcome === 'success' || outcome === 'error') {
+      trackEvent('tool_' + outcome, { operation: boxEl.id });
+    }
   }
 
   /** Download text as file */
@@ -416,11 +420,9 @@ const Utils = (() => {
   // Cloudflare Worker URL — update after deployment
   const COUNTS_API = 'https://cryptowaveapp.com/api';
 
-  /** Send a GA4 event if gtag is available */
+  const toolPage = location.pathname.match(/\/pages\/([a-z0-9-]+)(?:\.html)?$/)?.[1];
   function trackEvent(eventName, params = {}) {
-    if (typeof gtag === 'function') {
-      gtag('event', eventName, params);
-    }
+    window.cwTrack?.(eventName, toolPage ? { ...params, tool_page: toolPage } : params);
   }
 
   function usageLabel(count) {
@@ -508,8 +510,16 @@ const Utils = (() => {
   function initAnalytics() {
     if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
     const updateLabel = initUsageLabels();
-    const page = window.location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+    if (toolPage) trackEvent('tool_open');
+    document.querySelector('video[data-promo]')?.addEventListener('playing', () => {
+      trackEvent('promo_video_play');
+    }, { once: true });
     document.addEventListener('click', function (e) {
+      const link = e.target.closest('.related-tools a, .tool-related a, .tool-faq .btn-group a');
+      const target = link?.pathname.match(/\/pages\/([a-z0-9-]+)(?:\.html)?$/)?.[1];
+      if (target && link.origin === location.origin) {
+        trackEvent('related_tool_click', { target_tool: target });
+      }
       const btn = e.target.closest('button[id]');
       if (!btn) return;
       const cls = btn.classList;
@@ -517,11 +527,7 @@ const Utils = (() => {
       if (cls.contains('btn--sm') || cls.contains('btn--icon')) return; // 排除 Copy/Download 等小按鈕
 
       // GA4 event
-      trackEvent('tool_used', {
-        tool_page: page,
-        button_id: btn.id,
-        button_label: btn.textContent.trim().slice(0, 50),
-      });
+      trackEvent('tool_used', { button_id: btn.id });
 
       // Global counter
       const id = btn.dataset.countId || btn.id;
@@ -647,7 +653,7 @@ const Utils = (() => {
 
   return {
     t, localizedError, errorMessage, copyToClipboard, showToast, formatBytes, sanitize,
-    requireField, setOutput, downloadText, downloadBlob,
+    requireField, setOutput, downloadText, downloadBlob, trackEvent,
     loadFFmpegScript, loadPdfLibScript,
     debounce, bindCharCounter, setLoading, initTabs, initNavbar,
     randomHex, bufToHex, hexToBuf, bufToBase64, base64ToBuf,

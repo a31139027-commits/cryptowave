@@ -197,7 +197,8 @@ const HashModule = (() => {
         Utils.setLoading(bcryptVerBtn, true);
         try {
           const match = await bcryptVerify(bcryptIn.value, bcryptHash_.value.trim());
-          Utils.setOutput(bcryptOut, match ? '✓ Hash matches — verified!' : '✗ Hash does not match', match ? 'success' : 'error');
+          // A mismatch is a completed check. Never report the match result.
+          Utils.setOutput(bcryptOut, match ? '✓ Hash matches — verified!' : '✗ Hash does not match', match ? 'success' : 'error', 'success');
         } catch (err) {
           Utils.setOutput(bcryptOut, `Error: ${err.message}`, 'error');
         }

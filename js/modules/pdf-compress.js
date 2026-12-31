@@ -136,9 +136,13 @@
     progress.removeAttribute('value');
     progress.hidden = false;
     status.textContent = Utils.t('Opening PDF...');
+    const finish = window.startConversionMetrics?.('pdf_compress', file.size);
     try {
       await compress();
+      if (result.hidden) finish?.(null, 'no_reduction');
+      else finish?.(result);
     } catch (error) {
+      finish?.();
       status.textContent = /encrypted/i.test(error.message)
         ? Utils.t('Password-protected PDFs are not supported.')
         : error.localized || /^(Signed PDFs|Page count|No pages)/.test(error.message) ? error.message
