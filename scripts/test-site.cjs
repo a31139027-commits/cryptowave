@@ -138,7 +138,7 @@ async function testSpanish(page) {
     return r.fulfill({ body:'OK' });
   });
   await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'languages', { value: ['es-MX', 'en'] });
+    Object.defineProperty(navigator, 'languages', { value: [sessionStorage.getItem('test-language') || 'es-MX', 'en'] });
     // Exercise the UI, not the external codec or the production counter.
     window.FFmpeg = {
       fetchFile: async () => new Uint8Array([1]),
@@ -218,24 +218,43 @@ async function testSpanish(page) {
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cw-recent2'))
     .filter(entry => entry.href === 'pages/video').length), 1);
   console.log('Spanish navigation, recent tools, search, batch UI and counter passed');
-  await testSpanishFiles(page, clicks);
+  await testLocalizedFiles(page, clicks, 'es');
+  await page.evaluate(() => {
+    localStorage.removeItem('cw-language');
+    sessionStorage.setItem('test-language', 'pt');
+  });
+  await page.goto(origin + '/pages/video');
+  await page.tap('h1');
+  await page.tap('.cw-language-notice a[lang="pt-BR"]');
+  await page.waitForURL(origin + '/pt-br/pages/video');
+  await page.setInputFiles('#video-file-input', { name:'clip.mp4', mimeType:'video/mp4', buffer:Buffer.from([1]) });
+  await page.tap('#video-convert-btn');
+  assert.match(await page.textContent('#video-result-list a[download]'), /Baixar/);
+  await page.getByText('151 usos', {exact:true}).waitFor();
+  assert.equal(clicks.at(-1), 'video-convert-btn');
+  await page.goto(origin + '/pt-br/');
+  assert.equal(await page.locator('#cw-recent-grid a[href="/pt-br/pages/video"]').count(), 1);
+  await page.fill('#cw-tool-search', 'xxxunknown');
+  assert.match(await page.textContent('#cw-search-empty'), /Nenhum resultado/);
+  await testLocalizedFiles(page, clicks, 'pt-br');
 }
 
-async function testSpanishFiles(page, clicks) {
-  const open = slug => page.goto(origin + '/es/pages/' + slug);
+async function testLocalizedFiles(page, clicks, prefix) {
+  const pt = prefix === 'pt-br';
+  const open = slug => page.goto(origin + '/' + prefix + '/pages/' + slug);
   const pdf = { name:'sample.pdf', mimeType:'application/pdf', buffer:Buffer.from('sample') };
   await open('pdf-compress');
   assert.equal((await page.textContent('h1')).trim(), 'Comprimir PDF');
   await page.setInputFiles('#compress-file', { ...pdf, buffer:Buffer.alloc(0) });
-  assert.match(await page.textContent('#compress-status'), /Elige un solo PDF/);
+  assert.match(await page.textContent('#compress-status'), pt ? /Escolha um único PDF/ : /Elige un solo PDF/);
   await page.selectOption('#compress-mode', 'original');
-  assert.match(await page.textContent('#compress-status'), /conservará/);
+  assert.match(await page.textContent('#compress-status'), pt ? /recodificadas/ : /conservará/);
   await open('pdf-merge');
   await page.setInputFiles('#pdf-file-input', [pdf, { ...pdf, name:'second.pdf' }]);
-  assert.equal(await page.textContent('#pdf-file-count'), 'Archivos añadidos: 2');
-  await page.locator('.pdf-move-btn[title="Subir"]').last().click();
+  assert.equal(await page.textContent('#pdf-file-count'), pt ? 'Arquivos adicionados: 2' : 'Archivos añadidos: 2');
+  await page.locator(pt ? '.pdf-move-btn[title="Mover para cima"]' : '.pdf-move-btn[title="Subir"]').last().click();
   assert.equal(await page.locator('.pdf-row__name').first().textContent(), 'second.pdf');
-  await page.locator('.pdf-remove-btn[title="Quitar"]').first().click();
+  await page.locator(pt ? '.pdf-remove-btn[title="Remover"]' : '.pdf-remove-btn[title="Quitar"]').first().click();
   assert.ok(await page.isDisabled('#pdf-merge-btn'));
   await open('image#convert');
   assert.ok(await page.isVisible('#tab-convert'));
@@ -243,18 +262,18 @@ async function testSpanishFiles(page, clicks) {
   await page.setInputFiles('#img-file-input', 'favicon.png');
   await page.click('#img-compress-btn');
   const download = page.locator('#img-results a[download]');
-  assert.match(await download.textContent(), /Descargar/);
+  assert.match(await download.textContent(), pt ? /Baixar/ : /Descargar/);
   assert.equal(await download.evaluate(async a => {
     const image = await createImageBitmap(await (await fetch(a.href)).blob());
     return image.width;
   }), 192);
   await open('mp4-to-mp3');
-  assert.match(await page.textContent('#m2m-status'), /Todo listo/);
+  assert.match(await page.textContent('#m2m-status'), pt ? /Tudo pronto/ : /Todo listo/);
   await page.setInputFiles('#m2m-file-input', {name:'audio.mp4', mimeType:'video/mp4', buffer:Buffer.from([1])});
   await page.click('#m2m-convert-btn');
-  assert.match(await page.textContent('#m2m-result a[download]'), /Descargar MP3/);
+  assert.match(await page.textContent('#m2m-result a[download]'), pt ? /Baixar MP3/ : /Descargar MP3/);
   assert.deepEqual(clicks.slice(-2), ['img-compress-btn','m2m-convert-btn']);
-  console.log('Spanish PDF controls, image download and MP3 UI passed');
+  console.log(prefix + ' PDF controls, image download and MP3 UI passed');
 }
 
 (async () => {

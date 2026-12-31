@@ -22,5 +22,17 @@
       "/pages/image",
       "/pages/mp4-to-mp3"
     ]
+  },
+  "pt-BR": {
+    "label": "Português",
+    "prefix": "/pt-br",
+    "routes": [
+      "/",
+      "/pages/video",
+      "/pages/pdf-compress",
+      "/pages/pdf-merge",
+      "/pages/image",
+      "/pages/mp4-to-mp3"
+    ]
   }
 }

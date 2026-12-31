@@ -37,8 +37,9 @@
   <!-- locales -->
   <link rel="alternate" hreflang="en" href="https://cryptowaveapp.com/pages/mp4-to-mp3">
   <link rel="alternate" hreflang="es" href="https://cryptowaveapp.com/es/pages/mp4-to-mp3">
+  <link rel="alternate" hreflang="pt-BR" href="https://cryptowaveapp.com/pt-br/pages/mp4-to-mp3">
   <link rel="alternate" hreflang="x-default" href="https://cryptowaveapp.com/pages/mp4-to-mp3">
-  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/pages/mp4-to-mp3"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/pages/mp4-to-mp3"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","Ready — FFmpeg.wasm will load on first conversion.":"Todo listo. FFmpeg.wasm se cargará en la primera conversión.","This browser cannot run the converter. Try a recent desktop browser.":"Este navegador no puede ejecutar el conversor. Prueba con un navegador de escritorio actualizado.","⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)":"⚠ Elige un archivo de vídeo (MP4, MKV, MOV, AVI, WebM…)","⬇ Download MP3":"⬇ Descargar MP3","✅ Conversion complete!":"✅ Conversión completada.","Could not load FFmpeg.wasm. Check your connection and try again.":"No se pudo cargar FFmpeg.wasm. Comprueba tu conexión e inténtalo de nuevo.","Could not extract audio. Check that the video has an audio track.":"No se pudo extraer el audio. Comprueba que el vídeo tenga una pista de audio.","Remove":"Quitar","Audio Cutter":"Cortar audio","Volume Adjust":"Ajustar volumen","Video Converter":"Convertir vídeo"}}</script>
+  <script type="application/json" id="cw-i18n">{"variants":[{"lang":"en","prompt":"View this page in English?","url":"/pages/mp4-to-mp3"},{"lang":"es","prompt":"¿Ver esta página en español?","url":"/es/pages/mp4-to-mp3"},{"lang":"pt-BR","prompt":"Ver esta página em português?","url":"/pt-br/pages/mp4-to-mp3"}],"close":"Cerrar","messages":{"Language":"Idioma","Back to top":"Volver arriba","Processing…":"Procesando…","Copied!":"¡Copiado!","Related Tools":"Herramientas relacionadas","uses":"usos","Dark":"Oscuro","Ocean":"Océano","Ocean Light":"Océano claro","Forest":"Bosque","Forest Light":"Bosque claro","Light":"Claro","Ready — FFmpeg.wasm will load on first conversion.":"Todo listo. FFmpeg.wasm se cargará en la primera conversión.","This browser cannot run the converter. Try a recent desktop browser.":"Este navegador no puede ejecutar el conversor. Prueba con un navegador de escritorio actualizado.","⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)":"⚠ Elige un archivo de vídeo (MP4, MKV, MOV, AVI, WebM…)","⬇ Download MP3":"⬇ Descargar MP3","✅ Conversion complete!":"✅ Conversión completada.","Could not load FFmpeg.wasm. Check your connection and try again.":"No se pudo cargar FFmpeg.wasm. Comprueba tu conexión e inténtalo de nuevo.","Could not extract audio. Check that the video has an audio track.":"No se pudo extraer el audio. Comprueba que el vídeo tenga una pista de audio.","Remove":"Quitar","Audio Cutter":"Cortar audio","Volume Adjust":"Ajustar volumen","Video Converter":"Convertir vídeo"}}</script>
   <!-- end locales -->
 </head>
 <body>
@@ -161,7 +162,7 @@
         </div></div>
       </li>
     </ul>
-    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/pages/mp4-to-mp3">English</option><option lang="es" value="/es/pages/mp4-to-mp3" selected>Español</option></select>
+    <select class="cw-language" aria-label="Idioma"><option lang="en" value="/pages/mp4-to-mp3">English</option><option lang="es" value="/es/pages/mp4-to-mp3" selected>Español</option><option lang="pt-BR" value="/pt-br/pages/mp4-to-mp3">Português</option></select>
     <button class="theme-toggle" onclick="cwToggle()" aria-label="Cambiar tema">
       <span class="theme-toggle__icon">☀️</span>
       <span class="theme-toggle__label">Claro</span>
@@ -241,7 +242,7 @@
     <div class="panel tool-reference">
       <div class="panel__head"><div class="panel__head-icon"><svg class="cw-icon" aria-hidden="true"><use href="/css/fluent.svg#about"></use></svg></div><h2 class="panel__head-title">Cómo funciona</h2></div>
       <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;">
-        Esta herramienta utiliza <strong>FFmpeg.wasm</strong> , una versión de FFmpeg para WebAssembly que funciona en el navegador. Descarta el vídeo y convierte la pista de audio a MP3 con el codificador <code>libmp3lame</code> . Tus archivos <strong>nunca se suben</strong> a un servidor.
+        Esta herramienta utiliza <strong>FFmpeg.wasm</strong>, una versión de FFmpeg para WebAssembly que funciona en el navegador. Descarta el vídeo y convierte la pista de audio a MP3 con el codificador <code>libmp3lame</code>. Tus archivos <strong>nunca se suben</strong> a un servidor.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <div class="security-note">🎵 Codificador libmp3lame</div>
@@ -309,7 +310,7 @@
     <div class="footer__copy">© 2026 CryptoWave · Procesamiento local · Uso de analítica</div>
   </div>
 </footer>
-<script src="/js/utils.js?v=9777be3c3ce7"></script>
+<script src="/js/utils.js?v=bc2040f84ea4"></script>
 <script src="/js/theme.js?v=85a68da64aaa"></script>
 <script src="/js/modules/mp4-to-mp3.js?v=8bf2881f9900"></script>
 

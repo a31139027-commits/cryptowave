@@ -9,6 +9,7 @@ const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 const has = (node, cls) => attr(node, 'class')?.split(/\s+/).includes(cls);
 const text = node => node.value ?? node.childNodes.map(text).join('').trim();
 const common = lang => require('../../locales/' + lang + '/common.json');
+const placeholders = value => (value.match(/\{\w+\}/g) || []).sort().join(',');
 
 function translate(html, lang, route, url, page) {
   const doc = parse(html);
@@ -17,7 +18,7 @@ function translate(html, lang, route, url, page) {
     const key = source.trim();
     if (!/[a-z]/i.test(key)) return source;
     if (!Object.hasOwn(dictionary, key)) throw Error(lang + ' missing: ' + key);
-    return source.replace(key, () => dictionary[key]);
+    return source.replace(key, () => dictionary[key]).replace(/^\s+([,.])/, '$1');
   };
   const link = path => languages[lang].routes.includes(path) ? languages[lang].prefix + path : path;
   const nodes = [];
@@ -128,6 +129,7 @@ function generate(pending, redirects) {
     const english = require('../../locales/en/' + source.replace('.html', '.json'));
     for (const key of Object.keys({...common('en').messages, ...english.messages})) {
       if (!messages[key]) throw Error(lang + ' missing runtime message: ' + key);
+      if (placeholders(key) !== placeholders(messages[key])) throw Error(lang + ' placeholder mismatch: ' + key);
     }
     const config = {
       variants: variants.map(v => ({lang:v.lang, prompt:common(v.lang).prompt, url:v.url})),

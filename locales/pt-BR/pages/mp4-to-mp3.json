@@ -1,0 +1,88 @@
+{
+  "text": {
+    "MP4 to MP3 Online — Extract Audio, No Upload | CryptoWave": "Converter MP4 para MP3 sem enviar o vídeo — CryptoWave",
+    "← Back to all tools": "← Todas as ferramentas",
+    "Checking browser capabilities…": "Verificando o navegador…",
+    "Drop your video file here": "Arraste seu vídeo para cá",
+    "or tap / click to browse — MP4, MKV, MOV, AVI, WebM supported": "ou toque para escolher um arquivo MP4, MKV, MOV, AVI ou WebM",
+    "MP4": "MP4",
+    "MKV": "MKV",
+    "MOV": "MOV",
+    "AVI": "AVI",
+    "WebM": "WebM",
+    "FLV": "FLV",
+    "WMV": "WMV",
+    "3GP": "3GP",
+    "Output Settings": "Configurações de saída",
+    "MP3 Bitrate": "Taxa de bits do MP3",
+    "128 kbps — Good quality, small file": "128 kbps — Boa qualidade, arquivo pequeno",
+    "192 kbps — Standard quality (recommended)": "192 kbps — Qualidade padrão (recomendada)",
+    "256 kbps — High quality": "256 kbps — Alta qualidade",
+    "320 kbps — Best quality, large file": "320 kbps — Qualidade máxima, arquivo grande",
+    "🎵 Convert to MP3": "🎵 Converter para MP3",
+    "Progress": "Progresso",
+    "How It Works": "Como funciona",
+    "This tool uses": "Esta ferramenta usa",
+    "— a WebAssembly port of FFmpeg that runs entirely in your browser. It strips the video stream and re-encodes the audio track as MP3 using the": ", uma versão do FFmpeg em WebAssembly que roda no navegador. Ela remove o vídeo e converte a faixa de áudio para MP3 com o codificador",
+    "libmp3lame": "libmp3lame",
+    "encoder. Your files are": ". Seus arquivos",
+    "never uploaded": "nunca são enviados",
+    "to any server.": "a um servidor.",
+    "🎵 libmp3lame encoder": "🎵 Codificador libmp3lame",
+    "🔒 Files never leave device": "🔒 Os arquivos ficam no dispositivo",
+    "⚡ WebAssembly powered": "⚡ Com WebAssembly",
+    "Frequently Asked Questions": "Perguntas frequentes",
+    "Is my MP4 uploaded to a server?": "Meu MP4 é enviado a um servidor?",
+    "No. Everything runs inside your browser using FFmpeg.wasm. Your files never leave your device — no upload, complete privacy.": "Não. O FFmpeg.wasm processa o vídeo no navegador, sem enviar o arquivo para fora do dispositivo.",
+    "What video formats are supported?": "Quais formatos de vídeo são aceitos?",
+    "MP4, MKV, MOV, AVI, WebM, FLV, 3GP, WMV, M4V, and TS files can all be converted to MP3.": "Você pode extrair áudio MP3 de vídeos MP4, MKV, MOV, AVI, WebM, FLV, 3GP, WMV, M4V e TS.",
+    "What bitrate should I choose?": "Qual taxa de bits devo escolher?",
+    "192 kbps is the recommended standard for music. 128 kbps is good for speech/podcasts. 320 kbps gives the highest quality but larger file size.": "Para música, experimente 192 kbps. Para voz ou podcasts, 128 kbps costuma bastar. A opção de 320 kbps oferece a maior qualidade disponível, mas gera arquivos maiores.",
+    "Is there a file size limit?": "Há limite de tamanho?",
+    "No server-side limit. Processing happens locally in your browser. Very large files (2 GB+) may be limited by your device's available RAM.": "Não há limite de servidor, pois o navegador faz a conversão no dispositivo. Arquivos de 2 GB ou mais podem esgotar a memória RAM disponível.",
+    "How long does conversion take?": "Quanto tempo leva a conversão?",
+    "Processing time depends on your device's CPU speed and the file size. A typical 4-minute music video at 192 kbps takes 10–30 seconds on a modern laptop. The first load takes longer as FFmpeg.wasm needs to initialize.": "Depende do processador e do tamanho do arquivo. A primeira conversão pode demorar mais porque o navegador precisa carregar e iniciar o FFmpeg.wasm.",
+    "Can I convert YouTube videos to MP3?": "Posso converter vídeos do YouTube para MP3?",
+    "This tool converts video files you already have on your device — it does not download from YouTube or other streaming services. For local MP4 files you own, the conversion is instant and private.": "A ferramenta só converte arquivos que já estão no seu dispositivo. Ela não baixa vídeos do YouTube nem de outros serviços de streaming."
+  },
+  "messages": {
+    "Ready — FFmpeg.wasm will load on first conversion.": "Tudo pronto. O FFmpeg.wasm será carregado na primeira conversão.",
+    "This browser cannot run the converter. Try a recent desktop browser.": "Este navegador não permite a conversão. Tente um navegador atualizado no computador.",
+    "⚠ Please upload a video file (MP4, MKV, MOV, AVI, WebM…)": "⚠ Escolha um vídeo (MP4, MKV, MOV, AVI, WebM…)",
+    "⬇ Download MP3": "⬇ Baixar MP3",
+    "✅ Conversion complete!": "✅ Conversão concluída!",
+    "Could not load FFmpeg.wasm. Check your connection and try again.": "Não foi possível carregar o FFmpeg.wasm. Confira a conexão e tente de novo.",
+    "Could not extract audio. Check that the video has an audio track.": "Não foi possível extrair o áudio. Confira se o vídeo tem uma faixa de áudio.",
+    "Remove": "Remover",
+    "Audio Cutter": "Cortar áudio",
+    "Volume Adjust": "Ajustar volume",
+    "Video Converter": "Converter vídeo"
+  },
+  "description": "Extraia o áudio de MP4, MKV, MOV, AVI ou WebM no navegador. Escolha de 128 a 320 kbps e baixe o MP3 sem enviar o vídeo.",
+  "headings": [
+    "Converter MP4 para MP3"
+  ],
+  "features": [
+    "Extração de áudio",
+    "Taxa de bits ajustável",
+    "Download em MP3"
+  ],
+  "steps": [
+    [
+      "Escolha o vídeo",
+      "Selecione um vídeo com áudio."
+    ],
+    [
+      "Ajuste a qualidade",
+      "Escolha a taxa de bits do MP3."
+    ],
+    [
+      "Converta",
+      "Clique em Converter para MP3."
+    ],
+    [
+      "Baixe",
+      "Salve o MP3 no dispositivo."
+    ]
+  ]
+}

@@ -37,8 +37,12 @@ const Utils = (() => {
     let saved;
     try { saved = localStorage.getItem('cw-language'); } catch {}
     const choices = saved ? [saved] : navigator.languages;
-    const match = choices.map(code => locale.variants.find(v => v.lang === code)
-      || locale.variants.find(v => v.lang === code.split('-')[0])).find(Boolean);
+    const match = choices.map(code => {
+      const tag = code.toLowerCase();
+      return locale.variants.find(v => v.lang.toLowerCase() === tag)
+        || locale.variants.find(v => v.lang === tag.split('-')[0])
+        || (tag === 'pt' && locale.variants.find(v => v.lang === 'pt-BR'));
+    }).find(Boolean);
     if (!match || match.lang === current) return;
     window.addEventListener('click', event => {
       if (event.target.closest('.cw-language,.hamburger,.theme-toggle')) return;

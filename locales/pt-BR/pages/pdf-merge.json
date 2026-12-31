@@ -1,0 +1,95 @@
+{
+  "text": {
+    "Merge PDF Online - Combine PDF Files With No Upload | CryptoWave": "Juntar PDFs sem enviar arquivos ao servidor — CryptoWave",
+    "← Back to all tools": "← Todas as ferramentas",
+    "Combine multiple PDF files into one. Drag, reorder, and download instantly — no upload, no server.": "Combine vários PDFs em um só. Arraste os arquivos, defina a ordem e baixe o resultado sem fazer upload.",
+    "Add PDF Files": "Adicionar PDFs",
+    "Drop PDF files here": "Arraste seus PDFs para cá",
+    "Choose two or more unencrypted PDFs with permission to merge.": "Escolha dois ou mais PDFs sem criptografia que você tenha permissão para juntar.",
+    "Files to Merge": "Arquivos para juntar",
+    "No PDF files added yet. Drop files above or tap / click to browse.": "Nenhum PDF adicionado. Arraste os arquivos acima ou toque para escolher.",
+    "Merge & Download PDF": "Juntar e baixar PDF",
+    "🗑 Clear": "🗑 Limpar",
+    "About This Tool": "Sobre a ferramenta",
+    "This tool uses": "Esta ferramenta usa",
+    "pdf-lib": "pdf-lib",
+    ", a pure JavaScript PDF library, to merge your files entirely inside your browser. No files are ever sent to any server — your PDFs stay on your device. You can add as many files as you like, drag to reorder them, and download the merged result instantly.": ", uma biblioteca em JavaScript que junta PDFs no navegador. Os arquivos ficam no seu dispositivo. Arraste os documentos para ordená-los e baixe o resultado.",
+    "📎 Combine unlimited PDFs": "📎 Junte vários PDFs",
+    "↕ Reorder before merging": "↕ Reordene antes de juntar",
+    "✓ Zero server transmission": "✓ Sem envio ao servidor",
+    "How to Merge PDF Files Online": "Como juntar arquivos PDF no navegador",
+    "1. Add your PDF files": "1. Adicione os PDFs",
+    "Drop PDF files into the upload area or click to select them from your device.": "Arraste os arquivos para a área de seleção ou clique para escolher os documentos no seu dispositivo.",
+    "2. Reorder the files": "2. Organize os arquivos",
+    "Drag files into the order you want. The merged document follows the same top-to-bottom order.": "Arraste os arquivos para a ordem desejada. O documento final segue a lista de cima para baixo.",
+    "3. Merge in your browser": "3. Junte os PDFs no navegador",
+    "Click Merge & Download PDF. The pages are combined locally using pdf-lib.": "Clique em Juntar e baixar PDF. A biblioteca pdf-lib combina as páginas no seu dispositivo.",
+    "4. Download one combined PDF": "4. Baixe o PDF final",
+    "Save the merged PDF as a single file without uploading your documents to a server.": "Salve um único arquivo sem enviar documentos para um servidor.",
+    "Common PDF Merge Use Cases": "Quando juntar arquivos PDF?",
+    "Combine forms, invoices, and receipts": "Organizar formulários, notas fiscais e recibos",
+    "Turn separate documents into one PDF for email, bookkeeping, applications, or client delivery.": "Crie um PDF para enviar por e-mail, prestar contas, fazer uma inscrição ou entregar a um cliente.",
+    "Build one packet from multiple files": "Montar um conjunto de documentos",
+    "Merge cover letters, scans, contracts, reports, and supporting documents into a single organized file.": "Reúna cartas, cópias digitalizadas, contratos, relatórios e anexos em um só arquivo.",
+    "Keep sensitive documents local": "Manter documentos confidenciais no dispositivo",
+    "Useful for IDs, financial documents, contracts, or internal paperwork that should not be uploaded to a remote PDF service.": "Útil para documentos de identidade, informações financeiras, contratos e arquivos internos que não devem ser enviados a um serviço externo.",
+    "Frequently Asked Questions": "Perguntas frequentes",
+    "Are my PDFs uploaded to a server?": "Meus PDFs são enviados a um servidor?",
+    "No. PDF merging uses pdf-lib which runs entirely in your browser. Your documents are never transmitted to any server and remain completely private on your device.": "Não. A biblioteca pdf-lib roda no seu navegador. Os documentos não são enviados a nenhum servidor.",
+    "Can I merge encrypted PDFs?": "Posso juntar PDFs criptografados?",
+    "No. If a PDF asks for a password to open, unlock it first and save an unencrypted copy. A PDF that opens without a password can still restrict editing or merging. This tool does not bypass those restrictions. If you have permission to merge it, ask the owner for an unrestricted copy.": "Não. Se o PDF pedir uma senha para abrir, use a senha e salve uma cópia sem criptografia. Mesmo sem pedir senha, o arquivo pode restringir a edição ou a união de páginas. Esta ferramenta não remove essas restrições. Se tiver autorização, peça ao proprietário uma cópia sem restrições.",
+    "How many PDFs can I merge?": "Quantos PDFs posso juntar?",
+    "There is no hard limit on the number of PDFs you can merge. You can combine as many documents as you need, limited only by your available browser memory.": "Não há um número máximo fixo. A quantidade depende da memória disponível no navegador.",
+    "Will the merged PDF preserve bookmarks and hyperlinks?": "O PDF final mantém os favoritos e links?",
+    "Hyperlinks within pages are preserved in the merged PDF. Document-level bookmarks (outlines) from individual PDFs may not be carried over to the merged document, as each PDF has its own bookmark structure.": "Os links das páginas podem ser mantidos, mas os favoritos de documentos diferentes podem se perder. Confira os links e favoritos no PDF final.",
+    "Can I reorder pages before merging?": "Posso alterar a ordem antes de juntar?",
+    "Yes. Drag and drop the uploaded PDF files to reorder them before merging. The pages will appear in the merged PDF in the order shown in the file list.": "Sim. Arraste os arquivos para mudar a ordem. As páginas de cada documento serão adicionadas na sequência da lista.",
+    "What is the difference between merging and combining PDFs?": "Qual é a diferença entre juntar e combinar PDFs?",
+    "They mean the same thing — combining multiple PDF files into a single PDF document. The result is one file containing all pages from all input PDFs, in the order you specify.": "Não há diferença. Nos dois casos, você cria um PDF com todas as páginas dos arquivos escolhidos, na ordem que definir."
+  },
+  "messages": {
+    "⚠ Skipped non-PDF files: {count}": "⚠ Arquivos ignorados por não serem PDFs: {count}",
+    "Files added: {count}": "Arquivos adicionados: {count}",
+    "No PDF files added yet. Drop files above or click to browse.": "Nenhum PDF adicionado. Arraste os arquivos acima ou clique para escolher.",
+    "Add at least 2 PDFs to merge": "Adicione pelo menos dois PDFs para juntar",
+    "Move up": "Mover para cima",
+    "Move down": "Mover para baixo",
+    "Remove": "Remover",
+    "⏳ Merging…": "⏳ Juntando…",
+    "{file} is encrypted. Replace it with an unencrypted copy you have permission to merge. No files were merged.": "{file} está criptografado. Escolha uma cópia sem criptografia que você tenha permissão para juntar. Nenhum arquivo foi combinado.",
+    "✅ PDF merged and downloaded!": "✅ PDF combinado e baixado!",
+    "Could not merge the PDFs. Check your connection and the files.": "Não foi possível juntar os PDFs. Confira a conexão e os arquivos.",
+    "Merge & Download PDF": "Juntar e baixar PDF",
+    "PDF Split": "Dividir PDF",
+    "PDF to Images": "PDF para imagens",
+    "Image Compress": "Comprimir imagens",
+    "Compress PDF": "Comprimir PDF"
+  },
+  "description": "Combine vários PDFs em um só. Arraste os arquivos, defina a ordem e baixe o resultado sem fazer upload.",
+  "headings": [
+    "Juntar PDFs"
+  ],
+  "features": [
+    "Combinar PDFs sem criptografia",
+    "Ordenar arquivos",
+    "Baixar um único PDF"
+  ],
+  "steps": [
+    [
+      "Adicione os PDFs",
+      "Arraste os arquivos para a área de seleção ou clique para escolher os documentos no seu dispositivo."
+    ],
+    [
+      "Organize os arquivos",
+      "Arraste os arquivos para a ordem desejada. O documento final segue a lista de cima para baixo."
+    ],
+    [
+      "Junte os PDFs no navegador",
+      "Clique em Juntar e baixar PDF. A biblioteca pdf-lib combina as páginas no seu dispositivo."
+    ],
+    [
+      "Baixe o PDF final",
+      "Salve um único arquivo sem enviar documentos para um servidor."
+    ]
+  ]
+}
